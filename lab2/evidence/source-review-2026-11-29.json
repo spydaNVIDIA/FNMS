@@ -1,0 +1,137 @@
+{
+  "review_date": "2026-11-29",
+  "reviewer": "Codex (AI-assisted independent source review)",
+  "student_hand_check_completed": false,
+  "method": "Opened cited public pages independently of the verifier. Compared the full claim with source wording and noted unsupported precision and source-quality limits. No provider API keys were used. This is not the student's required hand-check.",
+  "run_id": "5ccbeeab-a708-4ab6-8977-489efaf4e368",
+  "input_status": "Both original workers completed. All five verdict labels were read from the immutable completed cloud-verifier replay; the orchestrator may still be waiting for its scheduled retry before persisting the combined report.",
+  "claims": [
+    {
+      "claim_id": "claim-isaac-gr00t-n1.7-backbone",
+      "source_url": "https://raw.githubusercontent.com/NVIDIA/Isaac-GR00T/HEAD/README.md",
+      "reviewed_urls": [
+        "https://github.com/NVIDIA/Isaac-GR00T",
+        "https://github.com/NVIDIA/Isaac-GR00T/blob/main/README.md"
+      ],
+      "source_identity": {
+        "repository": "NVIDIA/Isaac-GR00T",
+        "path": "README.md",
+        "ref": "main",
+        "blob_sha": "e5e061e62df666d0e09d2ceecb76ada5392fb71e"
+      },
+      "source_excerpt": "a new VLM backbone (Cosmos-Reason2-2B / Qwen3-VL)",
+      "assessment": "Core release and backbone details are supported; licensing terminology needs qualification.",
+      "rationale": "The primary README explicitly announces the N1.7 GA release, identifies its VLM backbone, describes a VLA model, and makes code and weights available. It distinguishes Apache 2.0 code from NVIDIA Open Model License weights. Calling the whole model open-source is less precise than the source's open-model wording; this review does not determine whether the model meets a particular open-source definition.",
+      "source_limitations": "The cited HEAD URL is mutable. The raw URL initially missed the web cache; the same repository README was independently retrieved through GitHub's file API. A supported quotation can confirm release/backbone details without resolving licensing terminology.",
+      "recorded_verifier_verdict": "unsupported",
+      "verdict_correct": null,
+      "student_verdict_correct": null,
+      "student_rationale": "",
+      "verdict_review": "Conservative rejection is defensible because open-source licensing of the whole model is not explicit. Do not count this as a definite false negative: no reason is returned by the verifier, so its actual rejection rationale is unknown.",
+      "review_classification": "licensing_qualification_indeterminate"
+    },
+    {
+      "claim_id": "claim-openvla-oft-2025-03-03",
+      "source_url": "https://github.com/openvla/openvla",
+      "reviewed_urls": [
+        "https://github.com/openvla/openvla"
+      ],
+      "source_excerpt": "[2025-03-03] OFT (Optimized Fine-Tuning recipe for VLAs) was recently released!",
+      "assessment": "The performance comparison is supported, but the exact release date is not established.",
+      "rationale": "The dated update explicitly describes the claimed speedup range and improved task success relative to vanilla OpenVLA fine-tuning. However, an update dated March 3 that says recently released does not prove that the release occurred on March 3. Under the verifier prompt's requirement that the entire claim be explicitly supported, the exact-date phrasing should be rejected or narrowed to as of the March 3 update.",
+      "source_limitations": "This is a semantic-entailment issue, not an invented-quotation issue. Correct substring matching alone cannot catch it. The report's exact-date claim is retained unchanged for evaluation.",
+      "recorded_verifier_verdict": "supported",
+      "verdict_correct": false,
+      "student_verdict_correct": null,
+      "student_rationale": "",
+      "verdict_review": "A false positive under strict whole-claim support: the quoted announcement supports the performance comparison, but the recently-released wording does not establish the exact event date asserted by the claim.",
+      "review_classification": "clear_false_positive_for_unsupported_exact_date"
+    },
+    {
+      "claim_id": "claim-isaac-gr00t-n1-5-description",
+      "source_url": "https://sourceforge.net/projects/nvidia-isaac-gr00t.mirror",
+      "reviewed_urls": [
+        "https://sourceforge.net/projects/nvidia-isaac-gr00t.mirror/"
+      ],
+      "source_excerpt": "accepts multimodal inputs—such as language and images—and uses a diffusion transformer architecture",
+      "assessment": "Supported by the cited page's description.",
+      "rationale": "The mirror description explicitly covers N1.5's foundation-model purpose, humanoid reasoning/manipulation, language and image inputs, and diffusion transformer architecture. Those details support the submitted claim relative to its citation.",
+      "source_limitations": "SourceForge states it is an unaffiliated mirror. This is a weaker source choice than the original NVIDIA project; source support does not independently establish source truth or recency. Its description is broader than a single atomic claim.",
+      "recorded_verifier_verdict": "unsupported",
+      "verdict_correct": null,
+      "student_verdict_correct": null,
+      "student_rationale": "",
+      "review_classification": "apparent_false_negative_against_reviewed_citation",
+      "verdict_review": "The independently reviewed citation explicitly supports the claim, so unsupported is an apparent false negative. The original Render-fetched text and model response were not retained in this evidence, so the precise rejection mechanism and same-content comparison cannot be certified."
+    },
+    {
+      "claim_id": "claim-openvla-restapi-2024-09-01",
+      "source_url": "https://github.com/ptrkdy/openvla",
+      "reviewed_urls": [
+        "https://github.com/ptrkdy/openvla/blob/main/README.md"
+      ],
+      "source_identity": {
+        "repository": "ptrkdy/openvla",
+        "path": "README.md",
+        "ref": "main",
+        "blob_sha": "9f7fc50946e420dd504ba52ea71fc2d6715b007c"
+      },
+      "source_excerpt": "serving OpenVLA models over a REST API",
+      "assessment": "Supported by the cited README.",
+      "rationale": "The deployment paragraph explicitly provides a lightweight serving script and describes integration into robot control stacks. Its linked deploy.py path gives a concrete implementation reference. The claim text does not assert the date embedded in its identifier.",
+      "source_limitations": "This citation points to another account’s copy of OpenVLA rather than the upstream project. The feature is longstanding; the cited passage does not establish that it is a recent development or the 2024-09-01 date embedded in the ID.",
+      "recorded_verifier_verdict": "unsupported",
+      "verdict_correct": null,
+      "student_verdict_correct": null,
+      "student_rationale": "",
+      "review_classification": "apparent_false_negative_against_reviewed_citation",
+      "verdict_review": "The independently reviewed citation explicitly supports the claim, so unsupported is an apparent false negative. The original Render-fetched text and model response were not retained in this evidence, so the precise rejection mechanism and same-content comparison cannot be certified."
+    },
+    {
+      "claim_id": "claim-openvla-bridge-2024-08-14",
+      "source_url": "https://github.com/EIT-Humanoid-Robotics-Lab/openvla",
+      "reviewed_urls": [
+        "https://github.com/EIT-Humanoid-Robotics-Lab/openvla/blob/main/README.md"
+      ],
+      "source_identity": {
+        "repository": "EIT-Humanoid-Robotics-Lab/openvla",
+        "path": "README.md",
+        "ref": "main",
+        "blob_sha": "59e0c3130090e4590779f3d193a6413f082f3ee4"
+      },
+      "source_excerpt": "[2024-08-14] Added new section, Evaluating OpenVLA",
+      "assessment": "Supported by the cited dated changelog entry.",
+      "rationale": "Unlike the OFT recently-released wording, this entry explicitly dates the addition of evaluation instructions and names the BridgeData V2 WidowX evaluations. The claim matches that narrower documentation event.",
+      "source_limitations": "The citation is another account’s copy rather than the original upstream repository. This is a 2024 documentation addition, not evidence of a recent 2026 model release.",
+      "recorded_verifier_verdict": "supported",
+      "verdict_correct": true,
+      "student_verdict_correct": null,
+      "student_rationale": "",
+      "review_classification": "correct_supported",
+      "verdict_review": "The citation explicitly dates the addition of these evaluation instructions. The claim and supported verdict match that documented event."
+    }
+  ],
+  "counts": {
+    "reviewed_source_claims": 5,
+    "final_verifier_labels_compared": 5,
+    "recorded_verdicts": {
+      "supported": 2,
+      "unsupported": 3,
+      "unreachable": 0
+    },
+    "clear_semantic_errors": 1,
+    "apparent_false_negatives": 2,
+    "correct_supported": 1,
+    "licensing_qualification_indeterminate": 1,
+    "definite_wrong_verdicts": 1,
+    "source_support_disagreements_including_apparent_false_negatives": 3,
+    "student_hand_checked_claims": 0
+  },
+  "sampling_note": "This review covers all five run-5 findings, not the required randomly sampled ten supported claims. A final sample must be generated from completed reports without selecting only convenient outcomes.",
+  "input_artifacts": [
+    "researcher-run5-completed-replay.json",
+    "verifier-run5-completed-replay.json"
+  ],
+  "review_limits": "This review checks support in independently opened citations, not the historical bytes or truncated model context fetched by Render. Unsupported responses carry null evidence and no per-claim reason. The cause of a rejection therefore cannot be inferred: semantic judgment, rejected quotation, source/context differences, and truncation remain possible. These are limitations, not established causes.",
+  "count_interpretation": "One clear semantic error plus two apparent false negatives; do not present all three as proven same-content model errors. One licensing qualification remains indeterminate. These AI-assisted judgments do not fill the student hand-check fields."
+}

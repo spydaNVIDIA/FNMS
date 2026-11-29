@@ -1,0 +1,24 @@
+{
+  "login": true,
+  "passwordCleared": true,
+  "history": [
+    "11/29/2026, 11:45:28 AM — complete",
+    "11/25/2026, 12:43:04 AM — partial",
+    "11/25/2026, 12:23:17 AM — partial",
+    "11/25/2026, 12:09:50 AM — partial",
+    "11/25/2026, 12:01:26 AM — partial"
+  ],
+  "currentRunId": "5ccbeeab-a708-4ab6-8977-489efaf4e368",
+  "runButtonDisabled": false,
+  "utcTimestamps": true,
+  "pollingWithoutNavigation": true,
+  "pollRequestsAfterRapidRefresh": 0,
+  "singlePollingLoop": true,
+  "displayedRunId": "5ccbeeab-a708-4ab6-8977-489efaf4e368",
+  "safeRendering": true,
+  "mobileNoHorizontalOverflow": true,
+  "historySelection": "11/25/2026, 12:43:04 AM · partial · 676 seconds",
+  "logoutClearsToken": true,
+  "logoutShowsLogin": true,
+  "javascriptErrors": []
+}

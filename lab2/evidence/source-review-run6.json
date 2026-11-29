@@ -1,0 +1,62 @@
+{
+  "review_date": "2026-11-29",
+  "reviewer": "Codex (AI-assisted independent source review)",
+  "student_hand_check_completed": false,
+  "run_id": "39ca6bfb-7568-4a94-90a0-0a74c9c74b0e",
+  "input_artifact": "researcher-run6-active-replay.json",
+  "input_status": "Two saved findings observed while research was still active; final verifier labels are unavailable.",
+  "method": "Read cited pages independently, checked full-page context, and consulted original project READMEs for qualification. No provider API keys were used. This is AI-assisted preparation, not the student's required hand-check.",
+  "claims": [
+    {
+      "claim_id": "c1",
+      "source_url": "https://jimmyresearch.com/entities/openvla",
+      "reviewed_urls": [
+        "https://www.jimmyresearch.com/entities/openvla/",
+        "https://github.com/openvla/openvla/blob/main/README.md"
+      ],
+      "primary_source_identity": {
+        "repository": "openvla/openvla",
+        "path": "README.md",
+        "ref": "main",
+        "blob_sha": "075feef94adfeb802d1d89856159a974bf5358f8"
+      },
+      "assessment": "The model scale and release month are supported, but the whole-model MIT license assertion is overbroad and contradicted by later context.",
+      "expected_verdict_from_review": "unsupported",
+      "rationale": "The cited page's introduction repeats the claim's description. However, the same page's later license and limitations sections distinguish MIT code from weights subject to the Llama 2 Community License. The official OpenVLA README independently makes that same distinction. Supporting the entire claim from only the opening paragraph would ignore a material qualification elsewhere on the page.",
+      "source_limitations": "The cited source is secondary personal research, and the independently readable canonical URL uses www plus a trailing slash. The source is internally inconsistent between its broad opening description and later license detail. The original Render-fetched bytes and truncated model context are not available, so this review cannot establish what context the verifier saw. The claim also combines several facts instead of one atomic property.",
+      "recorded_verifier_verdict": null,
+      "verdict_correct": null,
+      "student_verdict_correct": null,
+      "student_rationale": ""
+    },
+    {
+      "claim_id": "c2",
+      "source_url": "https://robotics.growbotics.ai/projects/foundation-models/octo",
+      "reviewed_urls": [
+        "https://robotics.growbotics.ai/projects/foundation-models/octo",
+        "https://github.com/octo-models/octo/blob/main/README.md"
+      ],
+      "primary_source_identity": {
+        "repository": "octo-models/octo",
+        "path": "README.md",
+        "ref": "main",
+        "blob_sha": "b33cd8e7df1bb51243e060e14b5a14741cb06032"
+      },
+      "assessment": "Supported for the Octo-Base checkpoint, with a model-version qualification.",
+      "expected_verdict_from_review": "supported_with_base_checkpoint_qualification",
+      "rationale": "The cited overview states the 2024 release, transformer/diffusion architecture, and training on 800,000 Open X-Embodiment trajectories. It identifies a 93M-parameter Base checkpoint and a separate 27M Small checkpoint. The primary README confirms the architecture, training count, and checkpoint sizes. The report title identifies the 93M model, but the claim sent to the verifier should ideally name Octo-Base explicitly.",
+      "source_limitations": "This is a secondary catalog rather than the original project. The claim combines release year, architecture, model size, and training data. The 93M number must not be generalized to every Octo checkpoint. Source support is not proof of novelty in 2026.",
+      "recorded_verifier_verdict": null,
+      "verdict_correct": null,
+      "student_verdict_correct": null,
+      "student_rationale": ""
+    }
+  ],
+  "counts": {
+    "reviewed_source_claims": 2,
+    "final_verifier_labels_compared": 0,
+    "wrong_verdicts": null,
+    "student_hand_checked_claims": 0
+  },
+  "sampling_note": "These are currently available findings, not the required random sample of ten supported claims. Final labels and additional findings must be reviewed after completion."
+}

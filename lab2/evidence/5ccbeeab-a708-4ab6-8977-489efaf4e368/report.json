@@ -1,0 +1,150 @@
+{
+  "run_id": "5ccbeeab-a708-4ab6-8977-489efaf4e368",
+  "topic": "open-source robotics foundation models",
+  "k": 5,
+  "status": "complete",
+  "message": "Research and verification results.",
+  "failed_workers": [],
+  "developments": [
+    {
+      "id": "dev-isaac-gr00t-n1-7",
+      "title": "GR00T N1.7 GA release with Cosmos\u2011Reason2\u20112B backbone",
+      "summary": "General\u2011availability release of NVIDIA Isaac GR00T N1.7 featuring a new VLM backbone.",
+      "claims": [
+        {
+          "claim_id": "claim-isaac-gr00t-n1.7-backbone",
+          "text": "NVIDIA released GR00T N1.7, a general\u2011availability open\u2011source vision\u2011language\u2011action model with a Cosmos\u2011Reason2\u20112B (Qwen3\u2011VL) backbone.",
+          "source_url": "https://raw.githubusercontent.com/NVIDIA/Isaac-GR00T/HEAD/README.md",
+          "verdict": "unsupported",
+          "evidence": null
+        }
+      ],
+      "rank": 1,
+      "stale": false,
+      "bucket": "new"
+    },
+    {
+      "id": "dev-openvla-oft-2025-03-03",
+      "title": "OpenVLA Optimized Fine-Tuning (OFT) recipe released",
+      "summary": "OFT provides 25\u201350\u00d7 faster inference and higher task success rates for vision\u2011language\u2011action models.",
+      "claims": [
+        {
+          "claim_id": "claim-openvla-oft-2025-03-03",
+          "text": "On 2025-03-03 OpenVLA released the Optimized Fine-Tuning (OFT) recipe, achieving 25\u201350\u00d7 faster inference speed and higher task success rates compared to vanilla fine-tuning.",
+          "source_url": "https://github.com/openvla/openvla",
+          "verdict": "supported",
+          "evidence": "[2025-03-03] OFT (Optimized Fine-Tuning recipe for VLAs) was recently released! Compared to vanilla OpenVLA fine-tuning, OFT enables 25-50x faster inference speed, higher task success rates, multiple input images, and high-frequency bimanual robot control."
+        }
+      ],
+      "rank": 2,
+      "stale": false,
+      "bucket": "new"
+    },
+    {
+      "id": "dev-isaac-gr00t-n1-5",
+      "title": "Isaac GR00T N1.5 foundation model release",
+      "summary": "Open-source NVIDIA Isaac GR00T N1.5 model for multimodal humanoid robot reasoning and manipulation.",
+      "claims": [
+        {
+          "claim_id": "claim-isaac-gr00t-n1-5-description",
+          "text": "NVIDIA Isaac GR00T N1.5 is an open-source foundation model engineered for generalized humanoid robot reasoning and manipulation, accepting multimodal inputs such as language and images and using a diffusion transformer architecture.",
+          "source_url": "https://sourceforge.net/projects/nvidia-isaac-gr00t.mirror",
+          "verdict": "unsupported",
+          "evidence": null
+        }
+      ],
+      "rank": 3,
+      "stale": false,
+      "bucket": "new"
+    },
+    {
+      "id": "dev-openvla-restapi-2024-09-01",
+      "title": "OpenVLA REST API serving script added",
+      "summary": "OpenVLA repository includes a lightweight script to serve vision-language-action models via a REST API for integration into robot control stacks.",
+      "claims": [
+        {
+          "claim_id": "claim-openvla-restapi-2024-09-01",
+          "text": "The OpenVLA repository provides a lightweight script for serving OpenVLA models over a REST API, enabling easy integration into existing robot control stacks.",
+          "source_url": "https://github.com/ptrkdy/openvla",
+          "verdict": "unsupported",
+          "evidence": null
+        }
+      ],
+      "rank": 4,
+      "stale": false,
+      "bucket": "new"
+    },
+    {
+      "id": "dev-openvla-bridge-2024-08-14",
+      "title": "BridgeData V2 WidowX robot evaluation support added",
+      "summary": "OpenVLA repository added a new evaluation section for BridgeData V2 WidowX robot tasks on 2024-08-14.",
+      "claims": [
+        {
+          "claim_id": "claim-openvla-bridge-2024-08-14",
+          "text": "On 2024-08-14 OpenVLA added a new \"Evaluating OpenVLA\" section with instructions for running BridgeData V2 WidowX robot evaluations.",
+          "source_url": "https://github.com/EIT-Humanoid-Robotics-Lab/openvla",
+          "verdict": "supported",
+          "evidence": "[2024-08-14] Added new section, Evaluating OpenVLA , with instructions for running BridgeData V2 WidowX robot evals"
+        }
+      ],
+      "rank": 5,
+      "stale": false,
+      "bucket": "new"
+    }
+  ],
+  "dropped": [
+    "Octo foundation model",
+    "Pi0 general-purpose robot foundation model",
+    "SPEAR-1 European open-weight robotics foundation model",
+    "MolmoAct 2 open-source robotics foundation model"
+  ],
+  "ledger": {
+    "d265326b-6ea5-46d3-a46b-a6851bef99a5": {
+      "worker": "researcher",
+      "allocated": {
+        "steps": 18,
+        "fetches": 16,
+        "tokens": 120000
+      },
+      "charged": {
+        "steps": 17,
+        "fetches": 6,
+        "tokens": 87845
+      },
+      "reported": {
+        "steps": 17,
+        "fetches": 6,
+        "tokens": 87845
+      }
+    },
+    "18776ad3-a2be-4c7b-a9bd-61ce54b141bd": {
+      "worker": "verifier",
+      "allocated": {
+        "steps": 7,
+        "fetches": 8,
+        "tokens": 60000
+      },
+      "charged": {
+        "steps": 6,
+        "fetches": 6,
+        "tokens": 38492
+      },
+      "reported": {
+        "steps": 6,
+        "fetches": 6,
+        "tokens": 38492
+      }
+    }
+  },
+  "total_budget": {
+    "max_steps": 25,
+    "max_fetches": 24,
+    "max_tokens": 180000
+  },
+  "charged_usage": {
+    "steps": 23,
+    "fetches": 12,
+    "tokens": 126337
+  },
+  "completed_at": "2026-11-29T20:04:13.718905+00:00"
+}

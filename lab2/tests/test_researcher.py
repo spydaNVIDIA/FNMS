@@ -11,6 +11,7 @@ from common.schemas import Development, Limits, ResearchPayload, Usage
 from researcher.agent import (
     ResearchLoop,
     canonical_url,
+    claim_identity,
     development_identity,
     research,
     tool_schemas,
@@ -27,7 +28,7 @@ def finding(number=1, *, url=URL):
         "summary": f"The project published release {number}.",
         "claims": [
             {
-                "claim_id": f"claim-{number}",
+                "claim_id": claim_identity(f"project-release-{number}"),
                 "text": f"The project published release {number}.",
                 "source_url": url,
             }
@@ -39,6 +40,16 @@ def call(name, **arguments):
     return {"function": {"name": name, "arguments": json.dumps(arguments)}}
 
 
+def remember_call(item):
+    return call(
+        "remember_development",
+        id=item["id"],
+        title=item["title"],
+        claim_text=item["claims"][0]["text"],
+        source_url=item["claims"][0]["source_url"],
+    )
+
+
 class ScriptedContext:
     def __init__(self, turns):
         self.turns = iter(turns)
@@ -48,6 +59,7 @@ class ScriptedContext:
         self.searches = []
         self.search_calls = 0
         self.tools = []
+        self.output_limits = []
         self.traces = []
         self.request = SimpleNamespace(
             budget=Limits(max_steps=18, max_fetches=16, max_tokens=80000),
@@ -65,6 +77,7 @@ class ScriptedContext:
     async def model(self, messages, **kwargs):
         self.messages.append(messages)
         self.tools.append(kwargs.get("tools", []))
+        self.output_limits.append(kwargs["max_output_tokens"])
         try:
             return {"tool_calls": next(self.turns)}
         except StopIteration:
@@ -85,8 +98,8 @@ def test_real_loop_consumes_search_fetch_and_finish_results():
         [
             [call("search_web", query="robotics release code")],
             [call("fetch_article", url=URL)],
-            [call("remember_development", development=finding(1))],
-            [call("finish", developments=[finding(i) for i in range(1, 4)])],
+            [remember_call(finding(i)) for i in range(1, 4)],
+            [call("finish", development_ids=[finding(i)["id"] for i in range(1, 4)])],
         ]
     )
     result = asyncio.run(research(ResearchPayload(topic="robotics", k=3), context))
@@ -94,6 +107,8 @@ def test_real_loop_consumes_search_fetch_and_finish_results():
     assert context.searches == ["robotics release code"]
     assert context.fetches == [URL]
     assert context.partial_result == result
+    assert all(limit == 1800 for limit in context.output_limits)
+    assert "exactly one tool call per response" in context.messages[0][0]["content"]
 
 
 def test_budget_exhaustion_preserves_already_remembered_findings():
@@ -101,7 +116,7 @@ def test_budget_exhaustion_preserves_already_remembered_findings():
         [
             [call("search_web", query="robotics")],
             [call("fetch_article", url=URL)],
-            [call("remember_development", development=finding(1))],
+            [remember_call(finding(1))],
         ]
     )
     with pytest.raises(BudgetStop):
@@ -115,19 +130,15 @@ def test_unfetched_citation_is_rejected_then_model_can_repair_it():
             [call("search_web", query="robotics")],
             [call("fetch_article", url=URL)],
             [
-                call(
-                    "finish",
-                    developments=[
-                        finding(i, url="https://example.org/made-up") for i in range(1, 4)
-                    ],
-                )
+                remember_call(finding(1, url="https://example.org/made-up"))
             ],
-            [call("finish", developments=[finding(i) for i in range(1, 4)])],
+            [remember_call(finding(i)) for i in range(1, 4)],
+            [call("finish", development_ids=[finding(i)["id"] for i in range(1, 4)])],
         ]
     )
     result = asyncio.run(research(ResearchPayload(topic="robotics", k=3), context))
     assert len(result["developments"]) == 3
-    assert "actually fetched" in context.messages[-1][1]["content"]
+    assert "actually fetched" in context.messages[3][1]["content"]
 
 
 def test_undiscovered_url_is_not_fetched():
@@ -149,15 +160,13 @@ def test_repeated_fetch_uses_request_local_memory():
     assert context.fetches == [URL]
 
 
-def test_finish_checks_distinct_findings_after_normalization_and_preserves_partial():
+def test_finish_checks_distinct_ids_and_preserves_partial():
     context = ScriptedContext([])
     loop = ResearchLoop(ResearchPayload(topic="robotics", k=3), context)
     loop.sources[URL] = "real source text"
     loop.remember(finding(1))
-    duplicate = finding(2)
-    duplicate["id"] = "PROJECT RELEASE 1"
     with pytest.raises(ValueError, match="distinct"):
-        loop.finish([finding(1), duplicate, finding(3)])
+        loop.finish([finding(1)["id"], finding(1)["id"], finding(3)["id"]])
     assert context.partial_result == {"developments": [finding(1)]}
 
 
@@ -172,14 +181,16 @@ def test_same_claim_with_new_title_is_not_another_development():
         loop.remember(duplicate)
 
 
-def test_finish_rejects_duplicate_claim_ids():
+def test_remember_rejects_duplicate_claim_ids_before_they_can_be_finished():
     context = ScriptedContext([])
     loop = ResearchLoop(ResearchPayload(topic="robotics", k=3), context)
     loop.sources[URL] = "real source text"
+    loop.remember(finding(1))
     second = finding(2)
-    second["claims"][0]["claim_id"] = "claim-1"
+    second["claims"][0]["claim_id"] = finding(1)["claims"][0]["claim_id"]
     with pytest.raises(ValueError, match="Claim IDs"):
-        loop.finish([finding(1), second, finding(3)])
+        loop.remember(second)
+    assert context.partial_result == {"developments": [finding(1)]}
 
 
 def test_fetch_count_does_not_force_finish():
@@ -205,7 +216,7 @@ def test_source_failure_does_not_masquerade_as_evidence():
         [
             [call("search_web", query="robotics")],
             [call("fetch_article", url=URL)],
-            [call("remember_development", development=finding(1))],
+            [remember_call(finding(1))],
         ]
     )
     with pytest.raises(BudgetStop):
@@ -238,8 +249,8 @@ def test_search_cap_hides_tool_and_rejects_extra_call_without_spending(monkeypat
             ],
             [call("search_web", query="forbidden fourth")],
             [call("fetch_article", url=URL)],
-            [call("remember_development", development=finding(1))],
-            [call("finish", developments=[finding(i) for i in range(1, 4)])],
+            [remember_call(finding(i)) for i in range(1, 4)],
+            [call("finish", development_ids=[finding(i)["id"] for i in range(1, 4)])],
         ]
     )
     result = asyncio.run(research(ResearchPayload(topic="robotics", k=3), context))
@@ -269,7 +280,8 @@ def test_search_retries_using_last_allowance_still_allow_existing_evidence(monke
             [call("search_web", query="first")],
             [call("search_web", query="transient retries")],
             [call("search_web", query="forbidden retry"), call("fetch_article", url=URL)],
-            [call("finish", developments=[finding(i) for i in range(1, 4)])],
+            [remember_call(finding(i)) for i in range(1, 4)],
+            [call("finish", development_ids=[finding(i)["id"] for i in range(1, 4)])],
         ]
     )
     result = asyncio.run(research(ResearchPayload(topic="robotics", k=3), context))
@@ -349,8 +361,8 @@ def test_independent_fetches_and_findings_can_be_batched_in_one_model_turn():
         [
             [call("search_web", query="robotics")],
             [call("fetch_article", url=url) for url in urls],
-            [call("remember_development", development=item) for item in findings],
-            [call("finish", developments=findings)],
+            [remember_call(item) for item in findings],
+            [call("finish", development_ids=[item["id"] for item in findings])],
         ]
     )
     result = asyncio.run(research(ResearchPayload(topic="robotics", k=3), context))
@@ -360,17 +372,23 @@ def test_independent_fetches_and_findings_can_be_batched_in_one_model_turn():
     assert len(context.messages) == 4
 
 
-def test_remember_and_finish_schemas_require_exactly_one_claim():
+def test_tools_save_four_flat_strings_and_finish_only_with_ranked_ids():
     schemas = {tool["function"]["name"]: tool["function"]["parameters"] for tool in tool_schemas(3)}
-    remember_item = schemas["remember_development"]["properties"]["development"]
-    finish_item = schemas["finish"]["properties"]["developments"]["items"]
-    for item in (remember_item, finish_item):
-        assert item["properties"]["claims"]["minItems"] == 1
-        assert item["properties"]["claims"]["maxItems"] == 1
+    fields = schemas["remember_development"]["properties"]
+    assert set(fields) == {"id", "title", "claim_text", "source_url"}
+    assert all(field["type"] == "string" for field in fields.values())
+    assert set(schemas["remember_development"]["required"]) == set(fields)
+    assert schemas["finish"]["properties"] == {
+        "development_ids": {
+            "type": "array",
+            "items": {"type": "string"},
+            "minItems": 3,
+            "maxItems": 3,
+        }
+    }
 
 
-@pytest.mark.parametrize("operation", ["remember", "finish"])
-def test_multiple_claims_are_rejected_without_corrupting_saved_findings(operation):
+def test_multiple_claims_are_rejected_without_corrupting_saved_findings():
     context = ScriptedContext([])
     loop = ResearchLoop(ResearchPayload(topic="robotics", k=3), context)
     loop.sources[URL] = "real source text"
@@ -378,10 +396,7 @@ def test_multiple_claims_are_rejected_without_corrupting_saved_findings(operatio
     invalid = finding(2)
     invalid["claims"].append(finding(3)["claims"][0])
     with pytest.raises(ValueError, match="exactly one atomic claim"):
-        if operation == "remember":
-            loop.remember(invalid)
-        else:
-            loop.finish([finding(1), invalid, finding(3)])
+        loop.remember(invalid)
     assert context.partial_result == {"developments": [finding(1)]}
 
 
@@ -418,7 +433,7 @@ def test_pending_page_blocks_another_network_turn_until_a_finding_is_saved():
             [call("search_web", query="robotics")],
             [call("fetch_article", url=URL)],
             [call("search_web", query="ignore the pending page"), call("fetch_article", url=URL)],
-            [call("remember_development", development=finding(1))],
+            [remember_call(finding(1))],
         ]
     )
     loop = ResearchLoop(ResearchPayload(topic="robotics", k=3), context)
@@ -429,7 +444,6 @@ def test_pending_page_blocks_another_network_turn_until_a_finding_is_saved():
     assert {tool["function"]["name"] for tool in context.tools[2]} == {
         "remember_development",
         "skip_source",
-        "finish",
     }
     assert loop.pending_sources == []
     assert context.partial_result == {"developments": [finding(1)]}
@@ -498,6 +512,135 @@ def test_skip_only_resolves_a_pending_fetched_url_and_invalid_finish_keeps_it():
             )
         )
     with pytest.raises(ValueError, match="exactly 3"):
-        loop.finish([finding(1)])
+        loop.finish([finding(1)["id"]])
     assert loop.pending_sources == [URL]
+    assert loop.context.partial_result == {"developments": []}
+
+
+def test_finish_reorders_saved_findings_without_rewriting_their_claims():
+    loop = ResearchLoop(ResearchPayload(topic="robotics", k=3), ScriptedContext([]))
+    loop.sources[URL] = "real source text"
+    for number in range(1, 4):
+        loop.remember(finding(number))
+    ranking = [3, 1, 2]
+    result = loop.finish([finding(number)["id"] for number in ranking])
+    assert result == {"developments": [finding(number) for number in ranking]}
+    assert loop.context.partial_result == result
+
+
+@pytest.mark.parametrize(
+    "ids, error",
+    [
+        (["project-release-1", "project-release-2", "invented-id"], "remembered_findings"),
+        ([finding(1), finding(2), finding(3)], "list of strings"),
+        ([1, 2, 3], "list of strings"),
+        ("project-release-1", "list of strings"),
+    ],
+)
+def test_invalid_finish_does_not_replace_saved_findings(ids, error):
+    loop = ResearchLoop(ResearchPayload(topic="robotics", k=3), ScriptedContext([]))
+    loop.sources[URL] = "real source text"
+    for number in range(1, 4):
+        loop.remember(finding(number))
+    before = loop.context.partial_result
+    with pytest.raises(ValueError, match=error):
+        loop.finish(ids)
+    assert loop.context.partial_result is before
+
+
+def test_reaching_k_requires_an_explicit_valid_model_finish():
+    context = ScriptedContext(
+        [
+            [call("search_web", query="robotics")],
+            [call("fetch_article", url=URL)],
+            [remember_call(finding(i)) for i in range(1, 4)],
+            [],  # Plain assistant text or no tool call is never accepted as finish.
+        ]
+    )
+    with pytest.raises(BudgetStop):
+        asyncio.run(research(ResearchPayload(topic="robotics", k=3), context))
+    assert context.partial_result == {"developments": [finding(i) for i in range(1, 4)]}
+    assert all(
+        "finish" not in {tool["function"]["name"] for tool in turn}
+        for turn in context.tools[:3]
+    )
+    assert {tool["function"]["name"] for tool in context.tools[3]} == {"finish"}
+    assert ("tool/finish", "ok") not in context.traces
+
+
+def test_finish_rejects_new_full_report_arguments():
+    loop = ResearchLoop(ResearchPayload(topic="robotics", k=3), ScriptedContext([]))
+    with pytest.raises(ValueError, match="only development_ids"):
+        asyncio.run(loop.execute("finish", {"developments": [finding(i) for i in range(1, 4)]}))
+
+
+def test_flat_remember_builds_one_claim_and_stable_id_from_canonical_finding_identity():
+    loop = ResearchLoop(ResearchPayload(topic="robotics", k=3), ScriptedContext([]))
+    loop.sources[URL] = "The source supports this claim."
+    arguments = {
+        "id": "dev1",
+        "title": "Robot Policy V2",
+        "claim_text": "  The project published release 2.  ",
+        "source_url": URL + "?utm_source=test",
+    }
+    asyncio.run(loop.execute("remember_development", arguments))
+    saved = loop.context.partial_result["developments"][0]
+    assert saved == {
+        "id": "robot-policy-v2",
+        "title": "Robot Policy V2",
+        "summary": "The project published release 2.",
+        "claims": [
+            {
+                "claim_id": claim_identity("robot-policy-v2"),
+                "text": "The project published release 2.",
+                "source_url": URL,
+            }
+        ],
+    }
+    # A different indexed model label still refers to the same project event.
+    arguments["id"] = "dev99"
+    asyncio.run(loop.execute("remember_development", arguments))
+    assert loop.context.partial_result == {"developments": [saved]}
+
+
+def test_claim_ids_do_not_alias_when_long_development_ids_share_a_prefix():
+    first = "project-" + "x" * 152
+    second = first[:-1] + "y"
+    assert len(first) == len(second) == 160
+    assert claim_identity(first) == claim_identity(first)
+    assert claim_identity(first) != claim_identity(second)
+    assert len(claim_identity(first)) <= 160
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"id": " "},
+        {"title": "\t"},
+        {"claim_text": ""},
+        {"source_url": " "},
+        {"claim_text": 42},
+        {"claim_id": "model-must-not-provide-this"},
+        {"summary": "A second unverified statement."},
+        {"development": finding(2)},
+    ],
+)
+def test_flat_remember_rejects_blank_wrong_type_and_extra_fields_without_losing_work(change):
+    loop = ResearchLoop(ResearchPayload(topic="robotics", k=3), ScriptedContext([]))
+    loop.sources[URL] = "Fetched evidence"
+    loop.remember(finding(1))
+    arguments = json.loads(remember_call(finding(2))["function"]["arguments"])
+    with pytest.raises(ValueError, match="only nonempty strings"):
+        asyncio.run(loop.execute("remember_development", arguments | change))
+    assert loop.context.partial_result == {"developments": [finding(1)]}
+
+
+def test_flat_remember_requires_all_fields_and_fetched_source_provenance():
+    loop = ResearchLoop(ResearchPayload(topic="robotics", k=3), ScriptedContext([]))
+    arguments = json.loads(remember_call(finding(1))["function"]["arguments"])
+    missing_title = {key: value for key, value in arguments.items() if key != "title"}
+    with pytest.raises(ValueError, match="only nonempty strings"):
+        asyncio.run(loop.execute("remember_development", missing_title))
+    with pytest.raises(ValueError, match="actually fetched"):
+        asyncio.run(loop.execute("remember_development", arguments))
     assert loop.context.partial_result == {"developments": []}

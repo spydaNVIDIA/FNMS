@@ -1,9 +1,71 @@
 # Lab 1B preparation check and measured baseline
 
-Checked on 2026-11-25. Original project: `/Users/spyda/FNMS/lab1b`.
+Checked on 2026-11-25 and rechecked on 2026-11-29. Original project:
+`/Users/spyda/FNMS/lab1b`.
 The original Lab 1B files were not modified, and no live provider calls were made.
 
-## Source-only readiness trial
+## Fresh Git checkout and dependency installation: 2026-11-29
+
+A new local Git clone checked out commit
+`d56390d91b7786b20fb5d6b2218ff5304cd8b50c` from branch `pyda_wip2` into:
+
+```text
+/Users/spyda/Documents/ChatGPT/fnms/lab1b-clean-git-7lju8fs_/checkout
+```
+
+The clone used `--shared --no-checkout`, followed by a sparse checkout of Lab 1B.
+The shared clone references the original read-only Git object store instead of
+copying it. The sparse checkout excluded `.env` files, historical logs/reports,
+and every other lab. This matters because the legacy repository tracks backend
+environment files; none were materialized in the test checkout. It retained all
+46 source/configuration/test/documentation files and the `.env.example` templates.
+No existing virtual environment, database, report, tracker state, or credentials
+were imported.
+
+A new virtual environment was created outside the checkout with Python **3.13.3**
+on macOS. `pip install --no-cache-dir -r backend/requirements-dev.txt` downloaded
+and installed the pinned direct dependencies and their resolved transitive
+dependencies. The direct versions match the package table in the earlier trial
+below. This was a fresh installation, not a reuse of the previous environment.
+The first sandboxed installation attempt could not resolve the package host;
+the network-enabled retry succeeded. No original project files were changed.
+
+Commands inside the cloned `lab1b` directory used the new environment's Python:
+
+```bash
+python -m pip install --disable-pip-version-check --no-cache-dir -r backend/requirements-dev.txt
+PYTHONDONTWRITEBYTECODE=1 python -m pytest -q -p no:cacheprovider
+python -m ruff check --no-cache backend tracker tests
+PYTHONDONTWRITEBYTECODE=1 python -m tracker --help
+python -m pip check
+```
+
+Observed results:
+
+| Check | Result |
+| --- | --- |
+| Fresh pinned dependency installation | Passed |
+| Offline unit/integration suite | **44 passed in 2.95 seconds** |
+| Ruff | **All checks passed** |
+| Tracker CLI entry point | Displayed usage; exit 0 |
+| Dependency consistency | **No broken requirements found** |
+| Copied source files matching original hashes | **46/46** |
+| Original nonsecret tracked Lab 1B files unchanged | **58/58** |
+| `.env` files in checkout | **0** |
+| Clone `git status --porcelain` after tests | Empty |
+
+Pytest emitted the existing Starlette/AnyIO `BlockingPortal` deprecation warning;
+there were no failures. The tests created only isolated temporary test databases
+and fixtures. Their end-to-end tracker test produced a ranked top five using
+controlled provider responses; the backend tests exercised authenticated
+persistence and ownership. No live model/search calls were made.
+
+This closes the earlier fresh-checkout/dependency-installation gap for offline
+readiness. It is a local sparse Git clone, not a GitHub download, and does not
+claim a new live Lab 1B run, PostgreSQL startup, or browser session. The unchanged
+historical live Run 1 below remains the measured comparison baseline.
+
+## Earlier source-only readiness trial: 2026-11-25
 
 Copied 46 source/configuration/test/documentation files into
 `/private/tmp/fnms-lab1b-cleanclone-q2otzqhe/lab1b`. The copy excluded all `.env`

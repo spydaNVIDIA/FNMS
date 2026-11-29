@@ -145,6 +145,10 @@ def load_record(service: str) -> dict | None:
 
 def port_available(port: int) -> bool:
     with socket.socket() as probe:
+        # Match Uvicorn's bind semantics: recently closed connections may still
+        # be in TIME_WAIT even after our old listener has exited. Address reuse
+        # permits that restart but does not share an active listening socket.
+        probe.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         try:
             probe.bind(("127.0.0.1", port))
         except OSError:

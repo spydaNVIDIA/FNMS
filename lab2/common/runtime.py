@@ -66,6 +66,7 @@ class Context:
         )
         self._owns_client = client is None
         self._last_model_started = 0.0
+        self.deadline_scope: asyncio.Timeout | None = None
 
     async def close(self):
         if self._owns_client:
@@ -74,6 +75,12 @@ class Context:
     @property
     def remaining_seconds(self):
         return max(0.0, self.deadline - time.monotonic())
+
+    def interruption_status(self, scope: asyncio.Timeout | None = None) -> str:
+        """Use the cancelling timer's state, not a second clock reading, for traces."""
+        if any(timer is not None and timer.expired() for timer in (scope, self.deadline_scope)):
+            return "time_budget_exhausted"
+        return "time_budget_exhausted" if not self.remaining_seconds else "interrupted"
 
     def check(self):
         if self.remaining_seconds <= 0:
@@ -127,6 +134,11 @@ class Context:
         }
         if tools:
             body.update(tools=tools, tool_choice="auto")
+            if body["model"] in {"openai/gpt-oss-20b", "openai/gpt-oss-120b"}:
+                # These models do not support parallel tool calls on Groq. Keep
+                # reasoning short enough to leave room for the chosen tool's JSON.
+                # Structured-output verifier calls do not take this branch.
+                body.update(parallel_tool_calls=False, reasoning_effort="low")
         if response_format is not None:
             body["response_format"] = response_format
         attempt = 0
@@ -142,7 +154,7 @@ class Context:
             if self.usage.steps >= limits.max_steps:
                 raise BudgetStop("step_budget_exhausted", "Model-call budget exhausted")
             # UTF-8 bytes plus framing is a conservative bound for byte-based tokenizers.
-            # Include tools, which are also part of the provider's input context.
+            # Include tools or response schemas in the provider's input context.
             estimate = len(json.dumps(body, ensure_ascii=False).encode("utf-8")) + 512
             reservation = estimate + max_output_tokens
             if self.usage.tokens + reservation > limits.max_tokens:
@@ -231,10 +243,7 @@ class Context:
                 # The worker's outer deadline can cancel this await before this
                 # method's timeout handler runs. Preserve its call and reservation.
                 if not traced:
-                    status = (
-                        "time_budget_exhausted" if not self.remaining_seconds else "interrupted"
-                    )
-                    self.trace("model", status, started, attempt, reservation)
+                    self.trace("model", self.interruption_status(), started, attempt, reservation)
 
     async def search(self, query, max_results=5):
         self.check()
@@ -305,8 +314,7 @@ class Context:
             ) from None
         finally:
             if not traced:
-                status = "time_budget_exhausted" if not self.remaining_seconds else "interrupted"
-                self.trace("search_web", status, started, self.search_calls)
+                self.trace("search_web", self.interruption_status(), started, self.search_calls)
 
     async def _public_target(self, url):
         try:
@@ -339,7 +347,7 @@ class Context:
         redirects = int(os.getenv("FETCH_MAX_REDIRECTS", "3"))
         max_bytes = int(os.getenv("FETCH_MAX_BYTES", "2000000"))
         try:
-            async with asyncio.timeout(self.remaining_seconds):
+            async with asyncio.timeout(self.remaining_seconds) as fetch_scope:
                 for hop in range(redirects + 1):
                     self.check()
                     host, port, address = await self._public_target(current)
@@ -404,6 +412,9 @@ class Context:
                                 node.decompose()
                             main = soup.find("article") or soup.find("main") or soup
                             return main.get_text("\n", strip=True)
+                    except asyncio.CancelledError:
+                        status = self.interruption_status(fetch_scope)
+                        raise
                     finally:
                         self.trace("fetch_article", status, started, hop + 1)
         except TimeoutError:

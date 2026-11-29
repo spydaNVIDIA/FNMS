@@ -153,7 +153,9 @@ def test_tiny_deadline_returns_partial_and_caches_it():
     asyncio.run(run())
 
 
-@pytest.mark.parametrize("operation,tool", [("model", "model"), ("search", "search_web")])
+@pytest.mark.parametrize(
+    "operation,tool", [("model", "model"), ("search", "search_web"), ("fetch", "fetch_article")]
+)
 def test_worker_deadline_records_inflight_provider_call(monkeypatch, operation, tool):
     from common.runtime import Context
 
@@ -181,8 +183,10 @@ def test_worker_deadline_records_inflight_provider_call(monkeypatch, operation, 
                     await context.model(
                         [{"role": "user", "content": "fixture"}], max_output_tokens=1
                     )
-                else:
+                elif operation == "search":
                     await context.search("fixture")
+                else:
+                    await context.fetch("https://93.184.216.34/")
 
             app = create_worker("researcher", "/research", ResearchPayload, handler)
             async with httpx.AsyncClient(

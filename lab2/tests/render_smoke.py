@@ -218,7 +218,7 @@ async def run(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--env", default="/Users/spyda/FNMS/lab2/.env")
+    parser.add_argument("--env", default=str(ROOT / ".env"))
     parser.add_argument("--output", default=str(ROOT / "evidence" / "render-smoke.json"))
     parser.add_argument("--readiness-timeout", type=float, default=300)
     return 0 if asyncio.run(run(parser.parse_args())) else 1

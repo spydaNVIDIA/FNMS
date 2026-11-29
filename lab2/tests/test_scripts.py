@@ -1,10 +1,35 @@
 """Regression checks for launcher secret isolation and non-destructive PID ownership."""
 
 import argparse
+import socket
 
 from dotenv import dotenv_values
 
 from scripts import manage
+
+
+def test_port_probe_rejects_existing_listener():
+    with socket.socket() as listener:
+        listener.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        listener.bind(("127.0.0.1", 0))
+        listener.listen(1)
+        assert not manage.port_available(listener.getsockname()[1])
+
+
+def test_port_probe_allows_immediate_restart_after_server_closes_connection():
+    with socket.socket() as listener:
+        listener.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        listener.bind(("127.0.0.1", 0))
+        listener.listen(1)
+        port = listener.getsockname()[1]
+        with socket.create_connection(("127.0.0.1", port), timeout=2) as client:
+            connection, _ = listener.accept()
+            with connection:
+                # The server closes first, leaving its address in TIME_WAIT
+                # after the client consumes EOF and closes its own endpoint.
+                connection.shutdown(socket.SHUT_WR)
+                assert client.recv(1) == b""
+    assert manage.port_available(port)
 
 
 def test_verifier_receives_no_database_or_other_service_credentials():

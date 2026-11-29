@@ -92,9 +92,65 @@ The verifier was deployed to `https://fnms-lab2-verifier.onrender.com`. Six actu
 non-spending smoke checks passed: health, authentication before body parsing,
 authenticated malformed JSON, blocked addresses, cached replay, and conflicting
 reuse. `evidence/render-smoke.json` records all six, including zero usage.
-The actual idle-start measurement is still pending. The 90-second allowance is
-based on the assignment's approximately one-minute expectation, not yet a claim
-about measured Render latency.
+The measured idle-start probe waited 983.293 seconds without contacting the
+service. Its first request took 32.866 seconds; the immediate cached replay took
+0.226 seconds. Both succeeded on their first attempt within a 96-second caller
+allowance (6 seconds of worker work plus 90 seconds of connection/wakeup grace),
+with zero model/fetch/token usage. See `evidence/render-cold-start.json`, its
+companion explanation, and `evidence/cold-start-trace/orchestrator.jsonl`.
+The original request ID accepted a changed body after idle and replayed it
+immediately afterward, demonstrating loss of the old in-memory registry. Cache
+loss plus slow/warm timing supports a wakeup observation; Render platform logs
+would distinguish idle spin-down conclusively from another process restart.
+This diagnostic used the earlier verifier version on November 25. The redeployed
+verifier passed six new smoke checks on November 29 in
+`evidence/render-smoke-redeploy.json`; the full application also passed eleven
+HTTP checks using the deployed verifier.
+
+Trials 3 and 4 were also retained as partial results. Trial 3 lasted 947.126
+seconds: research reached its step limit with four findings, then verification
+failed on malformed model output. The fix requests a strict JSON schema and
+allows one bounded format correction. Trial 4 lasted 676.002 seconds: the
+researcher saved three findings, but its final tool call was repeatedly rejected
+by the provider. It used the 20b model, whereas trials 1–3 used 120b. The updated
+finish tool takes ranked IDs referencing already validated findings instead of
+asking the model to regenerate the entire report. Python still requires K
+distinct remembered IDs with fetched-source provenance, and the model must call
+finish explicitly. Reaching K alone does not complete the run.
+
+`evidence/live-trial-summary.json` and `evidence/trial-durations.json` contain
+the current application timestamps, counts, budgets, and cross-service calls.
+These records distinguish fresh results from stale fallback and locally available
+traces from remote logs that still need to be exported.
+
+Trial 5 (`5ccbeeab-a708-4ab6-8977-489efaf4e368`) was the first completed
+top-five application run using the deployed verifier. It lasted **1125.166
+seconds**, with two supported and three unsupported claims and no failed workers.
+Its exported bundle includes the actual researcher and orchestrator JSONL plus
+the verifier's original Render lines copied by the user. The imported remote
+log's provenance and capture cutoff are recorded separately.
+
+| Request | Endpoint | Attempt | Result | Caller latency |
+|---|---|---:|---|---:|
+| `d265326b-6ea5-46d3-a46b-a6851bef99a5` | `/research` | 1 | 200 complete | 721,483.245 ms |
+| `18776ad3-a2be-4c7b-a9bd-61ce54b141bd` | `/verify` | 1 | 503, job continued | 636.559 ms |
+| same verifier ID/body | `/verify` | 2 | transport error | 30,020.504 ms |
+| same verifier ID/body | `/verify` | 3 | 200 cached complete | 10,900.192 ms |
+
+Render's trace identifies the first transient failure as a provider rate limit.
+The worker recovered internally and completed its last model call at
+20:00:26.805568 UTC. An explicit diagnostic duplicate returned its cached result
+at 20:01:06; the orchestrator honored the original retry delay, encountered a
+transport error, and finally received the cached reply at 20:04:13. These separate
+events explain why completed worker work was not immediately visible in the UI.
+The conservative busy delay protects the small retry-attempt allowance but adds
+latency; the UI remains responsive while the run is awaiting its reply.
+
+The final ledger charges the researcher once (17 steps, 6 fetches, 87,845 tokens)
+and the verifier once (6 steps, 6 fetches, 38,492 tokens). Combined charged usage
+was 23 steps, 12 fetches, and 126,337 tokens, within all allocated shares. Successful
+model responses reported 69,690 tokens; the other 56,647 tokens were conservative
+unknown-use reservations for rejected calls, not measured consumption.
 
 ## 3. Duplicates and lost replies
 
@@ -169,20 +225,20 @@ configured unit prices are estimates, not charges or billing-console measurement
 Lab 2 traces record combined model tokens; without separate input/output counts,
 an estimate must use a range rather than pretend to know the exact split.
 
-The measured baseline and the first diagnostic runs are:
+The measured baseline, two diagnostic runs, and the first completed remote run are:
 
-| Measurement | Lab 1B Run 1 | Lab 2 trial 1 | Lab 2 trial 2 |
-|---|---:|---:|---:|
-| Complete / partial | complete | partial | partial |
-| Ranked developments | 5 | 0 | 2 |
-| Elapsed seconds | 162.183 | 141.024 | 672.502 |
-| Model HTTP attempts | 12 | 5 | 16 |
-| Successful model responses | 7 | 5 | 15 |
-| Recorded successful-response tokens | 24,329 | 12,673 | 58,085 |
-| Conservatively charged tokens | not comparable | 12,673 | 82,610 |
-| Search calls / estimated credits | 1 / 2 | 3 / 3 | 3 / 3 |
-| Page HTTP requests | 5 top-level fetches; redirects untraced | 1 | 8, including redirects |
-| Supported / unsupported / unreachable | no verifier | 0 / 0 / 0 | 2 / 1 / 0 |
+| Measurement | Lab 1B Run 1 | Lab 2 trial 1 | Lab 2 trial 2 | Lab 2 trial 5 |
+|---|---:|---:|---:|---:|
+| Complete / partial | complete | partial | partial | complete |
+| Ranked developments | 5 | 0 | 2 | 5 |
+| Elapsed seconds | 162.183 | 141.024 | 672.502 | 1125.166 |
+| Model HTTP attempts | 12 | 5 | 16 | 23 |
+| Successful model responses | 7 | 5 | 15 | 19 |
+| Recorded successful-response tokens | 24,329 | 12,673 | 58,085 | 69,690 |
+| Conservatively charged tokens | not comparable | 12,673 | 82,610 | 126,337 |
+| Search calls / estimated credits | 1 / 2 | 3 / 3 | 3 / 3 | 3 / 3 |
+| Page HTTP requests | 5 top-level; redirects untraced | 1 | 8 including redirects | 12 including redirects |
+| Supported / unsupported / unreachable | no verifier | 0 / 0 / 0 | 2 / 1 / 0 | 2 / 3 / 0 |
 
 Lab 1B records 22,282 input and 2,047 output tokens. At its historical policy
 assumptions of $0.15/M input, $0.60/M output and $0.008/search credit, its estimated
@@ -191,7 +247,11 @@ combined successful-response tokens is $0.025901–$0.031604, including search.
 For trial 2 it is $0.032713–$0.058851. Its additional 24,525 charged tokens are an
 unknown-use reservation for a rejected model attempt, not reported consumption.
 Pricing assumptions are held constant for comparison; these figures are not
-current-price quotations or billing statements.
+current-price quotations or billing statements. Trial 5's corresponding
+successful-token cost range is **$0.034454–$0.065814**, including search. It used
+about 2.86 times the baseline's recorded successful-response tokens and 6.94 times
+its elapsed time. This is an observational comparison of different outputs, not
+a controlled same-input accuracy experiment.
 
 The partial runs are debugging evidence, not equal-output performance benchmarks.
 They demonstrate increased cost and latency and expose where it came from; they
@@ -209,5 +269,26 @@ research-selection concern that claim verification does not resolve.
 `evidence/source-review-notes.json` and `.md` explicitly identify this review as
 Codex-assisted. They are not a claim that the student has personally hand-checked
 the sources. The student must review the final audit and supply their own
-judgments. Ten supported samples and the completed-run comparison are still
-pending; automated tests do not certify these empirical requirements.
+judgments. The ten-supported-claim sample and the student's review are still pending;
+automated tests do not certify the student audit requirement.
+
+The complete trial 5 source review is in `evidence/source-review-2026-11-29.md`.
+It finds one clear semantic false positive: a dated update saying a feature was
+recently released does not establish the exact asserted release date. Two
+unsupported labels disagree with the independently opened pages, but without
+the original worker-fetched context these remain apparent false negatives. One
+licensing qualification is indeterminate. The second agent supplies independent
+retrieval, visible evidence, and useful rejection signals; these observations
+do not establish a net accuracy improvement. The student must inspect the final
+sample and supply their own assessment.
+
+Subsequent trials use a narrower research instruction: substantive releases or
+distinct model families, not routine utilities or copies of repositories. The
+researcher also requests one tool per turn, enough output headroom from the first
+call, and low reasoning effort for GPT-OSS. Groq documents that these models
+[do not support parallel tool calls](https://console.groq.com/docs/tool-use/overview)
+and [support low reasoning effort](https://console.groq.com/docs/reasoning).
+The unsupported parallel-call instruction was a concrete compatibility mismatch;
+truncation is a plausible risk, not a proven cause of historical rejected calls.
+These settings apply only to tool-using research requests. The deployed
+structured-output verifier is unchanged.

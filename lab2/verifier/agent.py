@@ -103,7 +103,7 @@ def parse_verdict(message: dict, claim: Claim, page_text: str) -> Verdict:
 
 
 async def assess_claim(claim: Claim, page_text: str, context: Context) -> Verdict:
-    """Allow one format/ID correction, charged to the original request budget.
+    """Allow one response-envelope or verdict correction within the same budget.
 
     The rejected output is never copied into the repair prompt or logs. This is
     a second model attempt inside the same worker job, not an HTTP worker retry.
@@ -114,16 +114,16 @@ async def assess_claim(claim: Claim, page_text: str, context: Context) -> Verdic
         if attempt:
             context.check()
             messages[0]["content"] += "\n" + REPAIR_INSTRUCTION
-        message = await context.model(
-            messages,
-            response_format=VERDICT_RESPONSE_FORMAT,
-            # GPT-OSS counts reasoning against this output allowance too.
-            max_output_tokens=1024 if attempt == 0 else 1536,
-        )
         try:
+            message = await context.model(
+                messages,
+                response_format=VERDICT_RESPONSE_FORMAT,
+                # GPT-OSS counts reasoning against this output allowance too.
+                max_output_tokens=1024 if attempt == 0 else 1536,
+            )
             return parse_verdict(message, claim, page_text)
         except ProviderFailure as exc:
-            if exc.code != "invalid_model_response" or attempt == 1:
+            if exc.code not in {"invalid_model_response", "provider_bad_response"} or attempt == 1:
                 raise
     raise AssertionError("A verdict attempt must return or raise")
 

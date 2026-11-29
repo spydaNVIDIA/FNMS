@@ -109,7 +109,10 @@ def create_worker(service, path, payload_type, handler):
         status, error, http_status = "complete", None, 200
         result = context.partial_result
         try:
-            async with asyncio.timeout(context.remaining_seconds):
+            async with asyncio.timeout(context.remaining_seconds) as deadline_scope:
+                # Some event loops fire timers slightly before a separate monotonic
+                # clock reaches the deadline. The scope records the actual cancellation.
+                context.deadline_scope = deadline_scope
                 result = await handler(payload, context)
             result_type = ResearchResult if service == "researcher" else VerifyResult
             result = result_type.model_validate(result).model_dump(mode="json")

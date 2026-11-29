@@ -1,0 +1,650 @@
+{
+  "observed_at": "2026-11-29T20:26:05.650134+00:00",
+  "method": "Authenticated application history, genuine local JSONL, and user-exported Render JSONL. Exact duplicate imported lines are counted once. Missing traces are not zero activity.",
+  "runs": [
+    {
+      "run_id": "72b388a4-8d9b-45a9-8e8b-ee2de80d42cb",
+      "status": "partial",
+      "started_at": "2026-11-25T08:01:26.966951+00:00",
+      "completed_at": "2026-11-25T08:03:47.990626+00:00",
+      "duration_seconds": 141.023675,
+      "k": 5,
+      "topic": "open-source robotics foundation models",
+      "development_count": 0,
+      "fresh_development_count": 0,
+      "fresh_claim_verdicts": {},
+      "failed_workers": [
+        {
+          "worker": "researcher",
+          "reason": "search_budget_exhausted"
+        }
+      ],
+      "charged_usage": {
+        "steps": 5,
+        "fetches": 1,
+        "tokens": 12673
+      },
+      "ledger": {
+        "460dec19-9e99-4115-86de-785cc3c8a30b": {
+          "worker": "researcher",
+          "allocated": {
+            "steps": 18,
+            "fetches": 16,
+            "tokens": 80000
+          },
+          "charged": {
+            "steps": 5,
+            "fetches": 1,
+            "tokens": 12673
+          },
+          "reported": {
+            "steps": 5,
+            "fetches": 1,
+            "tokens": 12673
+          }
+        }
+      },
+      "trace_metrics": {
+        "researcher": {
+          "trace_available": true,
+          "model_attempts_traced": 5,
+          "model_successes_traced": 5,
+          "successful_model_tokens_traced": 12673,
+          "failed_attempt_token_reservations_traced": 0,
+          "search_attempts_traced": 3,
+          "page_requests_traced": 1
+        },
+        "verifier": {
+          "trace_available": false,
+          "model_attempts_traced": 0,
+          "model_successes_traced": 0,
+          "successful_model_tokens_traced": 0,
+          "failed_attempt_token_reservations_traced": 0,
+          "search_attempts_traced": 0,
+          "page_requests_traced": 0
+        }
+      },
+      "worker_dispatches": [
+        {
+          "ts": "2026-11-25T08:03:47.980621+00:00",
+          "service": "orchestrator",
+          "run_id": "72b388a4-8d9b-45a9-8e8b-ee2de80d42cb",
+          "request_id": "460dec19-9e99-4115-86de-785cc3c8a30b",
+          "step": 0,
+          "direction": "out",
+          "endpoint_or_tool": "/research",
+          "status": 200,
+          "latency_ms": 140996.761,
+          "attempt": 1,
+          "tokens": 0
+        }
+      ]
+    },
+    {
+      "run_id": "6ff05126-d32d-4e07-8f3e-c084a4b0b47f",
+      "status": "partial",
+      "started_at": "2026-11-25T08:09:50.010003+00:00",
+      "completed_at": "2026-11-25T08:21:02.512000+00:00",
+      "duration_seconds": 672.501997,
+      "k": 5,
+      "topic": "open-source robotics foundation models",
+      "development_count": 2,
+      "fresh_development_count": 2,
+      "fresh_claim_verdicts": {
+        "supported": 2,
+        "unsupported": 1
+      },
+      "failed_workers": [
+        {
+          "worker": "researcher",
+          "reason": "token_budget_exhausted"
+        }
+      ],
+      "charged_usage": {
+        "steps": 16,
+        "fetches": 8,
+        "tokens": 82610
+      },
+      "ledger": {
+        "7444e1c2-d6c1-4672-99e9-463351bfef09": {
+          "worker": "researcher",
+          "allocated": {
+            "steps": 18,
+            "fetches": 16,
+            "tokens": 80000
+          },
+          "charged": {
+            "steps": 13,
+            "fetches": 6,
+            "tokens": 72822
+          },
+          "reported": {
+            "steps": 13,
+            "fetches": 6,
+            "tokens": 72822
+          }
+        },
+        "e690fb20-1554-4427-994c-0726e36415ff": {
+          "worker": "verifier",
+          "allocated": {
+            "steps": 7,
+            "fetches": 8,
+            "tokens": 40000
+          },
+          "charged": {
+            "steps": 3,
+            "fetches": 2,
+            "tokens": 9788
+          },
+          "reported": {
+            "steps": 3,
+            "fetches": 2,
+            "tokens": 9788
+          }
+        }
+      },
+      "trace_metrics": {
+        "researcher": {
+          "trace_available": true,
+          "model_attempts_traced": 13,
+          "model_successes_traced": 12,
+          "successful_model_tokens_traced": 48297,
+          "failed_attempt_token_reservations_traced": 24525,
+          "search_attempts_traced": 3,
+          "page_requests_traced": 6
+        },
+        "verifier": {
+          "trace_available": true,
+          "model_attempts_traced": 3,
+          "model_successes_traced": 3,
+          "successful_model_tokens_traced": 9788,
+          "failed_attempt_token_reservations_traced": 0,
+          "search_attempts_traced": 0,
+          "page_requests_traced": 2
+        }
+      },
+      "worker_dispatches": [
+        {
+          "ts": "2026-11-25T08:16:50.754683+00:00",
+          "service": "orchestrator",
+          "run_id": "6ff05126-d32d-4e07-8f3e-c084a4b0b47f",
+          "request_id": "7444e1c2-d6c1-4672-99e9-463351bfef09",
+          "step": 0,
+          "direction": "out",
+          "endpoint_or_tool": "/research",
+          "status": 503,
+          "latency_ms": 420388.765,
+          "attempt": 1,
+          "tokens": 0
+        },
+        {
+          "ts": "2026-11-25T08:19:50.773810+00:00",
+          "service": "orchestrator",
+          "run_id": "6ff05126-d32d-4e07-8f3e-c084a4b0b47f",
+          "request_id": "7444e1c2-d6c1-4672-99e9-463351bfef09",
+          "step": 0,
+          "direction": "out",
+          "endpoint_or_tool": "/research",
+          "status": 200,
+          "latency_ms": 16.148,
+          "attempt": 2,
+          "tokens": 0
+        },
+        {
+          "ts": "2026-11-25T08:21:02.499418+00:00",
+          "service": "orchestrator",
+          "run_id": "6ff05126-d32d-4e07-8f3e-c084a4b0b47f",
+          "request_id": "e690fb20-1554-4427-994c-0726e36415ff",
+          "step": 0,
+          "direction": "out",
+          "endpoint_or_tool": "/verify",
+          "status": 200,
+          "latency_ms": 71717.773,
+          "attempt": 1,
+          "tokens": 0
+        }
+      ]
+    },
+    {
+      "run_id": "c91e5bbc-5372-48e6-9dc3-b40e56a27e81",
+      "status": "partial",
+      "started_at": "2026-11-25T08:23:17.611331+00:00",
+      "completed_at": "2026-11-25T08:39:04.737131+00:00",
+      "duration_seconds": 947.1258,
+      "k": 5,
+      "topic": "open-source robotics foundation models",
+      "development_count": 4,
+      "fresh_development_count": 4,
+      "fresh_claim_verdicts": {
+        "unverified": 4
+      },
+      "failed_workers": [
+        {
+          "worker": "researcher",
+          "reason": "step_budget_exhausted"
+        },
+        {
+          "worker": "verifier",
+          "reason": "invalid_model_response"
+        }
+      ],
+      "charged_usage": {
+        "steps": 22,
+        "fetches": 16,
+        "tokens": 95879
+      },
+      "ledger": {
+        "aaf45e45-000e-41ca-b703-adcee4e2a4df": {
+          "worker": "researcher",
+          "allocated": {
+            "steps": 18,
+            "fetches": 16,
+            "tokens": 120000
+          },
+          "charged": {
+            "steps": 18,
+            "fetches": 12,
+            "tokens": 84700
+          },
+          "reported": {
+            "steps": 18,
+            "fetches": 12,
+            "tokens": 84700
+          }
+        },
+        "8263ff62-e173-4571-bab3-0d756457ba53": {
+          "worker": "verifier",
+          "allocated": {
+            "steps": 7,
+            "fetches": 8,
+            "tokens": 60000
+          },
+          "charged": {
+            "steps": 4,
+            "fetches": 4,
+            "tokens": 11179
+          },
+          "reported": {
+            "steps": 4,
+            "fetches": 4,
+            "tokens": 11179
+          }
+        }
+      },
+      "trace_metrics": {
+        "researcher": {
+          "trace_available": true,
+          "model_attempts_traced": 18,
+          "model_successes_traced": 18,
+          "successful_model_tokens_traced": 84700,
+          "failed_attempt_token_reservations_traced": 0,
+          "search_attempts_traced": 3,
+          "page_requests_traced": 12
+        },
+        "verifier": {
+          "trace_available": true,
+          "model_attempts_traced": 4,
+          "model_successes_traced": 4,
+          "successful_model_tokens_traced": 11179,
+          "failed_attempt_token_reservations_traced": 0,
+          "search_attempts_traced": 0,
+          "page_requests_traced": 4
+        }
+      },
+      "worker_dispatches": [
+        {
+          "ts": "2026-11-25T08:36:47.684486+00:00",
+          "service": "orchestrator",
+          "run_id": "c91e5bbc-5372-48e6-9dc3-b40e56a27e81",
+          "request_id": "aaf45e45-000e-41ca-b703-adcee4e2a4df",
+          "step": 0,
+          "direction": "out",
+          "endpoint_or_tool": "/research",
+          "status": 200,
+          "latency_ms": 810071.617,
+          "attempt": 1,
+          "tokens": 0
+        },
+        {
+          "ts": "2026-11-25T08:39:04.724774+00:00",
+          "service": "orchestrator",
+          "run_id": "c91e5bbc-5372-48e6-9dc3-b40e56a27e81",
+          "request_id": "8263ff62-e173-4571-bab3-0d756457ba53",
+          "step": 0,
+          "direction": "out",
+          "endpoint_or_tool": "/verify",
+          "status": 500,
+          "latency_ms": 137028.676,
+          "attempt": 1,
+          "tokens": 0
+        }
+      ]
+    },
+    {
+      "run_id": "99850bfa-e440-4638-8168-6658f7901c51",
+      "status": "partial",
+      "started_at": "2026-11-25T08:43:04.936098+00:00",
+      "completed_at": "2026-11-25T08:54:20.938468+00:00",
+      "duration_seconds": 676.00237,
+      "k": 3,
+      "topic": "open-source robotics foundation models",
+      "development_count": 3,
+      "fresh_development_count": 0,
+      "fresh_claim_verdicts": {},
+      "failed_workers": [
+        {
+          "worker": "researcher",
+          "reason": "provider_tool_validation"
+        }
+      ],
+      "charged_usage": {
+        "steps": 16,
+        "fetches": 6,
+        "tokens": 110668
+      },
+      "ledger": {
+        "ee01c256-81f0-41cb-87b7-48d0e665cf10": {
+          "worker": "researcher",
+          "allocated": {
+            "steps": 18,
+            "fetches": 16,
+            "tokens": 120000
+          },
+          "charged": {
+            "steps": 16,
+            "fetches": 6,
+            "tokens": 110668
+          },
+          "reported": {
+            "steps": 16,
+            "fetches": 6,
+            "tokens": 110668
+          }
+        }
+      },
+      "trace_metrics": {
+        "researcher": {
+          "trace_available": true,
+          "model_attempts_traced": 16,
+          "model_successes_traced": 9,
+          "successful_model_tokens_traced": 24390,
+          "failed_attempt_token_reservations_traced": 86278,
+          "search_attempts_traced": 1,
+          "page_requests_traced": 6
+        },
+        "verifier": {
+          "trace_available": false,
+          "model_attempts_traced": 0,
+          "model_successes_traced": 0,
+          "successful_model_tokens_traced": 0,
+          "failed_attempt_token_reservations_traced": 0,
+          "search_attempts_traced": 0,
+          "page_requests_traced": 0
+        }
+      },
+      "worker_dispatches": [
+        {
+          "ts": "2026-11-25T08:54:20.918844+00:00",
+          "service": "orchestrator",
+          "run_id": "99850bfa-e440-4638-8168-6658f7901c51",
+          "request_id": "ee01c256-81f0-41cb-87b7-48d0e665cf10",
+          "step": 0,
+          "direction": "out",
+          "endpoint_or_tool": "/research",
+          "status": 500,
+          "latency_ms": 675961.517,
+          "attempt": 1,
+          "tokens": 0
+        }
+      ]
+    },
+    {
+      "run_id": "5ccbeeab-a708-4ab6-8977-489efaf4e368",
+      "status": "complete",
+      "started_at": "2026-11-29T19:45:28.566860+00:00",
+      "completed_at": "2026-11-29T20:04:13.732475+00:00",
+      "duration_seconds": 1125.165615,
+      "k": 5,
+      "topic": "open-source robotics foundation models",
+      "development_count": 5,
+      "fresh_development_count": 5,
+      "fresh_claim_verdicts": {
+        "unsupported": 3,
+        "supported": 2
+      },
+      "failed_workers": [],
+      "charged_usage": {
+        "steps": 23,
+        "fetches": 12,
+        "tokens": 126337
+      },
+      "ledger": {
+        "d265326b-6ea5-46d3-a46b-a6851bef99a5": {
+          "worker": "researcher",
+          "allocated": {
+            "steps": 18,
+            "fetches": 16,
+            "tokens": 120000
+          },
+          "charged": {
+            "steps": 17,
+            "fetches": 6,
+            "tokens": 87845
+          },
+          "reported": {
+            "steps": 17,
+            "fetches": 6,
+            "tokens": 87845
+          }
+        },
+        "18776ad3-a2be-4c7b-a9bd-61ce54b141bd": {
+          "worker": "verifier",
+          "allocated": {
+            "steps": 7,
+            "fetches": 8,
+            "tokens": 60000
+          },
+          "charged": {
+            "steps": 6,
+            "fetches": 6,
+            "tokens": 38492
+          },
+          "reported": {
+            "steps": 6,
+            "fetches": 6,
+            "tokens": 38492
+          }
+        }
+      },
+      "trace_metrics": {
+        "researcher": {
+          "trace_available": true,
+          "model_attempts_traced": 17,
+          "model_successes_traced": 14,
+          "successful_model_tokens_traced": 49355,
+          "failed_attempt_token_reservations_traced": 38490,
+          "search_attempts_traced": 3,
+          "page_requests_traced": 6
+        },
+        "verifier": {
+          "trace_available": true,
+          "model_attempts_traced": 6,
+          "model_successes_traced": 5,
+          "successful_model_tokens_traced": 20335,
+          "failed_attempt_token_reservations_traced": 18157,
+          "search_attempts_traced": 0,
+          "page_requests_traced": 6
+        }
+      },
+      "worker_dispatches": [
+        {
+          "ts": "2026-11-29T19:57:30.076382+00:00",
+          "service": "orchestrator",
+          "run_id": "5ccbeeab-a708-4ab6-8977-489efaf4e368",
+          "request_id": "d265326b-6ea5-46d3-a46b-a6851bef99a5",
+          "step": 0,
+          "direction": "out",
+          "endpoint_or_tool": "/research",
+          "status": 200,
+          "latency_ms": 721483.245,
+          "attempt": 1,
+          "tokens": 0
+        },
+        {
+          "ts": "2026-11-29T19:57:30.721136+00:00",
+          "service": "orchestrator",
+          "run_id": "5ccbeeab-a708-4ab6-8977-489efaf4e368",
+          "request_id": "18776ad3-a2be-4c7b-a9bd-61ce54b141bd",
+          "step": 0,
+          "direction": "out",
+          "endpoint_or_tool": "/verify",
+          "status": 503,
+          "latency_ms": 636.559,
+          "attempt": 1,
+          "tokens": 0
+        },
+        {
+          "ts": "2026-11-29T20:04:00.744978+00:00",
+          "service": "orchestrator",
+          "run_id": "5ccbeeab-a708-4ab6-8977-489efaf4e368",
+          "request_id": "18776ad3-a2be-4c7b-a9bd-61ce54b141bd",
+          "step": 0,
+          "direction": "out",
+          "endpoint_or_tool": "/verify",
+          "status": "transport_error",
+          "latency_ms": 30020.504,
+          "attempt": 2,
+          "tokens": 0
+        },
+        {
+          "ts": "2026-11-29T20:04:13.658181+00:00",
+          "service": "orchestrator",
+          "run_id": "5ccbeeab-a708-4ab6-8977-489efaf4e368",
+          "request_id": "18776ad3-a2be-4c7b-a9bd-61ce54b141bd",
+          "step": 0,
+          "direction": "out",
+          "endpoint_or_tool": "/verify",
+          "status": 200,
+          "latency_ms": 10900.192,
+          "attempt": 3,
+          "tokens": 0
+        }
+      ]
+    },
+    {
+      "run_id": "39ca6bfb-7568-4a94-90a0-0a74c9c74b0e",
+      "status": "partial",
+      "started_at": "2026-11-29T20:11:17.383563+00:00",
+      "completed_at": "2026-11-29T20:25:48.168509+00:00",
+      "duration_seconds": 870.784946,
+      "k": 5,
+      "topic": "open-source robotics foundation models other than NVIDIA Isaac GR00T",
+      "development_count": 3,
+      "fresh_development_count": 3,
+      "fresh_claim_verdicts": {
+        "unverified": 3
+      },
+      "failed_workers": [
+        {
+          "worker": "researcher",
+          "reason": "step_budget_exhausted"
+        },
+        {
+          "worker": "verifier",
+          "reason": "provider_bad_response"
+        }
+      ],
+      "charged_usage": {
+        "steps": 20,
+        "fetches": 10,
+        "tokens": 102963
+      },
+      "ledger": {
+        "1e17b089-4870-4533-bbee-54a05a00969f": {
+          "worker": "researcher",
+          "allocated": {
+            "steps": 18,
+            "fetches": 16,
+            "tokens": 120000
+          },
+          "charged": {
+            "steps": 18,
+            "fetches": 8,
+            "tokens": 93363
+          },
+          "reported": {
+            "steps": 18,
+            "fetches": 8,
+            "tokens": 93363
+          }
+        },
+        "da08274e-ce57-464e-bf09-8abbf32b1576": {
+          "worker": "verifier",
+          "allocated": {
+            "steps": 7,
+            "fetches": 8,
+            "tokens": 60000
+          },
+          "charged": {
+            "steps": 2,
+            "fetches": 2,
+            "tokens": 9600
+          },
+          "reported": {
+            "steps": 2,
+            "fetches": 2,
+            "tokens": 9600
+          }
+        }
+      },
+      "trace_metrics": {
+        "researcher": {
+          "trace_available": true,
+          "model_attempts_traced": 18,
+          "model_successes_traced": 15,
+          "successful_model_tokens_traced": 41941,
+          "failed_attempt_token_reservations_traced": 51422,
+          "search_attempts_traced": 3,
+          "page_requests_traced": 8
+        },
+        "verifier": {
+          "trace_available": false,
+          "model_attempts_traced": 0,
+          "model_successes_traced": 0,
+          "successful_model_tokens_traced": 0,
+          "failed_attempt_token_reservations_traced": 0,
+          "search_attempts_traced": 0,
+          "page_requests_traced": 0
+        }
+      },
+      "worker_dispatches": [
+        {
+          "ts": "2026-11-29T20:24:47.475839+00:00",
+          "service": "orchestrator",
+          "run_id": "39ca6bfb-7568-4a94-90a0-0a74c9c74b0e",
+          "request_id": "1e17b089-4870-4533-bbee-54a05a00969f",
+          "step": 0,
+          "direction": "out",
+          "endpoint_or_tool": "/research",
+          "status": 200,
+          "latency_ms": 810070.659,
+          "attempt": 1,
+          "tokens": 0
+        },
+        {
+          "ts": "2026-11-29T20:25:48.147438+00:00",
+          "service": "orchestrator",
+          "run_id": "39ca6bfb-7568-4a94-90a0-0a74c9c74b0e",
+          "request_id": "da08274e-ce57-464e-bf09-8abbf32b1576",
+          "step": 0,
+          "direction": "out",
+          "endpoint_or_tool": "/verify",
+          "status": 500,
+          "latency_ms": 60644.367,
+          "attempt": 1,
+          "tokens": 0
+        }
+      ]
+    }
+  ]
+}

@@ -213,7 +213,7 @@ async def run(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--application-root", default="/Users/spyda/FNMS/lab2")
+    parser.add_argument("--application-root", default=str(ROOT))
     parser.add_argument("--smoke-evidence", default=str(ROOT / "evidence" / "render-smoke.json"))
     parser.add_argument("--output", default=str(ROOT / "evidence" / "render-cold-start.json"))
     parser.add_argument("--confirm-root-go-and-idle", action="store_true")

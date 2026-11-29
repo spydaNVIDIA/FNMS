@@ -1,0 +1,11 @@
+{
+  "run_id": "5ccbeeab-a708-4ab6-8977-489efaf4e368",
+  "status": "complete",
+  "services_exported": [
+    "orchestrator",
+    "researcher",
+    "verifier"
+  ],
+  "missing_service_logs": [],
+  "note": "Exported application records. This manifest does not certify live or Render execution."
+}

@@ -1,0 +1,12 @@
+{
+  "source": "User copied the deployed Render service application logs into this conversation on 2026-11-29. JSONL lines preserved without editing.",
+  "run_id": "5ccbeeab-a708-4ab6-8977-489efaf4e368",
+  "line_count": 15,
+  "first_ts": "2026-11-29T19:57:30.632201+00:00",
+  "last_ts": "2026-11-29T20:01:06.081734+00:00",
+  "successful_model_calls": 5,
+  "reported_successful_model_tokens": 20335,
+  "unknown_usage_token_reservation": 18157,
+  "page_fetch_hops": 6,
+  "limitation": "Covers every provider/page call and diagnostic cached response. The orchestrator retry scheduled after 20:03:30Z is later than this export and is separately captured by its caller trace."
+}

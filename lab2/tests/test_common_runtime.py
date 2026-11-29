@@ -3,6 +3,7 @@
 import asyncio
 import json
 import socket
+from types import SimpleNamespace
 from uuid import uuid4
 
 import httpx
@@ -274,5 +275,121 @@ def test_invalid_generated_tool_can_be_corrected_within_budget():
             ] == "corrected"
             assert ctx.usage.steps == count == 2
             assert ctx.usage.tokens > 200  # Failed attempt's unknown usage remains reserved.
+
+    asyncio.run(run())
+
+
+@pytest.mark.parametrize("model", ["openai/gpt-oss-20b", "openai/gpt-oss-120b"])
+def test_gpt_oss_research_uses_one_tool_call_with_bounded_reasoning(monkeypatch, model):
+    monkeypatch.setenv("MODEL_NAME", model)
+
+    async def run():
+        bodies = []
+
+        def handler(req):
+            bodies.append(json.loads(req.content))
+            return httpx.Response(
+                200,
+                json={
+                    "choices": [{"message": {"tool_calls": []}}],
+                    "usage": {"total_tokens": 200},
+                },
+            )
+
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            ctx = Context("researcher", request(), client=client)
+            await ctx.model(
+                [{"role": "user", "content": "Choose the next action"}],
+                tools=[{"type": "function", "function": {"name": "finish"}}],
+                max_output_tokens=1800,
+            )
+        assert bodies[0]["parallel_tool_calls"] is False
+        assert bodies[0]["reasoning_effort"] == "low"
+        assert bodies[0]["max_tokens"] == 1800
+        assert "disable_tool_validation" not in bodies[0]
+        assert ctx.usage.steps == 1
+        assert ctx.usage.tokens == 200
+
+    asyncio.run(run())
+
+
+@pytest.mark.parametrize(
+    "model, tools, response_format",
+    [
+        ("llama-3.3-70b-versatile", [{"type": "function", "function": {"name": "finish"}}], None),
+        ("openai/gpt-oss-120b", None, {"type": "json_object"}),
+    ],
+)
+def test_tool_reasoning_options_do_not_change_other_models_or_verification(
+    monkeypatch, model, tools, response_format
+):
+    monkeypatch.setenv("MODEL_NAME", model)
+
+    async def run():
+        bodies = []
+
+        def handler(req):
+            bodies.append(json.loads(req.content))
+            return httpx.Response(
+                200,
+                json={
+                    "choices": [{"message": {"content": "{}"}}],
+                    "usage": {"total_tokens": 200},
+                },
+            )
+
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            ctx = Context("verifier", request(), client=client)
+            await ctx.model(
+                [{"role": "user", "content": "Verify this claim"}],
+                tools=tools,
+                response_format=response_format,
+            )
+        assert "parallel_tool_calls" not in bodies[0]
+        assert "reasoning_effort" not in bodies[0]
+        if response_format:
+            assert bodies[0]["response_format"] == response_format
+
+    asyncio.run(run())
+
+
+@pytest.mark.parametrize("operation, tool", [("model", "model"), ("search", "search_web"), ("fetch", "fetch_article")])
+@pytest.mark.parametrize("scope_expired", [True, False, None])
+def test_cancelled_call_trace_uses_expired_scope_even_before_clock_deadline(
+    monkeypatch, operation, tool, scope_expired
+):
+    """Simulate early timer delivery independently of event-loop clock resolution."""
+    monkeypatch.setenv("TAVILY_API_KEY", "offline-fixture-key")
+    monkeypatch.setattr(Context, "remaining_seconds", property(lambda self: 0.000296))
+    events = []
+    monkeypatch.setattr("common.runtime.emit", lambda *args, **event: events.append(event))
+
+    async def cancelled_provider(req):
+        raise asyncio.CancelledError
+
+    async def run():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(cancelled_provider)) as client:
+            context = Context("researcher", request(), client=client)
+            if scope_expired is not None:
+                context.deadline_scope = SimpleNamespace(expired=lambda: scope_expired)
+            with pytest.raises(asyncio.CancelledError):
+                if operation == "model":
+                    await context.model([{"role": "user", "content": "fixture"}])
+                elif operation == "search":
+                    await context.search("fixture")
+                else:
+                    await context.fetch("https://93.184.216.34/")
+            assert context.remaining_seconds > 0
+            if operation == "model":
+                assert context.usage.steps == 1
+                assert context.usage.tokens > 0  # The interrupted call keeps its reservation.
+            elif operation == "search":
+                assert context.search_calls == 1
+            else:
+                assert context.usage.fetches == 1
+        assert len(events) == 1
+        assert events[0]["endpoint_or_tool"] == tool
+        expected = "time_budget_exhausted" if scope_expired else "interrupted"
+        assert events[0]["status"] == expected
 
     asyncio.run(run())

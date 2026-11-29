@@ -1,0 +1,237 @@
+{
+  "application_root": "/Users/spyda/FNMS/lab2",
+  "caller_policy": {
+    "backoff_seconds": 1,
+    "cold_start_allowance_seconds": 90,
+    "max_attempts": 1
+  },
+  "classification": "cache_loss_with_slow_wakeup_observed",
+  "cold_caller_timeout_seconds": 96,
+  "cold_minus_warm_seconds": 32.640625,
+  "earliest_eligible_at": "2026-11-25T08:43:10.847145+00:00",
+  "finished_at": "2026-11-25T08:44:07.231275+00:00",
+  "identical_cached_response": true,
+  "idle_seconds_before_first_request": 983.292651,
+  "interpretation_limit": "Cache loss plus a slow first response and fast replay is evidence of process loss/wakeup. Render logs are needed to distinguish idle spin-down conclusively from deployment or another concurrent restart.",
+  "kind": "actual_render_idle_probe_via_orchestrator",
+  "model_or_search_calls_requested": 0,
+  "observations": [
+    {
+      "caller_elapsed_seconds": 32.866169,
+      "caller_timeout_seconds": 96.0,
+      "charged_usage": {
+        "fetches": 0,
+        "steps": 0,
+        "tokens": 0
+      },
+      "completed_at": "2026-11-25T08:44:07.005628+00:00",
+      "http_statuses": [
+        200
+      ],
+      "label": "first_request_after_idle_changed_body",
+      "outcome_error": null,
+      "response": {
+        "error": null,
+        "request_id": "7473efcd-262b-41bc-ae75-c7c4382e10de",
+        "result": {
+          "verdicts": [
+            {
+              "claim_id": "blocked-1",
+              "evidence": null,
+              "verdict": "unreachable"
+            },
+            {
+              "claim_id": "blocked-2",
+              "evidence": null,
+              "verdict": "unreachable"
+            },
+            {
+              "claim_id": "blocked-3",
+              "evidence": null,
+              "verdict": "unreachable"
+            },
+            {
+              "claim_id": "blocked-4",
+              "evidence": null,
+              "verdict": "unreachable"
+            },
+            {
+              "claim_id": "blocked-5",
+              "evidence": null,
+              "verdict": "unreachable"
+            },
+            {
+              "claim_id": "blocked-6",
+              "evidence": null,
+              "verdict": "unreachable"
+            }
+          ]
+        },
+        "run_id": "27dc8428-cd51-4060-8e51-c09de271a8dd",
+        "status": "complete",
+        "usage": {
+          "fetches": 0,
+          "steps": 0,
+          "tokens": 0
+        }
+      },
+      "started_at": "2026-11-25T08:43:34.139796+00:00"
+    },
+    {
+      "caller_elapsed_seconds": 0.225544,
+      "caller_timeout_seconds": 96.0,
+      "charged_usage": {
+        "fetches": 0,
+        "steps": 0,
+        "tokens": 0
+      },
+      "completed_at": "2026-11-25T08:44:07.231213+00:00",
+      "http_statuses": [
+        200
+      ],
+      "label": "immediate_exact_cached_replay",
+      "outcome_error": null,
+      "response": {
+        "error": null,
+        "request_id": "7473efcd-262b-41bc-ae75-c7c4382e10de",
+        "result": {
+          "verdicts": [
+            {
+              "claim_id": "blocked-1",
+              "evidence": null,
+              "verdict": "unreachable"
+            },
+            {
+              "claim_id": "blocked-2",
+              "evidence": null,
+              "verdict": "unreachable"
+            },
+            {
+              "claim_id": "blocked-3",
+              "evidence": null,
+              "verdict": "unreachable"
+            },
+            {
+              "claim_id": "blocked-4",
+              "evidence": null,
+              "verdict": "unreachable"
+            },
+            {
+              "claim_id": "blocked-5",
+              "evidence": null,
+              "verdict": "unreachable"
+            },
+            {
+              "claim_id": "blocked-6",
+              "evidence": null,
+              "verdict": "unreachable"
+            }
+          ]
+        },
+        "run_id": "27dc8428-cd51-4060-8e51-c09de271a8dd",
+        "status": "complete",
+        "usage": {
+          "fetches": 0,
+          "steps": 0,
+          "tokens": 0
+        }
+      },
+      "started_at": "2026-11-25T08:44:07.005678+00:00"
+    }
+  ],
+  "origin": "https://fnms-lab2-verifier.onrender.com",
+  "original_request": {
+    "budget": {
+      "max_fetches": 10,
+      "max_steps": 0,
+      "max_tokens": 0
+    },
+    "payload": {
+      "claims": [
+        {
+          "claim_id": "blocked-1",
+          "source_url": "http://169.254.169.254/",
+          "text": "This is an explicit blocked-address smoke fixture."
+        },
+        {
+          "claim_id": "blocked-2",
+          "source_url": "http://localhost/",
+          "text": "This is an explicit blocked-address smoke fixture."
+        },
+        {
+          "claim_id": "blocked-3",
+          "source_url": "http://[::1]/",
+          "text": "This is an explicit blocked-address smoke fixture."
+        },
+        {
+          "claim_id": "blocked-4",
+          "source_url": "http://[fc00::1]/",
+          "text": "This is an explicit blocked-address smoke fixture."
+        },
+        {
+          "claim_id": "blocked-5",
+          "source_url": "http://[fe80::1]/",
+          "text": "This is an explicit blocked-address smoke fixture."
+        },
+        {
+          "claim_id": "blocked-6",
+          "source_url": "http://0.0.0.0/",
+          "text": "This is an explicit blocked-address smoke fixture."
+        }
+      ]
+    },
+    "request_id": "7473efcd-262b-41bc-ae75-c7c4382e10de",
+    "run_id": "27dc8428-cd51-4060-8e51-c09de271a8dd",
+    "time_budget_ms": 5000
+  },
+  "probe_request": {
+    "budget": {
+      "max_fetches": 10,
+      "max_steps": 0,
+      "max_tokens": 0
+    },
+    "payload": {
+      "claims": [
+        {
+          "claim_id": "blocked-1",
+          "source_url": "http://169.254.169.254/",
+          "text": "This is an explicit blocked-address smoke fixture."
+        },
+        {
+          "claim_id": "blocked-2",
+          "source_url": "http://localhost/",
+          "text": "This is an explicit blocked-address smoke fixture."
+        },
+        {
+          "claim_id": "blocked-3",
+          "source_url": "http://[::1]/",
+          "text": "This is an explicit blocked-address smoke fixture."
+        },
+        {
+          "claim_id": "blocked-4",
+          "source_url": "http://[fc00::1]/",
+          "text": "This is an explicit blocked-address smoke fixture."
+        },
+        {
+          "claim_id": "blocked-5",
+          "source_url": "http://[fe80::1]/",
+          "text": "This is an explicit blocked-address smoke fixture."
+        },
+        {
+          "claim_id": "blocked-6",
+          "source_url": "http://0.0.0.0/",
+          "text": "This is an explicit blocked-address smoke fixture."
+        }
+      ]
+    },
+    "request_id": "7473efcd-262b-41bc-ae75-c7c4382e10de",
+    "run_id": "27dc8428-cd51-4060-8e51-c09de271a8dd",
+    "time_budget_ms": 6000
+  },
+  "registry_lost": true,
+  "registry_retained": false,
+  "request_change": "Only time_budget_ms changes, from 5000 to 6000; both original UUIDs are reused.",
+  "smoke_last_contact_at": "2026-11-25T08:27:10.847145+00:00",
+  "zero_charged_usage": true,
+  "zero_reported_usage": true
+}

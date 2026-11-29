@@ -89,6 +89,11 @@ does not receive researcher summaries, reasoning, fetched text, or saved state.
 
 The researcher requires K distinct developments at successful finish. A fetch count
 does not determine readiness. `remember_development` preserves useful partial work.
+Once K findings are saved, the model calls `finish` with their IDs in ranked order;
+Python checks those IDs and their fetched-source provenance before accepting them.
+The internal save tool takes four strings: ID, title, one factual claim, and URL.
+Python builds the summary and stable claim ID. This keeps the model responsible
+for research decisions while avoiding repeated, nested report serialization.
 The verifier may reuse a page within one request, but never a researcher page or a
 cross-run source cache. Unsupported claims remain visible, clearly labeled.
 
@@ -209,6 +214,20 @@ authenticated UI. Render's service logs contain JSONL traces on stdout; export t
 relevant verifier entries before log retention expires. Local disk and idempotency
 cache do not survive Render restarts/spin-down.
 
+To collect a remote run's trace, open the verifier service's **Logs** page, choose
+a time range containing the run, and search for its run UUID. On macOS,
+**Command+Shift+C** copies the displayed logs ([Render log controls](https://render.com/docs/logging)).
+Save the application JSON objects as one object per line, without dashboard
+prefixes, then pass that file to the exporter:
+
+```bash
+./scripts/export.sh --run-id <RUN_UUID> --verifier-log /path/to/verifier.jsonl
+```
+
+Use a new `--output` directory if that run was already exported. The manifest
+explicitly lists missing service logs; it does not substitute local verifier logs
+for work that ran on Render.
+
 To measure a real cold start, let the deployed verifier idle for >15 minutes without
 health polling, then run again. Compare caller latency against worker processing
 latency using the same request ID; record the result rather than substituting a
@@ -234,3 +253,13 @@ See `REQUIREMENTS.md` for coverage and `ORCHESTRATION.md` for design reasoning a
 measured results. Generate enough actual runs to hand-check every unsupported claim
 and ten randomly sampled supported claims. The audit helper selects the sample but
 does not invent human judgments. No Lab 2 day-apart naming rule is imposed.
+
+The November 29 recheck passed 215 offline tests, Ruff, 32 PostgreSQL checks,
+11 actual HTTP checks using the deployed verifier, and Chromium checks for active
+run polling, authentication, history, safe text rendering, and mobile layout.
+The prior tracker also passed 44 tests from a fresh isolated Git checkout and
+dependency installation. These checks are separate from the live research and
+student audit evidence; their current status is recorded in `REQUIREMENTS.md`.
+The completed remote trial `5ccbeeab-a708-4ab6-8977-489efaf4e368` has five findings
+and all three service logs in its `evidence/` bundle. Terminal browser checks also
+confirmed that polling stops and the run button re-enables after completion.

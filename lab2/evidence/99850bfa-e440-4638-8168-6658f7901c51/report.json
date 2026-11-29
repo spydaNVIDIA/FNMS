@@ -1,0 +1,98 @@
+{
+  "run_id": "99850bfa-e440-4638-8168-6658f7901c51",
+  "topic": "open-source robotics foundation models",
+  "k": 3,
+  "status": "partial",
+  "message": "No new results; previous ranking is stale.",
+  "failed_workers": [
+    {
+      "worker": "researcher",
+      "reason": "provider_tool_validation"
+    }
+  ],
+  "developments": [
+    {
+      "id": "octo-2024",
+      "title": "Octo foundation model",
+      "summary": "Octo is an open-source generalist robot policy trained on 800k trajectories using a transformer diffusion architecture.",
+      "claims": [
+        {
+          "claim_id": "octo-claim-1",
+          "text": "Octo models are transformer-based diffusion policies trained on a diverse mix of 800k robot trajectories.",
+          "source_url": "https://raw.githubusercontent.com/octo-models/octo/HEAD/README.md",
+          "verdict": "unverified",
+          "evidence": null
+        }
+      ],
+      "rank": 1,
+      "stale": true,
+      "bucket": "still"
+    },
+    {
+      "id": "pi0-2024",
+      "title": "Pi0 general-purpose robot foundation model",
+      "summary": "Pi0 combines a large vision-language model backbone (initialized from PaliGemma) with a diffusion transformer action expert for vision-language-action robotics.",
+      "claims": [
+        {
+          "claim_id": "pi0-claim-1",
+          "text": "Pi0 integrates a large vision-language model backbone initialized from PaliGemma with a diffusion transformer action expert for vision-language-action robotics.",
+          "source_url": "https://docs.openedgeplatform.intel.com/2026.1/edge-ai-suites/robotics-ai-suite/embodied/model_tutorials/model_pi0.html",
+          "verdict": "unverified",
+          "evidence": null
+        }
+      ],
+      "rank": 2,
+      "stale": true,
+      "bucket": "still"
+    },
+    {
+      "id": "spear-2024",
+      "title": "SPEAR-1 European open-weight robotics foundation model",
+      "summary": "SPEAR-1 is the first European open-weight robotic foundation model that achieves state-of-the-art performance using 20\u00d7 less robot data by leveraging non-robotic 3D data.",
+      "claims": [
+        {
+          "claim_id": "spear-claim-1",
+          "text": "SPEAR-1 is the first European-made open-weight robotic AI foundation model and outperforms existing state-of-the-art models while using 20x less robotic data.",
+          "source_url": "https://spear.insait.ai/",
+          "verdict": "unverified",
+          "evidence": null
+        }
+      ],
+      "rank": 3,
+      "stale": true,
+      "bucket": "still"
+    }
+  ],
+  "dropped": [],
+  "ledger": {
+    "ee01c256-81f0-41cb-87b7-48d0e665cf10": {
+      "worker": "researcher",
+      "allocated": {
+        "steps": 18,
+        "fetches": 16,
+        "tokens": 120000
+      },
+      "charged": {
+        "steps": 16,
+        "fetches": 6,
+        "tokens": 110668
+      },
+      "reported": {
+        "steps": 16,
+        "fetches": 6,
+        "tokens": 110668
+      }
+    }
+  },
+  "total_budget": {
+    "max_steps": 25,
+    "max_fetches": 24,
+    "max_tokens": 180000
+  },
+  "charged_usage": {
+    "steps": 16,
+    "fetches": 6,
+    "tokens": 110668
+  },
+  "completed_at": "2026-11-25T08:54:20.926631+00:00"
+}
