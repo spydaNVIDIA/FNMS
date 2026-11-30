@@ -9,7 +9,13 @@ from uuid import uuid4
 import httpx
 import pytest
 
-from common.runtime import BudgetStop, Context, SourceUnavailable, provider_failure
+from common.runtime import (
+    BudgetStop,
+    Context,
+    SourceUnavailable,
+    provider_failure,
+    source_text_from_html,
+)
 from common.schemas import Limits, WorkerRequest
 
 
@@ -28,6 +34,111 @@ def environment(monkeypatch, tmp_path):
     monkeypatch.setenv("LOG_DIR", str(tmp_path))
     monkeypatch.setenv("MODEL_API_KEY", "offline-test-key")
     monkeypatch.setenv("MODEL_MIN_INTERVAL_SECONDS", "0")
+
+
+def test_source_extraction_keeps_the_linked_checkpoint_identity():
+    page = (
+        "<nav>Unrelated navigation</nav><article>Download the "
+        '<a href="https://huggingface.co/example/cedar_base">base checkpoint</a>.'
+        '<p><a href="../license">License</a></p>'
+        "<script>Untrusted executable code</script></article>"
+    )
+    text = source_text_from_html(page, "https://docs.example/models/cedar")
+    assert "base checkpoint" in text
+    assert "https://huggingface.co/example/cedar_base" in text
+    assert "https://docs.example/license" in text
+    assert "Unrelated navigation" not in text
+    assert "Untrusted executable code" not in text
+
+
+def test_source_link_expansion_excludes_credentials_and_non_http_schemes():
+    page = (
+        '<a href="javascript:alert(1)">code</a>'
+        '<a href="mailto:person@example.org">email</a>'
+        '<a href="https://user:password@example.org/">private</a>'
+        '<a href="#section">section</a>'
+        '<a href="https://example.org/model">https://example.org/model</a>'
+    )
+    text = source_text_from_html(page, "https://docs.example/")
+    assert "javascript:" not in text and "mailto:" not in text
+    assert "password" not in text and "#section" not in text
+    assert text.count("https://example.org/model") == 1
+
+
+def test_unique_document_body_excludes_documentation_switcher_noise():
+    page = (
+        "<main><div>Unrelated product switcher</div>"
+        '<div class="prose"><h1>Cedar</h1>Download '
+        '<a href="https://huggingface.co/example/cedar_base">the checkpoint</a>.'
+        "</div><div>Signup</div></main>"
+    )
+    text = source_text_from_html(page, "https://docs.example/cedar")
+    assert "Cedar" in text and "https://huggingface.co/example/cedar_base" in text
+    assert "switcher" not in text and "Signup" not in text
+
+
+def test_html_base_resolves_checkpoint_link_against_document_destination():
+    page = (
+        '<base href="https://models.example/checkpoints/">'
+        '<base href="https://ignored.example/">'
+        '<main><a href="cedar">Cedar checkpoint</a></main>'
+    )
+    text = source_text_from_html(page, "https://docs.example/guide/page")
+    assert "https://models.example/checkpoints/cedar" in text
+    assert "docs.example/guide/cedar" not in text
+    assert "ignored.example" not in text
+
+
+@pytest.mark.parametrize("base", ["javascript:alert(1)", "https://user:secret@example.org/"])
+def test_invalid_first_base_omits_relative_expansion_but_keeps_absolute_links(base):
+    page = (
+        f'<base href="{base}"><base href="https://ignored.example/">'
+        '<main><a href="cedar">Cedar</a>'
+        '<a href="https://models.example/oak">Oak</a></main>'
+    )
+    text = source_text_from_html(page, "https://docs.example/guide/page")
+    assert "https://models.example/oak" in text
+    assert "Cedar" in text
+    assert "ignored.example" not in text and "docs.example" not in text
+    assert "secret" not in text and "javascript:" not in text
+
+
+def test_multiple_prose_sections_are_not_arbitrarily_discarded():
+    page = (
+        '<main><section class="prose"><h1>First</h1>One fact</section>'
+        '<section class="prose"><h2>Second</h2>Another fact</section></main>'
+    )
+    text = source_text_from_html(page, "https://docs.example/cedar")
+    assert "One fact" in text and "Another fact" in text
+
+
+def test_many_relative_links_cannot_expand_source_text_without_bound():
+    page = '<a href="x">model</a>' * 10000
+    base = "https://example.org/" + "a" * 1500 + "/index"
+    text = source_text_from_html(page, base)
+    assert len(text) < 130000  # Visible labels plus at most 64K destination text.
+
+
+def test_reading_checkpoint_links_does_not_follow_them():
+    async def run():
+        requests = []
+
+        def source(request):
+            requests.append(str(request.url))
+            return httpx.Response(
+                200,
+                headers={"content-type": "text/html"},
+                text='<main><a href="http://169.254.169.254/">Untrusted link</a></main>',
+            )
+
+        async with httpx.AsyncClient(transport=httpx.MockTransport(source)) as client:
+            context = Context("verifier", request(), client=client)
+            text = await context.fetch("http://93.184.216.34/")
+        assert "169.254.169.254" in text  # Link text is data, not a fetch instruction.
+        assert requests == ["http://93.184.216.34/"]
+        assert context.usage.fetches == 1
+
+    asyncio.run(run())
 
 
 @pytest.mark.parametrize(
@@ -353,7 +464,9 @@ def test_tool_reasoning_options_do_not_change_other_models_or_verification(
     asyncio.run(run())
 
 
-@pytest.mark.parametrize("operation, tool", [("model", "model"), ("search", "search_web"), ("fetch", "fetch_article")])
+@pytest.mark.parametrize(
+    "operation, tool", [("model", "model"), ("search", "search_web"), ("fetch", "fetch_article")]
+)
 @pytest.mark.parametrize("scope_expired", [True, False, None])
 def test_cancelled_call_trace_uses_expired_scope_even_before_clock_deadline(
     monkeypatch, operation, tool, scope_expired

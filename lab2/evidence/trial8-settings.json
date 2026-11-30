@@ -1,0 +1,14 @@
+{
+  "recorded_at": "2026-11-29T20:57:25.408252+00:00",
+  "trial": 8,
+  "run_id": "f31c23b4-dcf5-4a9a-9cfb-c51bd54bc5a8",
+  "worker_source_commit": "6faadc5",
+  "local_researcher_model": "openai/gpt-oss-120b",
+  "local_model_interval_seconds": 45.0,
+  "verifier_url": "https://fnms-lab2-verifier.onrender.com",
+  "k": 5,
+  "topic": "Publicly released checkpoints and documented training datasets for open-source robotics foundation models",
+  "configuration_note": "The local researcher uses the documented default model. The remote verifier remained at the user-confirmed Live deployment; the local launcher does not inspect its secret environment.",
+  "evaluation_note": "Topic varied to broaden the audit beyond parameter counts. All generated verdicts, including failures and mistaken supported labels, remain in the evaluation population.",
+  "env_file_mode": "0o600"
+}

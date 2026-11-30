@@ -1,0 +1,59 @@
+{
+  "run_id": "f31c23b4-dcf5-4a9a-9cfb-c51bd54bc5a8",
+  "checked_at": "2026-11-29T21:14:11.530Z",
+  "api_snapshot_matches_saved_file": true,
+  "api_status": "partial",
+  "api_failed_workers": [
+    {
+      "worker": "researcher",
+      "reason": "step_budget_exhausted"
+    }
+  ],
+  "selected_run_id": "f31c23b4-dcf5-4a9a-9cfb-c51bd54bc5a8",
+  "metadata": "11/29/2026, 12:56:28 PM · partial · 949 seconds",
+  "failure_message": "researcher: step_budget_exhausted",
+  "finding_count": 5,
+  "labels": [
+    "unreachable",
+    "unsupported",
+    "supported",
+    "unsupported",
+    "supported"
+  ],
+  "source_links": [
+    "https://physicalailab.io/en/robot-foundation-model-guide",
+    "https://raw.githubusercontent.com/openvla/openvla/HEAD/README.md",
+    "https://www.ay-robots.com/arena/smolvla",
+    "https://www.techtimes.com/articles/317129/20260525/open-source-robotics-ai-reaches-inflection-point-lerobot-hub-surpasses-58000-datasets-in-one-year.htm",
+    "https://voxel51.com/glossary/smolvla"
+  ],
+  "excerpts": [
+    {
+      "label": "unreachable",
+      "evidence": null
+    },
+    {
+      "label": "unsupported",
+      "evidence": null
+    },
+    {
+      "label": "supported",
+      "evidence": "The Hub safetensors index for lerobot/smolvla_base reports 450,046,176 parameters (446,772,624 in BF16 plus 3,273,552 in F32)."
+    },
+    {
+      "label": "unsupported",
+      "evidence": null
+    },
+    {
+      "label": "supported",
+      "evidence": "it was pretrained on 481 community datasets from the Hugging Face Hub, about 22,900 episodes and 10.6 million frames"
+    }
+  ],
+  "run_button_disabled_for_other_active_run": true,
+  "javascript_errors": [],
+  "provider_calls_triggered": 0,
+  "ui_labels_match_snapshot": true,
+  "ui_source_links_match_snapshot": true,
+  "ui_excerpts_match_snapshot": true,
+  "passed": true
+}

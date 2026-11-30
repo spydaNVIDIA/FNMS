@@ -1,0 +1,120 @@
+{
+  "run_id": "39ca6bfb-7568-4a94-90a0-0a74c9c74b0e",
+  "topic": "open-source robotics foundation models other than NVIDIA Isaac GR00T",
+  "k": 5,
+  "status": "partial",
+  "message": "Research and verification results.",
+  "failed_workers": [
+    {
+      "worker": "researcher",
+      "reason": "step_budget_exhausted"
+    },
+    {
+      "worker": "verifier",
+      "reason": "provider_bad_response"
+    }
+  ],
+  "developments": [
+    {
+      "id": "dev-openvla-7b",
+      "title": "OpenVLA 7B Vision\u2011Language\u2011Action Model",
+      "summary": "OpenVLA 7B VLA model released June\u00a02024 MIT licensed",
+      "claims": [
+        {
+          "claim_id": "c1",
+          "text": "OpenVLA is an open-source 7-billion-parameter Vision\u2011Language\u2011Action model released in June\u00a02024 under the MIT license.",
+          "source_url": "https://jimmyresearch.com/entities/openvla",
+          "verdict": "unverified",
+          "evidence": null
+        }
+      ],
+      "rank": 1,
+      "stale": false,
+      "bucket": "new"
+    },
+    {
+      "id": "dev-octo-93m",
+      "title": "Octo 93M Transformer Diffusion Policy",
+      "summary": "Octo 93M transformer diffusion policy",
+      "claims": [
+        {
+          "claim_id": "c2",
+          "text": "Octo is a transformer-based diffusion policy open-source generalist robot policy released in 2024 with 93M parameters, trained on 800k Open X-Embodiment trajectories.",
+          "source_url": "https://robotics.growbotics.ai/projects/foundation-models/octo",
+          "verdict": "unverified",
+          "evidence": null
+        }
+      ],
+      "rank": 2,
+      "stale": false,
+      "bucket": "new"
+    },
+    {
+      "id": "dev-smolvla-450m",
+      "title": "SmolVLA 450M",
+      "summary": "SmolVLA 450M Vision\u2011Language\u2011Action model",
+      "claims": [
+        {
+          "claim_id": "c3",
+          "text": "SmolVLA 450M is an open-source 450\u2011million\u2011parameter Vision\u2011Language\u2011Action model released under a public license via LeRobot.",
+          "source_url": "https://www.physicalaifield.com/blog/robot-foundation-models-explained",
+          "verdict": "unverified",
+          "evidence": null
+        }
+      ],
+      "rank": 3,
+      "stale": false,
+      "bucket": "new"
+    }
+  ],
+  "dropped": [],
+  "ledger": {
+    "1e17b089-4870-4533-bbee-54a05a00969f": {
+      "worker": "researcher",
+      "allocated": {
+        "steps": 18,
+        "fetches": 16,
+        "tokens": 120000
+      },
+      "charged": {
+        "steps": 18,
+        "fetches": 8,
+        "tokens": 93363
+      },
+      "reported": {
+        "steps": 18,
+        "fetches": 8,
+        "tokens": 93363
+      }
+    },
+    "da08274e-ce57-464e-bf09-8abbf32b1576": {
+      "worker": "verifier",
+      "allocated": {
+        "steps": 7,
+        "fetches": 8,
+        "tokens": 60000
+      },
+      "charged": {
+        "steps": 2,
+        "fetches": 2,
+        "tokens": 9600
+      },
+      "reported": {
+        "steps": 2,
+        "fetches": 2,
+        "tokens": 9600
+      }
+    }
+  },
+  "total_budget": {
+    "max_steps": 25,
+    "max_fetches": 24,
+    "max_tokens": 180000
+  },
+  "charged_usage": {
+    "steps": 20,
+    "fetches": 10,
+    "tokens": 102963
+  },
+  "completed_at": "2026-11-29T20:25:48.150727+00:00"
+}

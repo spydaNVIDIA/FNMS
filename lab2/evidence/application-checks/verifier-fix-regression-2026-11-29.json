@@ -1,0 +1,30 @@
+{
+  "recorded_at": "2026-11-29T22:59:57.654299+00:00",
+  "kind": "verifier_fix_regression",
+  "tests": {
+    "passed": 262,
+    "failed": 0,
+    "warnings": 3,
+    "seconds": 4.05,
+    "warnings_kind": "dependency deprecations"
+  },
+  "ruff_passed": true,
+  "http_checks": {
+    "passed": 11,
+    "total": 11,
+    "artifact": "http-verifier-fix-2026-11-29.json"
+  },
+  "model_or_search_calls_for_these_checks": 0,
+  "coverage": [
+    "source context beyond the first 14,000 characters",
+    "source gaps, order, and neighboring negation",
+    "shared quotation, schema, and provider-response correction",
+    "mandatory invalid-evidence downgrade",
+    "budget and deadline fallback",
+    "provider failure propagation",
+    "comparison source equality and no answer leakage",
+    "comparison global caps, quota stop, and pacing"
+  ],
+  "semantic_improvement_certified": false,
+  "note": "Live comparison and application trials recorded separately. These tests use controlled providers."
+}

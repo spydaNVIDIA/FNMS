@@ -1,0 +1,37 @@
+{
+  "recheck": "/Users/spyda/FNMS/lab2/evidence/verifier-v2-1-date-recheck-2026-11-29.json",
+  "recheck_sha256": "89809c9494d5cc28bb21f55d81c82f7606eeabdb4fff05e775b0713531de3006",
+  "checks": {
+    "same_exact_claim_as_v2": true,
+    "source_bytes_match_v2_frozen_page": true,
+    "code_hashes_match_actual_code": true,
+    "launcher_hash_matches": true,
+    "recorded_guard_replay_matches_independent_replay": true,
+    "correct_unsupported_result": true,
+    "trace_events_match_request_and_run": true,
+    "trace_model_accounting_matches_usage": true,
+    "within_two_call_30k_token_zero_fetch_cap": true,
+    "no_search_or_fetch_events": true,
+    "pacing_consistent_with_45_seconds_at_0_1s_resolution": true
+  },
+  "all_checks_passed": true,
+  "status": "complete",
+  "verdict": "unsupported",
+  "usage": {
+    "steps": 2,
+    "fetches": 0,
+    "tokens": 10407
+  },
+  "duration_seconds": 46.011511,
+  "previous_v2_verdict": "supported",
+  "current_verifier_trace_statuses": [
+    "date_repair_requested",
+    "unsupported_ambiguous_event_date"
+  ],
+  "minimum_inferred_model_interval_seconds": 45.000745,
+  "limitations": [
+    "Single updated-arm confirmation of a previously reviewed regression using frozen V2 source text.",
+    "No fresh source fetch, baseline rerun, full application run, or Render deployment check occurred.",
+    "This observation must not be merged with V2 into a synthetic three-case paired accuracy score."
+  ]
+}

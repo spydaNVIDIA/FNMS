@@ -1,5 +1,5 @@
 {
-  "observed_at": "2026-11-29T20:26:05.650134+00:00",
+  "observed_at": "2026-11-29T23:45:27.771914+00:00",
   "method": "Authenticated application history, genuine local JSONL, and user-exported Render JSONL. Exact duplicate imported lines are counted once. Missing traces are not zero activity.",
   "runs": [
     {
@@ -608,13 +608,13 @@
           "page_requests_traced": 8
         },
         "verifier": {
-          "trace_available": false,
-          "model_attempts_traced": 0,
-          "model_successes_traced": 0,
-          "successful_model_tokens_traced": 0,
-          "failed_attempt_token_reservations_traced": 0,
+          "trace_available": true,
+          "model_attempts_traced": 2,
+          "model_successes_traced": 1,
+          "successful_model_tokens_traced": 2734,
+          "failed_attempt_token_reservations_traced": 6866,
           "search_attempts_traced": 0,
-          "page_requests_traced": 0
+          "page_requests_traced": 2
         }
       },
       "worker_dispatches": [
@@ -641,6 +641,527 @@
           "endpoint_or_tool": "/verify",
           "status": 500,
           "latency_ms": 60644.367,
+          "attempt": 1,
+          "tokens": 0
+        }
+      ]
+    },
+    {
+      "run_id": "d7e6a1f8-606b-44d1-abc9-c0d0da0f8b3e",
+      "status": "partial",
+      "started_at": "2026-11-29T20:39:40.233204+00:00",
+      "completed_at": "2026-11-29T20:54:56.976633+00:00",
+      "duration_seconds": 916.743429,
+      "k": 5,
+      "topic": "open-source robotics foundation models",
+      "development_count": 4,
+      "fresh_development_count": 4,
+      "fresh_claim_verdicts": {
+        "unsupported": 2,
+        "supported": 2
+      },
+      "failed_workers": [
+        {
+          "worker": "researcher",
+          "reason": "step_budget_exhausted"
+        }
+      ],
+      "charged_usage": {
+        "steps": 22,
+        "fetches": 15,
+        "tokens": 85522
+      },
+      "ledger": {
+        "80967247-0825-4323-a6b8-102ebc126eeb": {
+          "worker": "researcher",
+          "allocated": {
+            "steps": 18,
+            "fetches": 16,
+            "tokens": 120000
+          },
+          "charged": {
+            "steps": 18,
+            "fetches": 9,
+            "tokens": 71499
+          },
+          "reported": {
+            "steps": 18,
+            "fetches": 9,
+            "tokens": 71499
+          }
+        },
+        "ea99a6bc-3d19-437a-9b61-a0596c447ef3": {
+          "worker": "verifier",
+          "allocated": {
+            "steps": 7,
+            "fetches": 8,
+            "tokens": 60000
+          },
+          "charged": {
+            "steps": 4,
+            "fetches": 6,
+            "tokens": 14023
+          },
+          "reported": {
+            "steps": 4,
+            "fetches": 6,
+            "tokens": 14023
+          }
+        }
+      },
+      "trace_metrics": {
+        "researcher": {
+          "trace_available": true,
+          "model_attempts_traced": 18,
+          "model_successes_traced": 17,
+          "successful_model_tokens_traced": 54110,
+          "failed_attempt_token_reservations_traced": 17389,
+          "search_attempts_traced": 3,
+          "page_requests_traced": 9
+        },
+        "verifier": {
+          "trace_available": true,
+          "model_attempts_traced": 4,
+          "model_successes_traced": 4,
+          "successful_model_tokens_traced": 14023,
+          "failed_attempt_token_reservations_traced": 0,
+          "search_attempts_traced": 0,
+          "page_requests_traced": 6
+        }
+      },
+      "worker_dispatches": [
+        {
+          "ts": "2026-11-29T20:53:10.306163+00:00",
+          "service": "orchestrator",
+          "run_id": "d7e6a1f8-606b-44d1-abc9-c0d0da0f8b3e",
+          "request_id": "80967247-0825-4323-a6b8-102ebc126eeb",
+          "step": 0,
+          "direction": "out",
+          "endpoint_or_tool": "/research",
+          "status": 200,
+          "latency_ms": 810051.198,
+          "attempt": 1,
+          "tokens": 0
+        },
+        {
+          "ts": "2026-11-29T20:54:56.959461+00:00",
+          "service": "orchestrator",
+          "run_id": "d7e6a1f8-606b-44d1-abc9-c0d0da0f8b3e",
+          "request_id": "ea99a6bc-3d19-437a-9b61-a0596c447ef3",
+          "step": 0,
+          "direction": "out",
+          "endpoint_or_tool": "/verify",
+          "status": 200,
+          "latency_ms": 106644.712,
+          "attempt": 1,
+          "tokens": 0
+        }
+      ]
+    },
+    {
+      "run_id": "f31c23b4-dcf5-4a9a-9cfb-c51bd54bc5a8",
+      "status": "partial",
+      "started_at": "2026-11-29T20:56:28.920861+00:00",
+      "completed_at": "2026-11-29T21:12:17.708196+00:00",
+      "duration_seconds": 948.787335,
+      "k": 5,
+      "topic": "Publicly released checkpoints and documented training datasets for open-source robotics foundation models",
+      "development_count": 5,
+      "fresh_development_count": 5,
+      "fresh_claim_verdicts": {
+        "unreachable": 1,
+        "unsupported": 2,
+        "supported": 2
+      },
+      "failed_workers": [
+        {
+          "worker": "researcher",
+          "reason": "step_budget_exhausted"
+        }
+      ],
+      "charged_usage": {
+        "steps": 22,
+        "fetches": 16,
+        "tokens": 77865
+      },
+      "ledger": {
+        "ca42bacb-58aa-4567-b943-1bc4c2b73c62": {
+          "worker": "researcher",
+          "allocated": {
+            "steps": 18,
+            "fetches": 16,
+            "tokens": 120000
+          },
+          "charged": {
+            "steps": 18,
+            "fetches": 10,
+            "tokens": 63601
+          },
+          "reported": {
+            "steps": 18,
+            "fetches": 10,
+            "tokens": 63601
+          }
+        },
+        "91422f46-3d68-4a0b-bcb1-0658579a8cb8": {
+          "worker": "verifier",
+          "allocated": {
+            "steps": 7,
+            "fetches": 8,
+            "tokens": 60000
+          },
+          "charged": {
+            "steps": 4,
+            "fetches": 6,
+            "tokens": 14264
+          },
+          "reported": {
+            "steps": 4,
+            "fetches": 6,
+            "tokens": 14264
+          }
+        }
+      },
+      "trace_metrics": {
+        "researcher": {
+          "trace_available": true,
+          "model_attempts_traced": 18,
+          "model_successes_traced": 17,
+          "successful_model_tokens_traced": 53734,
+          "failed_attempt_token_reservations_traced": 9867,
+          "search_attempts_traced": 3,
+          "page_requests_traced": 10
+        },
+        "verifier": {
+          "trace_available": false,
+          "model_attempts_traced": 0,
+          "model_successes_traced": 0,
+          "successful_model_tokens_traced": 0,
+          "failed_attempt_token_reservations_traced": 0,
+          "search_attempts_traced": 0,
+          "page_requests_traced": 0
+        }
+      },
+      "worker_dispatches": [
+        {
+          "ts": "2026-11-29T21:09:59.003557+00:00",
+          "service": "orchestrator",
+          "run_id": "f31c23b4-dcf5-4a9a-9cfb-c51bd54bc5a8",
+          "request_id": "ca42bacb-58aa-4567-b943-1bc4c2b73c62",
+          "step": 0,
+          "direction": "out",
+          "endpoint_or_tool": "/research",
+          "status": 200,
+          "latency_ms": 810059.194,
+          "attempt": 1,
+          "tokens": 0
+        },
+        {
+          "ts": "2026-11-29T21:12:17.701772+00:00",
+          "service": "orchestrator",
+          "run_id": "f31c23b4-dcf5-4a9a-9cfb-c51bd54bc5a8",
+          "request_id": "91422f46-3d68-4a0b-bcb1-0658579a8cb8",
+          "step": 0,
+          "direction": "out",
+          "endpoint_or_tool": "/verify",
+          "status": 200,
+          "latency_ms": 138688.532,
+          "attempt": 1,
+          "tokens": 0
+        }
+      ]
+    },
+    {
+      "run_id": "93c34902-b3ef-4fb4-964b-46db4075dbf5",
+      "status": "complete",
+      "started_at": "2026-11-29T21:13:25.287021+00:00",
+      "completed_at": "2026-11-29T21:20:38.638290+00:00",
+      "duration_seconds": 433.351269,
+      "k": 3,
+      "topic": "Publicly released checkpoints for the Octo, pi-zero, and SmolVLA robotics foundation models",
+      "development_count": 3,
+      "fresh_development_count": 3,
+      "fresh_claim_verdicts": {
+        "supported": 2,
+        "unsupported": 1
+      },
+      "failed_workers": [],
+      "charged_usage": {
+        "steps": 12,
+        "fetches": 4,
+        "tokens": 30058
+      },
+      "ledger": {
+        "ead5ee73-355f-4277-8a8c-00fdc3b7d766": {
+          "worker": "researcher",
+          "allocated": {
+            "steps": 18,
+            "fetches": 16,
+            "tokens": 120000
+          },
+          "charged": {
+            "steps": 9,
+            "fetches": 2,
+            "tokens": 24290
+          },
+          "reported": {
+            "steps": 9,
+            "fetches": 2,
+            "tokens": 24290
+          }
+        },
+        "2aef562e-748f-430c-a083-179a3a1e58aa": {
+          "worker": "verifier",
+          "allocated": {
+            "steps": 7,
+            "fetches": 8,
+            "tokens": 60000
+          },
+          "charged": {
+            "steps": 3,
+            "fetches": 2,
+            "tokens": 5768
+          },
+          "reported": {
+            "steps": 3,
+            "fetches": 2,
+            "tokens": 5768
+          }
+        }
+      },
+      "trace_metrics": {
+        "researcher": {
+          "trace_available": true,
+          "model_attempts_traced": 9,
+          "model_successes_traced": 9,
+          "successful_model_tokens_traced": 24290,
+          "failed_attempt_token_reservations_traced": 0,
+          "search_attempts_traced": 3,
+          "page_requests_traced": 2
+        },
+        "verifier": {
+          "trace_available": true,
+          "model_attempts_traced": 3,
+          "model_successes_traced": 3,
+          "successful_model_tokens_traced": 5768,
+          "failed_attempt_token_reservations_traced": 0,
+          "search_attempts_traced": 0,
+          "page_requests_traced": 2
+        }
+      },
+      "worker_dispatches": [
+        {
+          "ts": "2026-11-29T21:19:26.087031+00:00",
+          "service": "orchestrator",
+          "run_id": "93c34902-b3ef-4fb4-964b-46db4075dbf5",
+          "request_id": "ead5ee73-355f-4277-8a8c-00fdc3b7d766",
+          "step": 0,
+          "direction": "out",
+          "endpoint_or_tool": "/research",
+          "status": 200,
+          "latency_ms": 360784.653,
+          "attempt": 1,
+          "tokens": 0
+        },
+        {
+          "ts": "2026-11-29T21:20:38.628402+00:00",
+          "service": "orchestrator",
+          "run_id": "93c34902-b3ef-4fb4-964b-46db4075dbf5",
+          "request_id": "2aef562e-748f-430c-a083-179a3a1e58aa",
+          "step": 0,
+          "direction": "out",
+          "endpoint_or_tool": "/verify",
+          "status": 200,
+          "latency_ms": 72532.699,
+          "attempt": 1,
+          "tokens": 0
+        }
+      ]
+    },
+    {
+      "run_id": "fe333453-5883-419b-8c05-1cb8df5ef615",
+      "status": "partial",
+      "started_at": "2026-11-29T22:56:51.318435+00:00",
+      "completed_at": "2026-11-29T23:07:22.964320+00:00",
+      "duration_seconds": 631.645885,
+      "k": 3,
+      "topic": "Publicly released checkpoints for the Octo, pi-zero, and SmolVLA robotics foundation models",
+      "development_count": 3,
+      "fresh_development_count": 3,
+      "fresh_claim_verdicts": {
+        "unverified": 3
+      },
+      "failed_workers": [
+        {
+          "worker": "verifier",
+          "reason": "provider_daily_quota"
+        }
+      ],
+      "charged_usage": {
+        "steps": 16,
+        "fetches": 8,
+        "tokens": 47202
+      },
+      "ledger": {
+        "fb47c124-3106-48c5-bdbf-fe407ef4d719": {
+          "worker": "researcher",
+          "allocated": {
+            "steps": 18,
+            "fetches": 16,
+            "tokens": 120000
+          },
+          "charged": {
+            "steps": 15,
+            "fetches": 7,
+            "tokens": 38792
+          },
+          "reported": {
+            "steps": 15,
+            "fetches": 7,
+            "tokens": 38792
+          }
+        },
+        "02c85251-e010-4af3-85bc-4e5dff911fb6": {
+          "worker": "verifier",
+          "allocated": {
+            "steps": 7,
+            "fetches": 8,
+            "tokens": 60000
+          },
+          "charged": {
+            "steps": 1,
+            "fetches": 1,
+            "tokens": 8410
+          },
+          "reported": {
+            "steps": 1,
+            "fetches": 1,
+            "tokens": 8410
+          }
+        }
+      },
+      "trace_metrics": {
+        "researcher": {
+          "trace_available": true,
+          "model_attempts_traced": 15,
+          "model_successes_traced": 15,
+          "successful_model_tokens_traced": 38792,
+          "failed_attempt_token_reservations_traced": 0,
+          "search_attempts_traced": 3,
+          "page_requests_traced": 7
+        },
+        "verifier": {
+          "trace_available": true,
+          "model_attempts_traced": 1,
+          "model_successes_traced": 0,
+          "successful_model_tokens_traced": 0,
+          "failed_attempt_token_reservations_traced": 8410,
+          "search_attempts_traced": 0,
+          "page_requests_traced": 1
+        }
+      },
+      "worker_dispatches": [
+        {
+          "ts": "2026-11-29T23:07:22.151582+00:00",
+          "service": "orchestrator",
+          "run_id": "fe333453-5883-419b-8c05-1cb8df5ef615",
+          "request_id": "fb47c124-3106-48c5-bdbf-fe407ef4d719",
+          "step": 0,
+          "direction": "out",
+          "endpoint_or_tool": "/research",
+          "status": 200,
+          "latency_ms": 630809.097,
+          "attempt": 1,
+          "tokens": 0
+        },
+        {
+          "ts": "2026-11-29T23:07:22.951785+00:00",
+          "service": "orchestrator",
+          "run_id": "fe333453-5883-419b-8c05-1cb8df5ef615",
+          "request_id": "02c85251-e010-4af3-85bc-4e5dff911fb6",
+          "step": 0,
+          "direction": "out",
+          "endpoint_or_tool": "/verify",
+          "status": 500,
+          "latency_ms": 786.268,
+          "attempt": 1,
+          "tokens": 0
+        }
+      ]
+    },
+    {
+      "run_id": "32f8129f-26dc-4e53-9e37-974862fdbba3",
+      "status": "partial",
+      "started_at": "2026-11-29T23:40:07.054938+00:00",
+      "completed_at": "2026-11-29T23:43:52.282325+00:00",
+      "duration_seconds": 225.227387,
+      "k": 3,
+      "topic": "Publicly released checkpoints for the Octo, pi-zero, and SmolVLA robotics foundation models",
+      "development_count": 3,
+      "fresh_development_count": 0,
+      "fresh_claim_verdicts": {},
+      "failed_workers": [
+        {
+          "worker": "researcher",
+          "reason": "provider_daily_quota"
+        }
+      ],
+      "charged_usage": {
+        "steps": 6,
+        "fetches": 2,
+        "tokens": 24752
+      },
+      "ledger": {
+        "45f22495-2e58-4087-9e9e-01893c9866a0": {
+          "worker": "researcher",
+          "allocated": {
+            "steps": 18,
+            "fetches": 16,
+            "tokens": 120000
+          },
+          "charged": {
+            "steps": 6,
+            "fetches": 2,
+            "tokens": 24752
+          },
+          "reported": {
+            "steps": 6,
+            "fetches": 2,
+            "tokens": 24752
+          }
+        }
+      },
+      "trace_metrics": {
+        "researcher": {
+          "trace_available": true,
+          "model_attempts_traced": 6,
+          "model_successes_traced": 5,
+          "successful_model_tokens_traced": 10752,
+          "failed_attempt_token_reservations_traced": 14000,
+          "search_attempts_traced": 2,
+          "page_requests_traced": 2
+        },
+        "verifier": {
+          "trace_available": false,
+          "model_attempts_traced": 0,
+          "model_successes_traced": 0,
+          "successful_model_tokens_traced": 0,
+          "failed_attempt_token_reservations_traced": 0,
+          "search_attempts_traced": 0,
+          "page_requests_traced": 0
+        }
+      },
+      "worker_dispatches": [
+        {
+          "ts": "2026-11-29T23:43:52.267370+00:00",
+          "service": "orchestrator",
+          "run_id": "32f8129f-26dc-4e53-9e37-974862fdbba3",
+          "request_id": "45f22495-2e58-4087-9e9e-01893c9866a0",
+          "step": 0,
+          "direction": "out",
+          "endpoint_or_tool": "/research",
+          "status": 500,
+          "latency_ms": 225185.116,
           "attempt": 1,
           "tokens": 0
         }

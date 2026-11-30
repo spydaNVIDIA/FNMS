@@ -1,0 +1,48 @@
+{
+  "checked_at": "2026-11-29T23:47:21.046570+00:00",
+  "version": "V2.1",
+  "git_head": "6faadc50da473df3e9098737f9b4c0c8737828cf",
+  "working_tree_changes_uncommitted": true,
+  "requirements_mapped": 14,
+  "pdf_self_tests_mapped": 7,
+  "offline_tests_passed": 359,
+  "ruff": "passed",
+  "local_http_checks_passed": 11,
+  "latest_trial_terminal_browser_checks_passed": 17,
+  "live_application_trials": 11,
+  "complete_application_trials": 2,
+  "partial_application_trials": 9,
+  "latest_two_trials": [
+    {
+      "run_id": "fe333453-5883-419b-8c05-1cb8df5ef615",
+      "status": "partial",
+      "failed_workers": [
+        {
+          "worker": "verifier",
+          "reason": "provider_daily_quota"
+        }
+      ]
+    },
+    {
+      "run_id": "32f8129f-26dc-4e53-9e37-974862fdbba3",
+      "status": "partial",
+      "failed_workers": [
+        {
+          "worker": "researcher",
+          "reason": "provider_daily_quota"
+        }
+      ]
+    }
+  ],
+  "original_report_files_unchanged": true,
+  "lab1_changed_paths": [],
+  "broken_document_links": [],
+  "remaining_gates": [
+    "Updated verifier deployment to Render has not been confirmed.",
+    "Successful complete application trial on final V2.1 code after provider quota becomes available."
+  ],
+  "live_model_calls_stopped": true,
+  "saved_model_default": "openai/gpt-oss-120b",
+  "restored_verifier_url": "https://fnms-lab2-verifier.onrender.com",
+  "grading_claim": "Requirement coverage and observed outcomes only; no 100-percent grade certification."
+}

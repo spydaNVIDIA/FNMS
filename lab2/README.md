@@ -159,7 +159,35 @@ and check/count every redirect. Reads are bounded by size and remaining time.
 Supported evidence must be nonempty and <=300 characters. Code decodes HTML
 entities, applies Unicode NFKC, collapses whitespace, lowercases, and checks substring
 presence in independently fetched text. This proves quotation presence, not semantic
-entailment; the required human audit evaluates the latter.
+entailment; the source review evaluates the latter.
+
+For long pages, `verifier/context.py` selects claim-relevant passages, keeps nearby
+qualifications and original source order, and marks omitted text. The V2 verifier
+also builds at most eight exact excerpts in `verifier/quotes.py`. The model selects
+a quote ID; Python resolves it to the unchanged source excerpt before returning
+the ordinary verdict/evidence response. IDs are internal to the model call, and
+unknown IDs fail validation. The selected context and excerpt catalogue together
+remain capped at 14,000 source characters. The prompt checks every material clause,
+uncertainty, numeric bounds, and explicit checkpoint-loading documentation.
+
+`verifier/precision.py` adds a narrow date prerequisite for clear ISO-dated release,
+launch, or publication claims. The selected excerpt must include the equivalent
+calendar date and event wording. A dated update saying an event happened recently
+or previously does not establish its exact day. Checks use the same normalization,
+including text split across HTML inline nodes; removing the date or selecting only
+a date/title fragment cannot evade them. This is not a general entailment checker.
+
+HTML extraction preserves bounded HTTP(S) link destinations as source text, so
+a checkpoint URL is not lost behind a generic link label. Relative URLs honor the
+first document base after validation; an invalid first base suppresses relative expansion.
+Credentials are excluded, and reading a link never fetches its target.
+
+Invalid schema, provider-response, quote selection, or date evidence can use one
+shared correction after the initial model attempt. Every provider attempt,
+including transient retries, uses the original request budget. A rejected excerpt
+stays unsupported if its correction cannot fit or still fails validation; provider
+failures still propagate. Fixed `verify_claim` trace codes distinguish these cases
+without logging source or model text. Versioned live diagnostic results appear below.
 
 ## Deploy the verifier to Render
 
@@ -241,7 +269,7 @@ simulated delay. The local database must remain available during grading.
 # With all services running; uses no live model/search calls:
 .venv/bin/python -m tests.trials
 ./scripts/export.sh
-./scripts/evaluate.sh
+./scripts/evaluate.sh --output evidence/claim-audit-new.json
 ```
 
 Tests use explicitly marked fixtures. They are not submitted as live research.
@@ -250,16 +278,117 @@ intentional submission. Every service trace includes the prompt's eleven fields;
 `tokens` is a numeric usage count, never an authentication token.
 
 See `REQUIREMENTS.md` for coverage and `ORCHESTRATION.md` for design reasoning and
-measured results. Generate enough actual runs to hand-check every unsupported claim
-and ten randomly sampled supported claims. The audit helper selects the sample but
-does not invent human judgments. No Lab 2 day-apart naming rule is imposed.
+measured results. The original nine retained live runs supply the frozen claim sample.
+The audit helper selects every unsupported claim and ten supported instances; the completed source
+review is saved separately from the original reports. Generate new checklists under a
+new filename to preserve those judgments. No Lab 2 day-apart naming rule is imposed.
 
-The November 29 recheck passed 215 offline tests, Ruff, 32 PostgreSQL checks,
+Before the verifier revisions below, the November 29 recheck passed 225 offline
+tests, Ruff, 32 PostgreSQL checks,
 11 actual HTTP checks using the deployed verifier, and Chromium checks for active
 run polling, authentication, history, safe text rendering, and mobile layout.
 The prior tracker also passed 44 tests from a fresh isolated Git checkout and
 dependency installation. These checks are separate from the live research and
-student audit evidence; their current status is recorded in `REQUIREMENTS.md`.
+claim-review evidence; their current status is recorded in `REQUIREMENTS.md`.
 The completed remote trial `5ccbeeab-a708-4ab6-8977-489efaf4e368` has five findings
 and all three service logs in its `evidence/` bundle. Terminal browser checks also
 confirmed that polling stops and the run button re-enables after completion.
+
+The [final November 29 recheck](evidence/application-checks/final-recheck-2026-11-29.json)
+repeated all 225 tests and Ruff, 11 actual HTTP checks, and six deployed Render
+checks. A fresh browser session passed 40 field comparisons against saved live
+trials 5, 7, 8, and 9, with no JavaScript errors, page reloads, or polling after
+terminal-history refresh. This recheck made zero model/search calls; it did not
+repeat the earlier PostgreSQL suite or create additional live research reports.
+Those checks describe commit `6faadc5`, used for live trials 7–9; those comprise
+two partial runs and one complete run. They do not certify the later V2 changes
+or a new Render deployment.
+
+The original nine genuine trials remain preserved. Their latest complete run,
+`93c34902-b3ef-4fb4-964b-46db4075dbf5`, used K=3, completed an explicit `finish`,
+and returned two supported claims and one unsupported claim in 433.351 seconds.
+Its UI, API, PostgreSQL row and saved files agree. Its
+[three-service bundle](evidence/93c34902-b3ef-4fb4-964b-46db4075dbf5/manifest.json)
+now includes the actual Render verifier export, whose three model calls, two page
+requests and 5,768 tokens match the saved ledger exactly. Run 7's remote export
+also reconciles exactly. Only the supplemental run-8 verifier log remains missing.
+
+The frozen nine-trial audit population contains ten supported, nine unsupported,
+one unreachable and seven fresh unverified instances. All nineteen selected claims have source-review findings
+in [claim-audit.json](evidence/claim-audit.json) and the [claim-by-claim
+review](evidence/claim-review-guide.md): **9 original labels agree, 7 disagree, and 3
+remain unresolved** against the inspected citations. Unresolved entries contain reasons;
+they are not unfinished rows. These counts do not reconstruct historical worker contexts
+or establish an overall accuracy rate. The discussion and cost/latency assessment are in
+`ORCHESTRATION.md`. This completed review supersedes the pending-review status in the
+earlier final-recheck snapshot. To generate a separate checklist without overwriting the
+completed review:
+
+```bash
+./scripts/evaluate.sh --reports evidence/*/report.json --output evidence/claim-audit-new.json
+```
+
+## Verifier follow-up and live diagnostics
+
+[Trial 10](evidence/fe333453-5883-419b-8c05-1cb8df5ef615/report.json) accepted the
+researcher's K=3 finish after 15 model steps. The verifier's first model attempt
+then hit `provider_daily_quota`, leaving all three claims **unverified** and the
+run partial. It contributes no completed semantic verdict to accuracy scoring.
+Its [separate source review](evidence/source-review-run10.md) records the Octo
+release-year/version ambiguity and overlapping findings; the original report and
+nineteen-row audit are unchanged.
+
+The [completed V1 comparison](evidence/verifier-comparison-2026-11-29-20b.json)
+used free-tier `openai/gpt-oss-20b` on nine selected, previously reviewed claims.
+Both versions received identical fetched page text for each case. The baseline
+matched the review in **5/9** cases and V1 in **6/9**, with one improvement and
+zero regressions in that sample. The exact OFT release-date false positive
+persisted; the REST-serving and pi0 checkpoint claims also remained unsupported.
+V1 used 11 model attempts and 47,374 charged tokens, versus 10 and 38,646 for the
+baseline. This local verifier diagnostic made no searches or database writes.
+The cases informed the fix, so it is not a held-out accuracy estimate, a new
+tracker report, or a test of the Render HTTP service.
+
+V2 adds quote IDs, a narrow date guard, and preserved link destinations. Its
+[three-case live comparison](evidence/verifier-comparison-v2-2026-11-29-20b.json)
+returned 2/3 correct in each arm: one improvement (REST) and one regression (the
+exact-date claim). The regression exposed a parser bug, corrected in V2.1. A
+[separate live date recheck](evidence/verifier-v2-1-date-recheck-2026-11-29.json)
+now returns unsupported against the same frozen source, using two calls and
+10,407 tokens. The failed V2 evidence remains preserved; these separate results
+are not combined into a new three-case score.
+
+The final code passes **359 offline tests and Ruff**; V2 also passed **11 actual
+local HTTP checks**, which made no provider calls. See
+[regression evidence](evidence/application-checks/verifier-v2-1-regression-2026-11-29.json).
+Both comparisons used reviewed cases that informed the fixes, and are not a
+held-out accuracy estimate. V2 source extraction changed for both comparison
+arms, so cross-trial differences cannot be assigned to the prompt alone.
+Application trial 11 and the remaining deployment gate are described below. The saved model default remains 120B; temporary
+free-tier 20B diagnostics were approved after the 120B quota rejection.
+
+
+[Trial 11](evidence/32f8129f-26dc-4e53-9e37-974862fdbba3/report.json) was started
+through the UI exactly once using V2.1 and 20B. It stopped on the researcher's
+sixth model request because that model's daily quota was exhausted too. It
+correctly displays three stale, unverified prior findings. No verifier call
+occurred. All 17 terminal browser comparisons and API/database/file reconciliation
+checks passed; earlier reports are unchanged. Duration: 225.227 seconds. Charged
+usage: six model attempts, two page requests, and 24,752 tokens.
+
+There are now **eleven preserved application trials: two complete and nine partial**.
+These span several development revisions. The two newest application trials
+both encountered provider quota limits; neither proves a successful full run on
+the final verifier code. **Remaining live gates:** push/deploy the updated verifier
+to Render, then repeat a complete application run when provider quota is available.
+No further model requests were made after the 20B quota rejection. The application
+is restored to its saved 120B model and Render URL; `.env` defaults were not edited.
+
+
+The post-push Render check passed all six non-spending HTTP checks. The Live
+deployment's reported commit is still `6faadc5`, matching GitHub's current
+`pyda_wip2` head; it predates the verifier fixes. The new verifier modules remain
+uncommitted locally, so this confirms the existing service is healthy, not that
+V2.1 is deployed. See the [deployment provenance](evidence/application-checks/render-deployment-provenance-2026-11-29.json)
+and [HTTP results](evidence/application-checks/render-post-push-2026-11-29.json).
+The updated-code deployment gate remains open.

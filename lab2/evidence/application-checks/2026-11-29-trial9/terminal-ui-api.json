@@ -1,0 +1,37 @@
+{
+  "run_id": "93c34902-b3ef-4fb4-964b-46db4075dbf5",
+  "checked_at": "2026-11-29T21:22:45.936Z",
+  "actual_api_matches_saved_json": true,
+  "actual_api_markdown_matches_saved_file": true,
+  "duration_seconds": 433.351269,
+  "api_status": "complete",
+  "api_failed_workers": [],
+  "metadata": "11/29/2026, 1:13:25 PM · complete · 433 seconds",
+  "failure_message": "",
+  "finding_count": 3,
+  "labels": [
+    "supported",
+    "supported",
+    "unsupported"
+  ],
+  "excerpts": [
+    "Two pretrained checkpoints are available — Octo-Small (27M parameters) and Octo-Base (93M parameters) — both downloadable from Hugging Face.",
+    "Two pretrained checkpoints are available — Octo-Small (27M parameters) and Octo-Base (93M parameters) — both downloadable from Hugging Face.",
+    null
+  ],
+  "source_links": [
+    "https://robotics.growbotics.ai/projects/foundation-models/octo",
+    "https://robotics.growbotics.ai/projects/foundation-models/octo",
+    "https://huggingface.co/docs/lerobot/en/pi0"
+  ],
+  "run_button_enabled": true,
+  "ui_labels_match_snapshot": true,
+  "ui_excerpts_match_snapshot": true,
+  "ui_source_links_match_snapshot": true,
+  "polling_requests_after_refresh_settled": 0,
+  "page_navigations_after_refresh_settled": 0,
+  "javascript_errors": [],
+  "provider_calls_triggered": 0,
+  "mobile_no_horizontal_overflow": true,
+  "passed": true
+}

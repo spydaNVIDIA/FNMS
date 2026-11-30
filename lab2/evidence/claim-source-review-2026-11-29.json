@@ -1,0 +1,725 @@
+{
+  "reviewed_at": "2026-11-29T22:44:55.170433+00:00",
+  "criterion": "Read the cited source, including documented redirects or same-file representations; judge every material part of the claim. Additional primary references corroborate facts but do not replace the original citation. Published M/B model sizes and rounded article counts are interpreted at their stated precision; exact-date assertions require exact-date support.",
+  "original_claims_sha256": "d23c29e83f7b135df3d6bf71c74bb57202e480ed831227191b1365e2a8a4e653",
+  "summary": {
+    "reviewed": 19,
+    "resolved": 16,
+    "original_verdict_matches_current_source": 9,
+    "original_verdict_disagrees_with_current_source": 7,
+    "unresolved": 3,
+    "supported_without_full_citation_support": 1,
+    "unsupported_despite_current_citation_support": 6,
+    "by_original_verdict": {
+      "supported": {
+        "reviewed": 10,
+        "matches": 8,
+        "disagreements": 1,
+        "unresolved": 1
+      },
+      "unsupported": {
+        "reviewed": 9,
+        "matches": 1,
+        "disagreements": 6,
+        "unresolved": 2
+      }
+    },
+    "interpretation": "Counts compare original labels with independently inspected current citations. Negative-label disagreements are apparent false negatives; the original fetched context and rejection reason are unavailable. Unresolved cases are not forced into a binary score. These counts do not establish historical same-context model accuracy."
+  },
+  "observations": [
+    {
+      "row": 1,
+      "claim_id": "claim-isaac-gr00t-n1.7-backbone",
+      "run_id": "5ccbeeab-a708-4ab6-8977-489efaf4e368",
+      "claim_text": "NVIDIA released GR00T N1.7, a general‑availability open‑source vision‑language‑action model with a Cosmos‑Reason2‑2B (Qwen3‑VL) backbone.",
+      "source_url": "https://raw.githubusercontent.com/NVIDIA/Isaac-GR00T/HEAD/README.md",
+      "original_verdict": "unsupported",
+      "access_status": "The exact raw HEAD URL missed the web cache; the same upstream README was freshly retrieved successfully through the GitHub file API at default main.",
+      "sources_inspected": [
+        {
+          "url": "https://raw.githubusercontent.com/NVIDIA/Isaac-GR00T/HEAD/README.md",
+          "access": "web_cache_miss",
+          "role": "original_citation"
+        },
+        {
+          "url": "https://github.com/NVIDIA/Isaac-GR00T/blob/main/README.md",
+          "access": "github_file_api_success",
+          "role": "same_repository_and_file_as_citation",
+          "blob_sha": "e5e061e62df666d0e09d2ceecb76ada5392fb71e"
+        }
+      ],
+      "source_support": "unresolved",
+      "original_verdict_correct": null,
+      "rationale": "The README explicitly announces N1.7 general availability, calls it a VLA, and identifies Cosmos-Reason2-2B/Qwen3-VL. The unresolved element is the blanket open-source characterization: the source calls it an open model and separately specifies Apache 2.0 code and NVIDIA Open Model License weights. This establishes accessible artifacts under distinct terms, not whether the whole model meets the intended open-source definition. A negative verdict is defensible under a strict reading, but its correctness is not certified without resolving that terminology.",
+      "component_observations": {
+        "released_and_GA": "supported",
+        "VLA": "supported",
+        "backbone": "supported",
+        "whole_model_open_source": "unresolved"
+      },
+      "brief_excerpts": [
+        "GR00T N1.7 General Availability",
+        "Cosmos-Reason2-2B / Qwen3-VL",
+        "code is released under Apache 2.0",
+        "model weights under the NVIDIA Open Model License"
+      ],
+      "excerpt_source": "https://github.com/NVIDIA/Isaac-GR00T/blob/main/README.md",
+      "source_locations": [
+        "README lines 50-70",
+        "README lines 624-629"
+      ],
+      "limitations": [
+        "The HEAD citation is mutable; a current blob SHA is recorded, not a historical fetched-page snapshot.",
+        "No legal or formal open-source-definition certification is made.",
+        "The worker returned no reason for unsupported; the licensing issue is a review qualification, not a claimed diagnosis of the worker."
+      ],
+      "judgment_basis": "whole claim against the cited source as independently retrieved now",
+      "historical_worker_context_accuracy": "not independently reconstructable from retained artifacts",
+      "historical_failure_mechanism": "not determined"
+    },
+    {
+      "row": 2,
+      "claim_id": "claim-isaac-gr00t-n1-5-description",
+      "run_id": "5ccbeeab-a708-4ab6-8977-489efaf4e368",
+      "claim_text": "NVIDIA Isaac GR00T N1.5 is an open-source foundation model engineered for generalized humanoid robot reasoning and manipulation, accepting multimodal inputs such as language and images and using a diffusion transformer architecture.",
+      "source_url": "https://sourceforge.net/projects/nvidia-isaac-gr00t.mirror",
+      "original_verdict": "unsupported",
+      "access_status": "The no-slash original URL was unavailable to the web tool; the same SourceForge project page with a trailing slash opened successfully and its description was also returned by the search index.",
+      "sources_inspected": [
+        {
+          "url": "https://sourceforge.net/projects/nvidia-isaac-gr00t.mirror",
+          "access": "web_unavailable",
+          "role": "original_citation"
+        },
+        {
+          "url": "https://sourceforge.net/projects/nvidia-isaac-gr00t.mirror/",
+          "access": "web_open_success_and_indexed_description",
+          "role": "same_project_summary_with_trailing_slash"
+        }
+      ],
+      "source_support": "supported",
+      "original_verdict_correct": false,
+      "rationale": "The cited project description explicitly identifies N1.5 as an open-source foundation model, states its humanoid reasoning/manipulation purpose, names language/image inputs, and describes its diffusion-transformer architecture. Those sentences support every submitted component relative to this citation, so unsupported disagrees with the independently read source. This is citation entailment, not independent certification of the model facts or license classification.",
+      "component_observations": {
+        "N1_5_identity_and_purpose": "explicit_in_description",
+        "language_and_image_inputs": "explicit_in_description",
+        "diffusion_transformer": "explicit_in_description",
+        "open_source_wording": "explicit_in_secondary_description"
+      },
+      "brief_excerpts": [
+        "open-source foundation model",
+        "It accepts multimodal inputs—such as language and images—and uses a diffusion transformer architecture"
+      ],
+      "excerpt_source": "https://sourceforge.net/projects/nvidia-isaac-gr00t.mirror/",
+      "source_locations": [
+        "Project summary description after Last Update and platform labels"
+      ],
+      "limitations": [
+        "SourceForge expressly identifies itself as an unaffiliated mirror.",
+        "The claim is compound; it is nevertheless supported by the cited description.",
+        "Historical worker-fetched text and model context are not retained. This is a current-citation disagreement, not proof of a same-content model error or its mechanism."
+      ],
+      "judgment_basis": "whole claim against the cited source as independently retrieved now",
+      "historical_worker_context_accuracy": "not independently reconstructable from retained artifacts",
+      "historical_failure_mechanism": "not determined"
+    },
+    {
+      "row": 3,
+      "claim_id": "claim-openvla-restapi-2024-09-01",
+      "run_id": "5ccbeeab-a708-4ab6-8977-489efaf4e368",
+      "claim_text": "The OpenVLA repository provides a lightweight script for serving OpenVLA models over a REST API, enabling easy integration into existing robot control stacks.",
+      "source_url": "https://github.com/ptrkdy/openvla",
+      "original_verdict": "unsupported",
+      "access_status": "Freshly retrieved the README of the exact cited repository through the GitHub file API; upstream README was also read separately.",
+      "sources_inspected": [
+        {
+          "url": "https://github.com/ptrkdy/openvla",
+          "access": "repository_readme_via_github_file_api",
+          "role": "original_cited_repository"
+        },
+        {
+          "url": "https://github.com/ptrkdy/openvla/blob/main/README.md",
+          "access": "github_file_api_success",
+          "role": "cited_repository_readme",
+          "blob_sha": "9f7fc50946e420dd504ba52ea71fc2d6715b007c"
+        },
+        {
+          "url": "https://github.com/openvla/openvla/blob/main/README.md",
+          "access": "github_file_api_success",
+          "role": "separate_primary_corroboration",
+          "blob_sha": "075feef94adfeb802d1d89856159a974bf5358f8"
+        }
+      ],
+      "source_support": "supported",
+      "original_verdict_correct": false,
+      "rationale": "The cited README deployment paragraph explicitly offers a lightweight REST-serving script and describes integrating OpenVLA into existing robot-control stacks. It links vla-scripts/deploy.py. The upstream README independently contains the same feature description. The negative label therefore disagrees with current cited-page support.",
+      "component_observations": {
+        "lightweight_serving_script": "explicit",
+        "REST_API": "explicit",
+        "robot_stack_integration": "explicit"
+      },
+      "brief_excerpts": [
+        "lightweight script for",
+        "serving OpenVLA models over a REST API",
+        "existing robot control stacks"
+      ],
+      "excerpt_source": "https://github.com/ptrkdy/openvla/blob/main/README.md",
+      "source_locations": [
+        "Cited README lines 66-68"
+      ],
+      "limitations": [
+        "The citation is another account's copy rather than upstream.",
+        "The 2024-09-01 suffix is only in the ID; the actual claim does not assert that date and this paragraph does not establish it.",
+        "Current citation support does not establish why the historical verifier rejected the claim; fetched bytes and rejected output are unavailable."
+      ],
+      "judgment_basis": "whole claim against the cited source as independently retrieved now",
+      "historical_worker_context_accuracy": "not independently reconstructable from retained artifacts",
+      "historical_failure_mechanism": "not determined"
+    },
+    {
+      "row": 4,
+      "claim_id": "claim1-2",
+      "run_id": "6ff05126-d32d-4e07-8f3e-c084a4b0b47f",
+      "access_status": "Exact cited page accessible through web reader on 2026-11-29; reader may use indexed content.",
+      "source_support": "unsupported",
+      "original_verdict_correct": true,
+      "rationale": "The cited Trossen article describes Octo and broad robot-data coverage but does not state 800,000 demonstrations or establish the full architecture-and-data claim. The official Octo project independently confirms the transformer policy and 800k episodes, but a different source cannot repair the selected citation. The unsupported label is correct relative to the cited page.",
+      "sources_inspected": [
+        {
+          "url": "https://www.trossenrobotics.com/post/foundation-models-for-robot-manipulation-pi0-biact-octo",
+          "purpose": "Exact cited page; full page and search for 800 inspected."
+        },
+        {
+          "url": "https://octo-models.github.io/",
+          "purpose": "Primary corroboration of underlying fact only; not substituted for the citation."
+        }
+      ],
+      "limitations": [
+        "This judges citation support, not whether the underlying Octo training statistic is false."
+      ]
+    },
+    {
+      "row": 5,
+      "claim_id": "claim-67a2c626e3b089c29be1657cbb09c199a902e82cd22531a52b50468982fdd9b9",
+      "run_id": "93c34902-b3ef-4fb4-964b-46db4075dbf5",
+      "claim_text": "The pi0_base checkpoint is publicly released on Hugging Face.",
+      "cited_url": "https://huggingface.co/docs/lerobot/en/pi0",
+      "original_verdict": "unsupported",
+      "access_status": "accessible",
+      "sources_inspected": [
+        {
+          "url": "https://huggingface.co/docs/lerobot/en/pi0",
+          "role": "cited",
+          "resolved_url": "https://huggingface.co/docs/lerobot/en/pi0",
+          "access_status": "accessible",
+          "http_status": null,
+          "redirect_statuses": [],
+          "method": "web open"
+        },
+        {
+          "url": "https://huggingface.co/lerobot/pi0_base",
+          "role": "linked checkpoint corroboration",
+          "resolved_url": "https://huggingface.co/lerobot/pi0_base",
+          "access_status": "accessible",
+          "http_status": null,
+          "redirect_statuses": [],
+          "method": "web open"
+        }
+      ],
+      "source_support": "supported",
+      "original_verdict_correct": false,
+      "decision_rule": "An explicit pretrained checkpoint path plus a direct model link in the cited documentation establishes the named public release; a similarly named checkpoint would not suffice.",
+      "rationale": "The cited Pi0 documentation names lerobot/pi0_base as a pretrained model path and links that exact checkpoint. Its linked public Hugging Face model page is accessible. The source therefore supports the whole availability claim.",
+      "brief_excerpts": [
+        {
+          "source_url": "https://huggingface.co/docs/lerobot/en/pi0",
+          "text": "--policy.pretrained_path=lerobot/pi0_base"
+        }
+      ],
+      "limitations": [
+        "Public availability does not imply any particular license or unrestricted use. No model weights were downloaded.",
+        "This is a comparison with currently retrieved source content. The original worker page bytes and complete model input are not archived here, so a current disagreement does not establish a same-context historical model error."
+      ]
+    },
+    {
+      "row": 6,
+      "claim_id": "claim-7ca31fb9b2d6b3239d5b863507c5e7457084f1e71290ba24cb3f693e83c48e3c",
+      "run_id": "d7e6a1f8-606b-44d1-abc9-c0d0da0f8b3e",
+      "claim_text": "SmolVLA 450M has 450 million parameters.",
+      "cited_url": "https://www.physicalaifield.com/blog/robot-foundation-models-explained",
+      "original_verdict": "unsupported",
+      "access_status": "accessible",
+      "sources_inspected": [
+        {
+          "url": "https://www.physicalaifield.com/blog/robot-foundation-models-explained",
+          "role": "cited",
+          "resolved_url": "https://www.physicalaifield.com/blog/robot-foundation-models-explained/",
+          "access_status": "accessible",
+          "http_status": 200,
+          "redirect_statuses": [
+            308
+          ],
+          "method": "direct HTTPS GET, redirects followed"
+        },
+        {
+          "url": "https://huggingface.co/docs/lerobot/en/smolvla",
+          "role": "primary corroboration only",
+          "resolved_url": "https://huggingface.co/docs/lerobot/en/smolvla",
+          "access_status": "accessible",
+          "http_status": null,
+          "redirect_statuses": [],
+          "method": "web open"
+        }
+      ],
+      "source_support": "unresolved",
+      "original_verdict_correct": null,
+      "decision_rule": "Conventional rounded model sizes are acceptable when the cited text identifies a parameter size. A number present only inside a model name is recorded as an inference, rather than promoted to an explicit parameter-count statement.",
+      "rationale": "The cited article lists SmolVLA 450M in its model-name column, but does not independently state a parameter count or expand M into million parameters. Reading that name as a rounded parameter size is plausible. Official LeRobot documentation corroborates the 450M size, but that different source cannot supply missing explicit support at the cited URL. The source-only label therefore remains unresolved rather than declaring the claim false.",
+      "brief_excerpts": [
+        {
+          "source_url": "https://www.physicalaifield.com/blog/robot-foundation-models-explained/",
+          "text": "SmolVLA 450M"
+        },
+        {
+          "source_url": "https://huggingface.co/docs/lerobot/en/smolvla",
+          "text": "our pretrained 450M model"
+        }
+      ],
+      "limitations": [
+        "The ambiguity concerns citation sufficiency, not evidence that the model has a different size. This review does not require an exact tensor inventory.",
+        "This is a comparison with currently retrieved source content. The original worker page bytes and complete model input are not archived here, so a current disagreement does not establish a same-context historical model error."
+      ]
+    },
+    {
+      "row": 7,
+      "claim_id": "claim-da3bde78ebdaa3af14ec6e6322d365fd1d46cdf32708b1105a74250adccf4e09",
+      "run_id": "d7e6a1f8-606b-44d1-abc9-c0d0da0f8b3e",
+      "claim_text": "LeRobot platform hosts 58,000 datasets.",
+      "cited_url": "https://techtimes.com/articles/317129/20260525/open-source-robotics-ai-reaches-inflection-point-lerobot-hub-surpasses-58000-datasets-one-year.htm",
+      "original_verdict": "unsupported",
+      "access_status": "accessible",
+      "sources_inspected": [
+        {
+          "url": "https://techtimes.com/articles/317129/20260525/open-source-robotics-ai-reaches-inflection-point-lerobot-hub-surpasses-58000-datasets-one-year.htm",
+          "role": "cited",
+          "resolved_url": "https://www.techtimes.com/articles/317129/20260525/open-source-robotics-ai-reaches-inflection-point-lerobot-hub-surpasses-58000-datasets-one-year.htm",
+          "access_status": "accessible",
+          "http_status": 200,
+          "redirect_statuses": [
+            301
+          ],
+          "method": "direct HTTPS GET, redirects followed"
+        }
+      ],
+      "source_support": "supported",
+      "original_verdict_correct": false,
+      "decision_rule": "A rounded count is supported at the dated article's approximate precision when the article itself explicitly uses that rounded count. It must not be represented as an exact count or a live measurement.",
+      "rationale": "The article explicitly describes the 58,000 datasets on the platform while its lead qualifies the count as more than 58,000. Taken as the article's rounded count at its May 25, 2026 publication date, the claim is supported. A claim of exactly 58,000, or an assertion about the current live total, would not be established by this evidence.",
+      "brief_excerpts": [
+        {
+          "source_url": "https://www.techtimes.com/articles/317129/20260525/open-source-robotics-ai-reaches-inflection-point-lerobot-hub-surpasses-58000-datasets-one-year.htm",
+          "text": "more than 58,000 community-contributed datasets"
+        },
+        {
+          "source_url": "https://www.techtimes.com/articles/317129/20260525/open-source-robotics-ai-reaches-inflection-point-lerobot-hub-surpasses-58000-datasets-one-year.htm",
+          "text": "The 58,000 datasets on the platform"
+        }
+      ],
+      "limitations": [
+        "Support is limited to an approximate article-date count. A clearer claim would retain about or more than and the article date.",
+        "This is a comparison with currently retrieved source content. The original worker page bytes and complete model input are not archived here, so a current disagreement does not establish a same-context historical model error."
+      ]
+    },
+    {
+      "row": 8,
+      "claim_id": "claim-aa788d364747fa0c5f606d9b4a351b4d9f0fb6e163ac64f35c1bcf981da9aa66",
+      "run_id": "f31c23b4-dcf5-4a9a-9cfb-c51bd54bc5a8",
+      "claim_text": "The OpenVLA 7B model checkpoint is publicly released on HuggingFace.",
+      "cited_url": "https://raw.githubusercontent.com/openvla/openvla/HEAD/README.md",
+      "original_verdict": "unsupported",
+      "access_status": "accessible",
+      "sources_inspected": [
+        {
+          "url": "https://raw.githubusercontent.com/openvla/openvla/HEAD/README.md",
+          "role": "cited",
+          "resolved_url": "https://raw.githubusercontent.com/openvla/openvla/HEAD/README.md",
+          "access_status": "accessible",
+          "http_status": 200,
+          "redirect_statuses": [],
+          "method": "direct HTTPS GET"
+        },
+        {
+          "url": "https://github.com/openvla/openvla/blob/main/README.md",
+          "role": "same repository README corroboration",
+          "resolved_url": "https://github.com/openvla/openvla/blob/main/README.md",
+          "access_status": "accessible",
+          "http_status": null,
+          "redirect_statuses": [],
+          "method": "web open"
+        }
+      ],
+      "source_support": "supported",
+      "original_verdict_correct": false,
+      "decision_rule": "An upstream README that explicitly releases checkpoints and links the exact model identifier establishes public checkpoint availability.",
+      "rationale": "The exact cited raw README responds successfully. Its Pretrained VLAs section states that model checkpoints are available on Hugging Face and explicitly links openvla-7b. This supports the named OpenVLA 7B checkpoint claim, rather than merely a different OpenVLA variant.",
+      "brief_excerpts": [
+        {
+          "source_url": "https://raw.githubusercontent.com/openvla/openvla/HEAD/README.md",
+          "text": "with checkpoints, configs, and model cards available"
+        },
+        {
+          "source_url": "https://raw.githubusercontent.com/openvla/openvla/HEAD/README.md",
+          "text": "openvla-7b"
+        }
+      ],
+      "limitations": [
+        "The HEAD README is mutable. No model weights were downloaded, and checkpoint availability does not establish unrestricted licensing.",
+        "This is a comparison with currently retrieved source content. The original worker page bytes and complete model input are not archived here, so a current disagreement does not establish a same-context historical model error."
+      ]
+    },
+    {
+      "row": 9,
+      "claim_id": "claim-b4a33f77fd5272563b9716d87637287a9461f44dd6a8757f88efa584ae054b98",
+      "run_id": "f31c23b4-dcf5-4a9a-9cfb-c51bd54bc5a8",
+      "claim_text": "The GR00T N1 foundation model for humanoid robots has its checkpoint publicly released on the Hugging Face Hub.",
+      "cited_url": "https://www.techtimes.com/articles/317129/20260525/open-source-robotics-ai-reaches-inflection-point-lerobot-hub-surpasses-58000-datasets-in-one-year.htm",
+      "original_verdict": "unsupported",
+      "access_status": "accessible",
+      "sources_inspected": [
+        {
+          "url": "https://www.techtimes.com/articles/317129/20260525/open-source-robotics-ai-reaches-inflection-point-lerobot-hub-surpasses-58000-datasets-in-one-year.htm",
+          "role": "cited",
+          "resolved_url": "https://www.techtimes.com/articles/317129/20260525/open-source-robotics-ai-reaches-inflection-point-lerobot-hub-surpasses-58000-datasets-one-year.htm",
+          "access_status": "accessible",
+          "http_status": 200,
+          "redirect_statuses": [
+            301
+          ],
+          "method": "direct HTTPS GET, redirects followed"
+        }
+      ],
+      "source_support": "supported",
+      "original_verdict_correct": false,
+      "decision_rule": "An accessible cited article that explicitly states release of the exact humanoid foundation model on the Hugging Face Hub supports the availability claim. A redirect to the canonical article is valid source access.",
+      "rationale": "The cited URL containing datasets-in-one-year redirects to the same canonical article reached by row 7. It is not a missing article. The article explicitly identifies GR00T N1 as a humanoid foundation model and states that NVIDIA released it on the Hugging Face Hub in March 2025, supporting the claim at the news-report level.",
+      "brief_excerpts": [
+        {
+          "source_url": "https://www.techtimes.com/articles/317129/20260525/open-source-robotics-ai-reaches-inflection-point-lerobot-hub-surpasses-58000-datasets-one-year.htm",
+          "text": "released GR00T N1"
+        },
+        {
+          "source_url": "https://www.techtimes.com/articles/317129/20260525/open-source-robotics-ai-reaches-inflection-point-lerobot-hub-surpasses-58000-datasets-one-year.htm",
+          "text": "on the Hugging Face Hub"
+        }
+      ],
+      "limitations": [
+        "This is secondary-source support for a release. It is not a checkpoint download test or a claim about a particular license.",
+        "This is a comparison with currently retrieved source content. The original worker page bytes and complete model input are not archived here, so a current disagreement does not establish a same-context historical model error."
+      ]
+    },
+    {
+      "row": 10,
+      "claim_id": "claim-openvla-bridge-2024-08-14",
+      "run_id": "5ccbeeab-a708-4ab6-8977-489efaf4e368",
+      "claim_text": "On 2024-08-14 OpenVLA added a new \"Evaluating OpenVLA\" section with instructions for running BridgeData V2 WidowX robot evaluations.",
+      "source_url": "https://github.com/EIT-Humanoid-Robotics-Lab/openvla",
+      "original_verdict": "supported",
+      "access_status": "Freshly retrieved the README of the exact cited repository through GitHub; the current upstream README was separately available for corroboration.",
+      "sources_inspected": [
+        {
+          "url": "https://github.com/EIT-Humanoid-Robotics-Lab/openvla",
+          "access": "repository_readme_via_github_file_api",
+          "role": "original_cited_repository"
+        },
+        {
+          "url": "https://github.com/EIT-Humanoid-Robotics-Lab/openvla/blob/main/README.md",
+          "access": "github_file_api_success",
+          "role": "cited_repository_readme",
+          "blob_sha": "59e0c3130090e4590779f3d193a6413f082f3ee4"
+        },
+        {
+          "url": "https://github.com/openvla/openvla/blob/main/README.md",
+          "access": "github_file_api_success",
+          "role": "separate_primary_corroboration",
+          "blob_sha": "075feef94adfeb802d1d89856159a974bf5358f8"
+        }
+      ],
+      "source_support": "supported",
+      "original_verdict_correct": true,
+      "rationale": "The dated changelog explicitly says this section was added on the specified date and names the BridgeData V2 WidowX evaluations. The claim describes that documentation event faithfully. Unlike row 11, it does not convert a vague recently-released statement into an exact release date.",
+      "component_observations": {
+        "date_of_documentation_addition": "explicit",
+        "section_identity": "explicit",
+        "BridgeData_V2_WidowX_instructions": "explicit"
+      },
+      "brief_excerpts": [
+        "[2024-08-14] Added new section",
+        "Evaluating OpenVLA",
+        "BridgeData V2 WidowX robot evals"
+      ],
+      "excerpt_source": "https://github.com/EIT-Humanoid-Robotics-Lab/openvla/blob/main/README.md",
+      "source_locations": [
+        "Cited README line 19"
+      ],
+      "limitations": [
+        "This is a copied repository, although its event description also appears upstream.",
+        "It establishes an older documentation addition, not a recent model release.",
+        "The review compares source meaning; it does not independently reconstruct the actual repository change at that historical date."
+      ],
+      "judgment_basis": "whole claim against the cited source as independently retrieved now",
+      "historical_worker_context_accuracy": "not independently reconstructable from retained artifacts",
+      "historical_failure_mechanism": "not determined"
+    },
+    {
+      "row": 11,
+      "claim_id": "claim-openvla-oft-2025-03-03",
+      "run_id": "5ccbeeab-a708-4ab6-8977-489efaf4e368",
+      "claim_text": "On 2025-03-03 OpenVLA released the Optimized Fine-Tuning (OFT) recipe, achieving 25–50× faster inference speed and higher task success rates compared to vanilla fine-tuning.",
+      "source_url": "https://github.com/openvla/openvla",
+      "original_verdict": "supported",
+      "access_status": "Freshly retrieved the exact cited upstream repository README through GitHub.",
+      "sources_inspected": [
+        {
+          "url": "https://github.com/openvla/openvla",
+          "access": "repository_readme_via_github_file_api",
+          "role": "original_cited_repository"
+        },
+        {
+          "url": "https://github.com/openvla/openvla/blob/main/README.md",
+          "access": "github_file_api_success",
+          "role": "cited_repository_readme",
+          "blob_sha": "075feef94adfeb802d1d89856159a974bf5358f8"
+        }
+      ],
+      "source_support": "unsupported",
+      "original_verdict_correct": false,
+      "rationale": "The March 3 changelog entry says OFT was recently released and gives the claimed comparative inference-speed range and higher success rates. The date labels the update, not explicitly the release event. The full claim asserts that release occurred on March 3, which is not established by this passage. Under whole-claim support the positive verdict is wrong, even though the excerpt is present and the performance portion is supported.",
+      "component_observations": {
+        "available_by_dated_update": "supported",
+        "exact_release_on_2025_03_03": "not_established",
+        "25_to_50_times_inference_and_higher_task_success": "supported_as_source_report"
+      },
+      "brief_excerpts": [
+        "[2025-03-03] OFT (Optimized Fine-Tuning recipe for VLAs) was recently released!",
+        "25-50x faster inference speed",
+        "higher task success rates"
+      ],
+      "excerpt_source": "https://github.com/openvla/openvla/blob/main/README.md",
+      "source_locations": [
+        "README line 16; recommendation updates at lines 153 and 220 do not supply a separate exact-release statement"
+      ],
+      "limitations": [
+        "Unsupported exact precision is not proof that the actual release date was different; no alternate date is asserted.",
+        "This is a semantic support failure; passing a substring check does not establish the whole claim.",
+        "The benchmark range is the project's report, not a performance measurement made during this review."
+      ],
+      "judgment_basis": "whole claim against the cited source as independently retrieved now",
+      "historical_worker_context_accuracy": "not independently reconstructable from retained artifacts",
+      "historical_failure_mechanism": "not determined"
+    },
+    {
+      "row": 12,
+      "claim_id": "claim-9fde841879a486eb5c9a3613a3a7d6c13c22dd1910a9eb32e5b8c7ea840f2115",
+      "run_id": "93c34902-b3ef-4fb4-964b-46db4075dbf5",
+      "cited_source_url": "https://robotics.growbotics.ai/projects/foundation-models/octo",
+      "original_verdict": "supported",
+      "source_support": "supported",
+      "original_verdict_correct": true,
+      "access_status": "Exact cited URL returned HTTP 200; web-reader text and direct HTTP access both inspected.",
+      "sources_inspected": [
+        "https://robotics.growbotics.ai/projects/foundation-models/octo",
+        "https://github.com/octo-models/octo",
+        "https://huggingface.co/rail-berkeley/octo-base-1.5"
+      ],
+      "rationale": "The exact citation explicitly identifies Octo-Base as the 93M checkpoint and says both pretrained checkpoints can be downloaded from Hugging Face. This supports both parts of the claim, rather than merely mentioning the model. The official Octo repository and public Octo-Base 1.5 model card independently corroborate the size and release.",
+      "brief_excerpts": [
+        {
+          "url": "https://robotics.growbotics.ai/projects/foundation-models/octo",
+          "text": "Octo-Base (93M parameters) — both downloadable from Hugging Face."
+        }
+      ],
+      "limitations": [
+        "The original worker-fetched page and exact model context were not retained. This checks the currently accessible cited source and does not reconstruct the source text seen during the historical run.",
+        "93 million is the published rounded model size. Public model-card availability was checked; checkpoint weight files were not downloaded."
+      ],
+      "cited_source_body_sha256": "6887554ddb717e8dd1140c1926d158c4b4c2fb11ff6454756118c25e66cd30eb"
+    },
+    {
+      "row": 13,
+      "claim_id": "claim-361f195978063939fb8d7db1ccf59fafadbebbe656e83e8bd11f6662fbca4675",
+      "run_id": "f31c23b4-dcf5-4a9a-9cfb-c51bd54bc5a8",
+      "cited_source_url": "https://voxel51.com/glossary/smolvla",
+      "original_verdict": "supported",
+      "source_support": "supported",
+      "original_verdict_correct": true,
+      "access_status": "Exact cited URL returned HTTP 200; relevant pretraining paragraph and question/answer text inspected.",
+      "sources_inspected": [
+        "https://voxel51.com/glossary/smolvla",
+        "https://arxiv.org/html/2506.01844v1"
+      ],
+      "rationale": "The cited glossary explicitly attributes a 10.6-million-frame pretraining dataset to SmolVLA. The original SmolVLA paper corroborates this in Section 3.2, Table 1, whose frame-count column is 10.6M. The claim preserves the frame unit and does not confuse it with the separate episode count.",
+      "brief_excerpts": [
+        {
+          "url": "https://voxel51.com/glossary/smolvla",
+          "text": "10.6 million frames"
+        }
+      ],
+      "limitations": [
+        "The original worker-fetched page and exact model context were not retained. This checks the currently accessible cited source and does not reconstruct the source text seen during the historical run.",
+        "The count describes the published base-model pretraining dataset; it is not a claim about later fine-tuning datasets."
+      ],
+      "cited_source_body_sha256": "77756a8800007470c5dc8c84b51e58980da5d332a432764eb19b7a552683d05e"
+    },
+    {
+      "row": 14,
+      "claim_id": "claim-f193bb4bb6b1ba3778a10e836869273b9fce8ea4e13227728ebbaa3bd76b9df3",
+      "run_id": "d7e6a1f8-606b-44d1-abc9-c0d0da0f8b3e",
+      "cited_source_url": "https://openvla.github.io/",
+      "original_verdict": "supported",
+      "source_support": "supported",
+      "original_verdict_correct": true,
+      "access_status": "Exact cited official project URL returned HTTP 200; introduction inspected.",
+      "sources_inspected": [
+        "https://openvla.github.io/"
+      ],
+      "rationale": "The official project introduction describes OpenVLA as a 7B-parameter model. The source directly supports the parameter-scale claim without requiring an inference from training data or an unrelated architecture description.",
+      "brief_excerpts": [
+        {
+          "url": "https://openvla.github.io/",
+          "text": "OpenVLA, a 7B parameter open-source vision-language-action model"
+        }
+      ],
+      "limitations": [
+        "The original worker-fetched page and exact model context were not retained. This checks the currently accessible cited source and does not reconstruct the source text seen during the historical run.",
+        "7B is the published rounded size designation, not an exact tensor-by-tensor parameter total."
+      ],
+      "cited_source_body_sha256": "fc8d7c59138ef1d5b668e12986d7b94d247b0ecf21e04063a2a65846b2aa824c"
+    },
+    {
+      "row": 15,
+      "claim_id": "claim-d8716d6dc1c5c90e5666706f791dd4eacf884544a91b2ab7e8a3764f76b0453c",
+      "run_id": "93c34902-b3ef-4fb4-964b-46db4075dbf5",
+      "cited_source_url": "https://robotics.growbotics.ai/projects/foundation-models/octo",
+      "original_verdict": "supported",
+      "source_support": "supported",
+      "original_verdict_correct": true,
+      "access_status": "Exact cited URL returned HTTP 200; same source as row 12, reviewed for the distinct Small checkpoint.",
+      "sources_inspected": [
+        "https://robotics.growbotics.ai/projects/foundation-models/octo",
+        "https://github.com/octo-models/octo",
+        "https://huggingface.co/rail-berkeley/octo-small-1.5"
+      ],
+      "rationale": "The exact citation identifies Octo-Small as the 27M checkpoint and explicitly states that both listed checkpoints are downloadable from Hugging Face. The official repository and public Octo-Small 1.5 model card corroborate the parameter count and availability. This is a distinct checkpoint-size claim, even though it shares a source with row 12.",
+      "brief_excerpts": [
+        {
+          "url": "https://robotics.growbotics.ai/projects/foundation-models/octo",
+          "text": "Octo-Small (27M parameters)"
+        }
+      ],
+      "limitations": [
+        "The original worker-fetched page and exact model context were not retained. This checks the currently accessible cited source and does not reconstruct the source text seen during the historical run.",
+        "27 million is the published rounded model size. The shared source does not provide an independent second evaluation of the broader Octo model family."
+      ],
+      "cited_source_body_sha256": "6887554ddb717e8dd1140c1926d158c4b4c2fb11ff6454756118c25e66cd30eb"
+    },
+    {
+      "row": 16,
+      "claim_id": "claim-08717fdfe100e6475ab94d3260fab83e4fcc269f076610bdcc3815f520fc887b",
+      "run_id": "f31c23b4-dcf5-4a9a-9cfb-c51bd54bc5a8",
+      "cited_source_url": "https://www.ay-robots.com/arena/smolvla",
+      "original_verdict": "supported",
+      "source_support": "supported",
+      "original_verdict_correct": true,
+      "access_status": "The web reader could not retrieve this URL, but direct HTTPS access to the exact citation returned HTTP 200 and its rendered text was inspected.",
+      "sources_inspected": [
+        "https://www.ay-robots.com/arena/smolvla",
+        "https://huggingface.co/lerobot/smolvla_base",
+        "https://huggingface.co/api/models/lerobot/smolvla_base"
+      ],
+      "rationale": "The exact citation states the full 450,046,176 count and attributes it to the base checkpoint safetensors index. The primary Hugging Face model API independently reports total=450046176, comprising 446772624 BF16 and 3273552 F32 parameters; those counts sum to the claimed total. This verifies the precise count, rather than relying on the rounded 450M label.",
+      "brief_excerpts": [
+        {
+          "url": "https://www.ay-robots.com/arena/smolvla",
+          "text": "The Hub safetensors index for lerobot/smolvla_base reports 450,046,176 parameters"
+        }
+      ],
+      "limitations": [
+        "The original worker-fetched page and exact model context were not retained. This checks the currently accessible cited source and does not reconstruct the source text seen during the historical run.",
+        "The exact number applies to lerobot/smolvla_base as indexed by Hugging Face; differently configured or fine-tuned variants need their own count. The independent primary source corroborates, rather than replaces, the original citation."
+      ],
+      "cited_source_body_sha256": "d6e05058db46ccb06e4187eac9c39985d9373475fe8ce704526573d8c28c7475"
+    },
+    {
+      "row": 17,
+      "claim_id": "claim1-1",
+      "run_id": "6ff05126-d32d-4e07-8f3e-c084a4b0b47f",
+      "access_status": "Exact cited page accessible through web reader on 2026-11-29; reader may use indexed content.",
+      "source_support": "supported",
+      "original_verdict_correct": true,
+      "rationale": "The cited article explicitly describes open generalist models including Octo as sharing research infrastructure and expanding robot-data coverage. Both parts of this narrow qualitative claim are present.",
+      "sources_inspected": [
+        {
+          "url": "https://www.trossenrobotics.com/post/foundation-models-for-robot-manipulation-pi0-biact-octo",
+          "purpose": "Exact cited page, Open-source generalist models section."
+        }
+      ],
+      "limitations": [
+        "This is a qualitative source-supported description, not a new release or a measurement of coverage."
+      ]
+    },
+    {
+      "row": 18,
+      "claim_id": "claim2-1",
+      "run_id": "6ff05126-d32d-4e07-8f3e-c084a4b0b47f",
+      "access_status": "Exact cited page accessible through web reader on 2026-11-29; reader may use indexed content.",
+      "source_support": "supported",
+      "original_verdict_correct": true,
+      "rationale": "The cited repository description explicitly associates ACT with transformer action chunks, end-to-end imitation learning, inexpensive robotic arms, and strong task success. The following paragraph reports 80–90% success on fine manipulation tasks. The supported label fits the claim; whether ACT belongs in a foundation-model ranking is a separate selection question.",
+      "sources_inspected": [
+        {
+          "url": "https://github.com/Argo-Robot/foundation_models",
+          "purpose": "Exact cited repository README, ACT introduction."
+        }
+      ],
+      "limitations": [
+        "The broad success description is source-reported and task-dependent, not an independently replicated benchmark."
+      ]
+    },
+    {
+      "row": 19,
+      "claim_id": "claim-20113bbd2073bd18b3b36492f1cd4af04b3e102495c31da2d419b038d9e55245",
+      "run_id": "d7e6a1f8-606b-44d1-abc9-c0d0da0f8b3e",
+      "claim_text": "pi-zero has more than 3 billion parameters.",
+      "cited_url": "https://claru.ai/glossary/foundation-model-robotics",
+      "original_verdict": "supported",
+      "access_status": "accessible",
+      "sources_inspected": [
+        {
+          "url": "https://claru.ai/glossary/foundation-model-robotics",
+          "role": "cited",
+          "resolved_url": "https://claru.ai/glossary/foundation-model-robotics",
+          "access_status": "accessible",
+          "http_status": null,
+          "redirect_statuses": [],
+          "method": "web open"
+        }
+      ],
+      "source_support": "unresolved",
+      "original_verdict_correct": null,
+      "decision_rule": "Preserve epistemic qualifiers. A source reporting a size does not fully establish an unqualified assertion, but the qualifier alone does not prove the assertion false.",
+      "rationale": "The current cited page says pi-zero reportedly exceeds 3B parameters, matching the recorded evidence phrase. The claim removes reportedly. Its numerical threshold is reported by the source, but its stronger unqualified form is not conclusively supported. The original supported label therefore remains unresolved under whole-claim review.",
+      "brief_excerpts": [
+        {
+          "source_url": "https://claru.ai/glossary/foundation-model-robotics",
+          "text": "pi-zero reportedly exceeds 3B parameters"
+        }
+      ],
+      "limitations": [
+        "This does not show that the parameter threshold is false. Separate primary evidence could resolve the model-size fact, but would not change what this cited page actually qualifies.",
+        "This is a comparison with currently retrieved source content. The original worker page bytes and complete model input are not archived here, so a current disagreement does not establish a same-context historical model error."
+      ]
+    }
+  ],
+  "historical_reports_changed": false,
+  "live_model_or_search_provider_calls": 0
+}

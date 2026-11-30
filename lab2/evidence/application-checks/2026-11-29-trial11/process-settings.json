@@ -1,0 +1,29 @@
+{
+  "observed_at": "2026-11-29T23:42:50.689512+00:00",
+  "method": "Inspect only the three launcher-owned process environments; persist only MODEL_NAME, MODEL_MIN_INTERVAL_SECONDS and VERIFIER_URL. Raw process output is not stored.",
+  "processes": {
+    "researcher": {
+      "pid": 43621,
+      "started": "Sun Nov 29 15:38:46 2026",
+      "settings": {
+        "MODEL_NAME": "openai/gpt-oss-20b",
+        "MODEL_MIN_INTERVAL_SECONDS": "45"
+      }
+    },
+    "verifier": {
+      "pid": 43652,
+      "started": "Sun Nov 29 15:38:46 2026",
+      "settings": {
+        "MODEL_NAME": "openai/gpt-oss-20b",
+        "MODEL_MIN_INTERVAL_SECONDS": "45"
+      }
+    },
+    "orchestrator": {
+      "pid": 43661,
+      "started": "Sun Nov 29 15:38:47 2026",
+      "settings": {
+        "VERIFIER_URL": "http://127.0.0.1:8012"
+      }
+    }
+  }
+}

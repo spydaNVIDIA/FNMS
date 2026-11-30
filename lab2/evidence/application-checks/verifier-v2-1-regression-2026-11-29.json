@@ -1,0 +1,42 @@
+{
+  "checked_at": "2026-11-29T23:39:10.259311+00:00",
+  "version": "verifier-v2.1",
+  "suite": {
+    "command": "python -m pytest -q -p no:cacheprovider",
+    "passed": 359,
+    "failed": 0,
+    "warnings": 3,
+    "duration_seconds": 7.41,
+    "provider_calls": 0
+  },
+  "lint": {
+    "command": "python -m ruff check .",
+    "result": "passed"
+  },
+  "actual_http": {
+    "artifact": "http-verifier-v2-2026-11-29.json",
+    "passed": 11,
+    "failed": 0,
+    "verifier": "http://127.0.0.1:8012",
+    "provider_calls": 0,
+    "note": "These 11 HTTP checks ran on V2; V2.1 changes only the internal date parser and its tests."
+  },
+  "code_sha256": {
+    "verifier/agent.py": "2875e4596c5b55c205c3f81262ef0bb46a3cbf630cadaa7ea8ca62d54708d79e",
+    "verifier/context.py": "8adaf6384b2eb0735ee002b284d55c02fe94c2e7941304f1aeaec78ac3e2bd9c",
+    "verifier/quotes.py": "dd09d69cb4b5df057c43935983dcfc15481355d6a94b3c55e8d571acd4662179",
+    "verifier/precision.py": "cc74311893b096d0e51d6c3325182144ce98dfda87eae30bec214ad405c58f36",
+    "verifier/evidence.py": "6ef60f892fb573f00a294f83c9e79f321a9b68fe9fc5d99e9863aa510db7ebe7",
+    "common/runtime.py": "7b50bc2ff806c927cf33562a9134838d10ab0b3e76f98904ede01741f94307fe",
+    "common/schemas.py": "820222c7742d5078ef69f25712a345a298ffa255012ba58f9ba7529480169ab1",
+    "orchestrator/engine.py": "c5d0cbf39500a0969b72aecc441c8ad2b9d86d25b4650757160ffb89687530c4",
+    "researcher/agent.py": "69774b77f8ea4f74f61be6a16cace73e40867fb784af58f16f2d73c07537275f",
+    "config.yaml": "729ae8c31e87475f605a526694801168748755b531015b0d03b21719295e6baf"
+  },
+  "limitations": [
+    "Automated tests use controlled provider responses.",
+    "Actual HTTP checks intentionally make no provider calls.",
+    "Live semantic evaluation and new application trial are recorded separately.",
+    "This records local V2, not deployment of V2 on Render."
+  ]
+}

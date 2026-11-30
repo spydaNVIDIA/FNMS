@@ -1,0 +1,32 @@
+{
+  "run_id": "d7e6a1f8-606b-44d1-abc9-c0d0da0f8b3e",
+  "checked_at": "2026-11-29T20:55:46.177Z",
+  "actual_api_matches_saved_json": true,
+  "actual_api_markdown_matches_saved_file": true,
+  "duration_seconds": 916.743429,
+  "api_status": "partial",
+  "api_completed_at": "2026-11-29T20:54:56.976633+00:00",
+  "metadata": "11/29/2026, 12:39:40 PM · partial · 917 seconds",
+  "failure_message": "researcher: step_budget_exhausted",
+  "finding_count": 4,
+  "labels": [
+    "unsupported",
+    "supported",
+    "supported",
+    "unsupported"
+  ],
+  "excerpts": [
+    "We introduce OpenVLA, a 7B parameter open-source vision-language-action model (VLA)",
+    "(pi-zero reportedly exceeds 3B parameters)"
+  ],
+  "source_link_count": 4,
+  "run_button_enabled": true,
+  "ui_labels_match_snapshot": true,
+  "ui_excerpts_match_snapshot": true,
+  "polling_requests_after_refresh_settled": 0,
+  "page_navigations_after_refresh_settled": 0,
+  "javascript_errors": [],
+  "provider_calls_triggered": 0,
+  "mobile_no_horizontal_overflow": true,
+  "passed": true
+}

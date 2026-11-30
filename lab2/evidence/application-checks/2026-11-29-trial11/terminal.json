@@ -1,0 +1,261 @@
+{
+  "checked_at_utc": "2026-11-29T23:44:58.904Z",
+  "mode": "terminal",
+  "run_id": "32f8129f-26dc-4e53-9e37-974862fdbba3",
+  "browser": "Chromium (installed Google Chrome), 1440x1050, America/Los_Angeles",
+  "request_policy": "GET/HEAD only except login; run-now POST and other mutations blocked; no synthetic snapshot rendering",
+  "login": true,
+  "passwordCleared": true,
+  "status_before": "partial",
+  "status_after": "partial",
+  "duration_before": 225.227387,
+  "duration_after": 225.227387,
+  "durationAdvanced": false,
+  "uiDurationBefore": "11/29/2026, 3:40:07 PM · partial · 225 seconds",
+  "uiDurationAfter": "11/29/2026, 3:40:07 PM · partial · 225 seconds",
+  "uiDurationAdvanced": false,
+  "rapidRefreshClicks": 5,
+  "timerSamples": [
+    {
+      "at": "2026-11-29T23:44:52.835Z",
+      "pending": 0,
+      "runMeta": "11/29/2026, 3:40:07 PM · partial · 225 seconds"
+    },
+    {
+      "at": "2026-11-29T23:44:53.838Z",
+      "pending": 0,
+      "runMeta": "11/29/2026, 3:40:07 PM · partial · 225 seconds"
+    },
+    {
+      "at": "2026-11-29T23:44:54.842Z",
+      "pending": 0,
+      "runMeta": "11/29/2026, 3:40:07 PM · partial · 225 seconds"
+    },
+    {
+      "at": "2026-11-29T23:44:55.845Z",
+      "pending": 0,
+      "runMeta": "11/29/2026, 3:40:07 PM · partial · 225 seconds"
+    },
+    {
+      "at": "2026-11-29T23:44:56.848Z",
+      "pending": 0,
+      "runMeta": "11/29/2026, 3:40:07 PM · partial · 225 seconds"
+    },
+    {
+      "at": "2026-11-29T23:44:57.854Z",
+      "pending": 0,
+      "runMeta": "11/29/2026, 3:40:07 PM · partial · 225 seconds"
+    },
+    {
+      "at": "2026-11-29T23:44:58.858Z",
+      "pending": 0,
+      "runMeta": "11/29/2026, 3:40:07 PM · partial · 225 seconds"
+    }
+  ],
+  "maxPendingPollTimers": 0,
+  "singlePollingTimer": true,
+  "pollRequestsAfterRapidRefresh": 0,
+  "pollingWithoutNavigation": true,
+  "navigationCountAfterInitialLoad": 0,
+  "javascriptErrors": [],
+  "apiErrors": [],
+  "blockedMutations": [],
+  "runNowRequests": 0,
+  "apiUiChecks": {
+    "selectedRun": true,
+    "status": true,
+    "statusMessage": true,
+    "findingsVerdictsAndExcerpts": true,
+    "failureMessages": true,
+    "chargedUsage": true,
+    "dropped": true
+  },
+  "ui": {
+    "runId": "32f8129f-26dc-4e53-9e37-974862fdbba3",
+    "runMeta": "11/29/2026, 3:40:07 PM · partial · 225 seconds",
+    "status": "No new results; previous ranking is stale.",
+    "failures": "researcher: provider_daily_quota",
+    "error": "",
+    "usage": "Charged usage: 6 model calls · 2 page requests · 24752 tokens. Unanswered requests are charged their full allocation.",
+    "dropped": "Dropped: None",
+    "runButtonDisabled": false,
+    "findings": [
+      {
+        "title": "1. Octo Base Checkpoint",
+        "summary": "Octo-Base checkpoint with 93M parameters was released in 2024 and is publicly available on Hugging Face.",
+        "badge": "stale",
+        "claims": [
+          {
+            "verdict": "unverified",
+            "text": "Octo-Base checkpoint with 93M parameters was released in 2024 and is publicly available on Hugging Face.",
+            "source_url": "https://robotics.growbotics.ai/projects/foundation-models/octo",
+            "evidence": null
+          }
+        ]
+      },
+      {
+        "title": "2. π0 (openpi) Checkpoint Release",
+        "summary": "π0 (openpi) checkpoint is publicly available on Hugging Face.",
+        "badge": "stale",
+        "claims": [
+          {
+            "verdict": "unverified",
+            "text": "π0 (openpi) checkpoint is publicly available on Hugging Face.",
+            "source_url": "https://freeapihub.com/ai-models/pi-zero",
+            "evidence": null
+          }
+        ]
+      },
+      {
+        "title": "3. Octo-Base 1.5 Checkpoint",
+        "summary": "Octo-Base 1.5 checkpoint is publicly released.",
+        "badge": "stale",
+        "claims": [
+          {
+            "verdict": "unverified",
+            "text": "Octo-Base 1.5 checkpoint is publicly released.",
+            "source_url": "https://www.roboatlas.ai/en-US/models/octo/octo-base-1-5",
+            "evidence": null
+          }
+        ]
+      }
+    ]
+  },
+  "apiSnapshot": {
+    "id": "32f8129f-26dc-4e53-9e37-974862fdbba3",
+    "status": "partial",
+    "started_at": "2026-11-29T23:40:07.054938+00:00",
+    "duration_seconds": 225.227387,
+    "snapshot": {
+      "run_id": "32f8129f-26dc-4e53-9e37-974862fdbba3",
+      "topic": "Publicly released checkpoints for the Octo, pi-zero, and SmolVLA robotics foundation models",
+      "k": 3,
+      "status": "partial",
+      "message": "No new results; previous ranking is stale.",
+      "failed_workers": [
+        {
+          "worker": "researcher",
+          "reason": "provider_daily_quota"
+        }
+      ],
+      "developments": [
+        {
+          "id": "octo-base-2024",
+          "title": "Octo Base Checkpoint",
+          "summary": "Octo-Base checkpoint with 93M parameters was released in 2024 and is publicly available on Hugging Face.",
+          "claims": [
+            {
+              "claim_id": "claim-9fde841879a486eb5c9a3613a3a7d6c13c22dd1910a9eb32e5b8c7ea840f2115",
+              "text": "Octo-Base checkpoint with 93M parameters was released in 2024 and is publicly available on Hugging Face.",
+              "source_url": "https://robotics.growbotics.ai/projects/foundation-models/octo",
+              "verdict": "unverified",
+              "evidence": null
+            }
+          ],
+          "rank": 1,
+          "stale": true,
+          "bucket": "still"
+        },
+        {
+          "id": "pi0-checkpoint-2026",
+          "title": "π0 (openpi) Checkpoint Release",
+          "summary": "π0 (openpi) checkpoint is publicly available on Hugging Face.",
+          "claims": [
+            {
+              "claim_id": "claim-0ebe87eb2ffc9223bc227c04742334e057fcbc29a5324e74115cb9925eb1d447",
+              "text": "π0 (openpi) checkpoint is publicly available on Hugging Face.",
+              "source_url": "https://freeapihub.com/ai-models/pi-zero",
+              "verdict": "unverified",
+              "evidence": null
+            }
+          ],
+          "rank": 2,
+          "stale": true,
+          "bucket": "still"
+        },
+        {
+          "id": "octo-base-1-5-2024",
+          "title": "Octo-Base 1.5 Checkpoint",
+          "summary": "Octo-Base 1.5 checkpoint is publicly released.",
+          "claims": [
+            {
+              "claim_id": "claim-f1f6111eae09937351fffeff15a5e18edc80d899b4ddcfd02a279cd4f170409f",
+              "text": "Octo-Base 1.5 checkpoint is publicly released.",
+              "source_url": "https://www.roboatlas.ai/en-US/models/octo/octo-base-1-5",
+              "verdict": "unverified",
+              "evidence": null
+            }
+          ],
+          "rank": 3,
+          "stale": true,
+          "bucket": "still"
+        }
+      ],
+      "dropped": [],
+      "ledger": {
+        "45f22495-2e58-4087-9e9e-01893c9866a0": {
+          "worker": "researcher",
+          "allocated": {
+            "steps": 18,
+            "fetches": 16,
+            "tokens": 120000
+          },
+          "charged": {
+            "steps": 6,
+            "fetches": 2,
+            "tokens": 24752
+          },
+          "reported": {
+            "steps": 6,
+            "fetches": 2,
+            "tokens": 24752
+          }
+        }
+      },
+      "total_budget": {
+        "max_steps": 25,
+        "max_fetches": 24,
+        "max_tokens": 180000
+      },
+      "charged_usage": {
+        "steps": 6,
+        "fetches": 2,
+        "tokens": 24752
+      },
+      "completed_at": "2026-11-29T23:43:52.276683+00:00"
+    }
+  },
+  "terminalChecks": {
+    "terminalStatus": true,
+    "noPollingTimer": true,
+    "noAutomaticHistoryRequests": true,
+    "runButtonEnabled": true,
+    "durationPositive": true,
+    "durationStable": true,
+    "uiDurationMatchesSaved": true,
+    "durationMatchesStoredTimestamps": true,
+    "reportSnapshotMatchesDatabaseBackedApi": true,
+    "reportMarkdownMatchesDatabaseBackedApi": true
+  },
+  "logoutClearsToken": true,
+  "trialOutcome": {
+    "status": "partial",
+    "cause": "researcher provider_daily_quota",
+    "researcher_model_attempts": 6,
+    "researcher_model_statuses": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "provider_daily_quota"
+    ],
+    "verifier_trace_events": 0,
+    "orchestrator_verifier_dispatches": 0,
+    "all_displayed_findings_stale": true,
+    "displayed_findings": 3,
+    "all_displayed_claims_unverified": true,
+    "interpretation": "The researcher exhausted its daily provider quota before producing a usable current research result. The application retained three previous findings, explicitly marked stale, with their prior unverified labels and no evidence excerpts. No verifier trace events or orchestrator /verify dispatches were recorded for this run. This tests failure handling, persistence, and UI behavior, not updated verifier judgment accuracy.",
+    "no_further_runs_started": true
+  }
+}

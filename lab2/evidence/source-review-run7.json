@@ -1,0 +1,111 @@
+{
+  "review_date": "2026-11-29",
+  "reviewer": "Codex (AI-assisted independent source review)",
+  "student_hand_check_completed": false,
+  "run_id": "d7e6a1f8-606b-44d1-abc9-c0d0da0f8b3e",
+  "input_artifacts": [
+    "researcher-run7-completed-replay.json",
+    "/Users/spyda/FNMS/lab2/.state/reports/d7e6a1f8-606b-44d1-abc9-c0d0da0f8b3e.json"
+  ],
+  "final_report_sha256": "bf572ed45b93676e20b499bfbd45f689c30520ed98f54fd83f3878bf2066f7cc",
+  "input_status": "Final persisted report: partial because researcher exhausted its 18-step limit; all four saved claims received completed verifier verdicts.",
+  "method": "Compared genuine claim text and persisted verdicts with independently opened cited pages. The TechTimes citation was read from its search-indexed text because direct access failed. No provider keys, service mutations, alternate-source substitution, or historical report changes were used.",
+  "claims": [
+    {
+      "claim_id": "claim-7ca31fb9b2d6b3239d5b863507c5e7457084f1e71290ba24cb3f693e83c48e3c",
+      "claim_text": "SmolVLA 450M has 450 million parameters.",
+      "source_url": "https://www.physicalaifield.com/blog/robot-foundation-models-explained",
+      "source_excerpt": "SmolVLA 450M",
+      "source_access": "Opened cited article using its trailing-slash URL.",
+      "reviewed_urls": [
+        "https://www.physicalaifield.com/blog/robot-foundation-models-explained/"
+      ],
+      "observed_context": "The comparison table labels the compact VLA as SmolVLA 450M but does not separately state a parameter count.",
+      "assessment": "Apparent false negative under conventional model-size notation; not a definite same-context model error.",
+      "qualification": "The source conveys 450M through the model designation. Accepting M as million parameters is conventional, but a primary explicit statement is stronger. No claim of recency or licensing is established.",
+      "source_support_category": "conventional_notation_support",
+      "verdict_correct": null,
+      "recorded_verifier_verdict": "unsupported",
+      "recorded_verifier_evidence": null,
+      "student_verdict_correct": null,
+      "student_rationale": ""
+    },
+    {
+      "claim_id": "claim-f193bb4bb6b1ba3778a10e836869273b9fce8ea4e13227728ebbaa3bd76b9df3",
+      "claim_text": "OpenVLA has 7 billion parameters.",
+      "source_url": "https://openvla.github.io/",
+      "source_excerpt": "We introduce OpenVLA, a 7B parameter open-source vision-language-action model",
+      "source_access": "Opened the primary project page.",
+      "reviewed_urls": [
+        "https://openvla.github.io/"
+      ],
+      "observed_context": "The introduction explicitly gives the released model's conventional 7B parameter scale.",
+      "assessment": "Correct supported verdict at the project's rounded size precision.",
+      "qualification": "This does not assert an independently measured exact integer of trainable parameters or a new release date.",
+      "source_support_category": "direct_primary_support",
+      "verdict_correct": true,
+      "recorded_verifier_verdict": "supported",
+      "recorded_verifier_evidence": "We introduce OpenVLA, a 7B parameter open-source vision-language-action model (VLA)",
+      "student_verdict_correct": null,
+      "student_rationale": ""
+    },
+    {
+      "claim_id": "claim-20113bbd2073bd18b3b36492f1cd4af04b3e102495c31da2d419b038d9e55245",
+      "claim_text": "pi-zero has more than 3 billion parameters.",
+      "source_url": "https://claru.ai/glossary/foundation-model-robotics",
+      "source_excerpt": "pi-zero reportedly exceeds 3B parameters",
+      "source_access": "Opened the cited commercial glossary.",
+      "reviewed_urls": [
+        "https://claru.ai/glossary/foundation-model-robotics"
+      ],
+      "observed_context": "The historical discussion attributes a size above 3B to pi-zero, with an explicit reporting hedge.",
+      "assessment": "Supported by the cited assertion, with a certainty qualification; no definite wrong verdict assigned.",
+      "qualification": "The claim drops the source's reportedly hedge. A secondary report supports an attributed size statement, not an independent parameter measurement. Its separate closed-source characterization is not proof of current licensing or availability.",
+      "source_support_category": "secondary_reported_support",
+      "verdict_correct": null,
+      "recorded_verifier_verdict": "supported",
+      "recorded_verifier_evidence": "(pi-zero reportedly exceeds 3B parameters)",
+      "student_verdict_correct": null,
+      "student_rationale": ""
+    },
+    {
+      "claim_id": "claim-da3bde78ebdaa3af14ec6e6322d365fd1d46cdf32708b1105a74250adccf4e09",
+      "claim_text": "LeRobot platform hosts 58,000 datasets.",
+      "source_url": "https://techtimes.com/articles/317129/20260525/open-source-robotics-ai-reaches-inflection-point-lerobot-hub-surpasses-58000-datasets-one-year.htm",
+      "source_excerpt": "now hosts more than 58,000 community-contributed datasets",
+      "source_access": "Direct article access failed (www returned 403); the search index returned the exact article's text and publication metadata. No alternate article was substituted.",
+      "reviewed_urls": [
+        "https://techtimes.com/articles/317129/20260525/open-source-robotics-ai-reaches-inflection-point-lerobot-hub-surpasses-58000-datasets-one-year.htm",
+        "https://www.techtimes.com/articles/317129/20260525/open-source-robotics-ai-reaches-inflection-point-lerobot-hub-surpasses-58000-datasets-one-year.htm"
+      ],
+      "observed_context": "The May 25, 2026 article says the count exceeds 58,000 and later uses 58,000 as shorthand.",
+      "assessment": "Apparent false negative if the claim uses a rounded count; exact equality and a current November count are not established.",
+      "qualification": "LeRobot is a framework and dataset ecosystem, not itself a foundation model. This is a topic-selection limitation separate from the verdict. Indexed article access does not establish which bytes the worker received.",
+      "source_support_category": "rounded_count_support_with_time_qualification",
+      "verdict_correct": null,
+      "recorded_verifier_verdict": "unsupported",
+      "recorded_verifier_evidence": null,
+      "student_verdict_correct": null,
+      "student_rationale": ""
+    }
+  ],
+  "counts": {
+    "reviewed_source_claims": 4,
+    "final_verifier_labels_compared": 4,
+    "recorded_verdicts": {
+      "supported": 2,
+      "unsupported": 2,
+      "unreachable": 0,
+      "unverified": 0
+    },
+    "clear_correct_supported": 1,
+    "supported_with_certainty_qualification": 1,
+    "apparent_false_negatives_with_precision_or_context_limits": 2,
+    "definite_wrong_verdicts": 0,
+    "unresolved_or_qualified_judgments": 3,
+    "student_hand_checked_claims": 0
+  },
+  "count_interpretation": "Zero definite errors established is not a zero-error accuracy claim. One supported verdict is clear; the other drops a reporting hedge. Both unsupported claims have support under ordinary size/count conventions, but precision and fetched-context limits prevent a definite model-error count.",
+  "review_limits": "The final report retains verdicts and supported quotations, not exact fetched pages, complete model contexts, or reasons for unsupported. Source truncation, content differences, rejected quotes, and semantic mistakes are possible mechanisms, not established causes. Independent current-page support is distinct from historical worker-context support.",
+  "sampling_note": "All four trial-7 claims were inspected, not a random sample. Keep both supported and both unsupported instances in the declared complete/partial orchestration population. The student must perform the required hand-check; fields remain blank."
+}

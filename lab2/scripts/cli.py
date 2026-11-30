@@ -130,14 +130,22 @@ def evaluate(args):
         if args.reports
         else sorted((STATE / "reports").glob("*.json"))
     )
-    claims = []
+    unique_claims = {}
     for path in paths:
         snapshot = json.loads(path.read_text())
         for development in snapshot.get("developments", []):
             if development.get("stale"):
                 continue
             for claim in development.get("claims", []):
-                claims.append({"run_id": snapshot["run_id"], **claim})
+                # An exported copy is the same observation, not another live claim.
+                key = (snapshot["run_id"], claim["claim_id"])
+                observation = {**claim, "run_id": snapshot["run_id"]}
+                if key in unique_claims and unique_claims[key] != observation:
+                    raise RuntimeError(
+                        f"Conflicting copies of claim {key[1]} in run {key[0]}"
+                    )
+                unique_claims[key] = observation
+    claims = list(unique_claims.values())
     counts = {
         verdict: sum(claim.get("verdict") == verdict for claim in claims)
         for verdict in ["supported", "unsupported", "unreachable", "unverified"]

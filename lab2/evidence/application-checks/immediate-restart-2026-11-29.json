@@ -1,0 +1,17 @@
+{
+  "kind": "actual_application_lifecycle_rehearsal",
+  "date": "2026-11-29",
+  "working_directory": "/Users/spyda/FNMS/lab2",
+  "commands": ["./scripts/stop.sh", "./scripts/start.sh"],
+  "observations": {
+    "orchestrator_stopped": true,
+    "researcher_stopped": true,
+    "database_volume_preserved": true,
+    "first_start_attempt_succeeded_with_fixed_probe": true,
+    "researcher_healthy_on_8011": true,
+    "orchestrator_healthy_on_8010": true,
+    "verifier_remains_remote": true,
+    "provider_calls_requested": 0
+  },
+  "note": "Observed after applying the SO_REUSEADDR probe fix. Separate regression tests prove occupied listeners are rejected and demonstrate the former TIME_WAIT failure."
+}

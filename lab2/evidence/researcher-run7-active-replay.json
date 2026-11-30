@@ -1,0 +1,48 @@
+{
+  "kind": "same_id_active_run_diagnostic",
+  "http_status": 503,
+  "retry_after": "562",
+  "response": {
+    "request_id": "80967247-0825-4323-a6b8-102ebc126eeb",
+    "run_id": "d7e6a1f8-606b-44d1-abc9-c0d0da0f8b3e",
+    "status": "failed",
+    "usage": {
+      "steps": 8,
+      "fetches": 4,
+      "tokens": 20771
+    },
+    "result": {
+      "developments": [
+        {
+          "id": "smolvla-450m-params",
+          "title": "SmolVLA 450M",
+          "summary": "SmolVLA 450M has 450 million parameters.",
+          "claims": [
+            {
+              "claim_id": "claim-7ca31fb9b2d6b3239d5b863507c5e7457084f1e71290ba24cb3f693e83c48e3c",
+              "text": "SmolVLA 450M has 450 million parameters.",
+              "source_url": "https://www.physicalaifield.com/blog/robot-foundation-models-explained"
+            }
+          ]
+        },
+        {
+          "id": "openvla-7b-params",
+          "title": "OpenVLA 7B",
+          "summary": "OpenVLA has 7 billion parameters.",
+          "claims": [
+            {
+              "claim_id": "claim-f193bb4bb6b1ba3778a10e836869273b9fce8ea4e13227728ebbaa3bd76b9df3",
+              "text": "OpenVLA has 7 billion parameters.",
+              "source_url": "https://openvla.github.io/"
+            }
+          ]
+        }
+      ]
+    },
+    "error": {
+      "code": "request_in_progress",
+      "message": "Request is still being processed",
+      "retryable": true
+    }
+  }
+}

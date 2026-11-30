@@ -1,0 +1,13 @@
+{
+  "prepared_at_utc": "2026-11-29T23:40:06.989Z",
+  "topic": "Publicly released checkpoints for the Octo, pi-zero, and SmolVLA robotics foundation models",
+  "k": 3,
+  "start_method": "One genuine Run research and verification button click; one confirmation acceptance; no retries",
+  "existing_running_runs": [],
+  "configuration_supplied_by_root": {
+    "verifier": "current V2.1",
+    "verifier_url": "http://127.0.0.1:8012",
+    "model": "openai/gpt-oss-20b",
+    "limitation": "Provider and worker settings are supplied by the test coordinator; the UI does not expose them."
+  }
+}

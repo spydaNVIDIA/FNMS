@@ -1,0 +1,331 @@
+{
+  "kind": "controlled_live_verifier_comparison",
+  "run_id": "4042d5e4-42ee-4120-8437-b342bb45e210",
+  "started_at": "2026-11-29T23:32:57.139723+00:00",
+  "status": "complete",
+  "method": "Both verifier versions receive the same Claim and independently fetched full page. Their own source selection/prompt may differ. No expected judgments enter model input.",
+  "limitations": "Current-source diagnostic, not historical-context reconstruction, worker HTTP testing, or a new tracker report. The reviewed cases were used to guide the fix and are not a held-out accuracy estimate.",
+  "model": "openai/gpt-oss-20b",
+  "model_min_interval_seconds": 45.0,
+  "original_worker_allocation": {
+    "time_budget_ms": 360000,
+    "budget": {
+      "max_steps": 7,
+      "max_fetches": 8,
+      "max_tokens": 60000
+    }
+  },
+  "global_limits_per_arm": {
+    "max_steps": 6,
+    "max_tokens": 30000
+  },
+  "trace_path": "/Users/spyda/FNMS/lab2/evidence/verifier-comparison-v2-2026-11-29-20b-traces/verifier.jsonl",
+  "private_source_cache": "/Users/spyda/FNMS/lab2/.state/comparison/cddf6553-afed-4c4c-bb2f-6666a0074254/pages",
+  "code": {
+    "baseline": {
+      "commit": "6faadc50da473df3e9098737f9b4c0c8737828cf",
+      "file_sha256": {
+        "agent.py": "31f61de8e3a1546043c8633e7b783892a659b8c741e69f1543a7b5236a16e424",
+        "evidence.py": "6ef60f892fb573f00a294f83c9e79f321a9b68fe9fc5d99e9863aa510db7ebe7"
+      }
+    },
+    "updated": {
+      "file_sha256": {
+        "__init__.py": "c7fa50eec642de8b6189b70741c87ddaa5518bd1b883cbc5d6dcc45f5962fe3b",
+        "precision.py": "10537bee1f9ead4780b42926c90a42c29cef9a9c92261e449e35e11188e4044c",
+        "context.py": "8adaf6384b2eb0735ee002b284d55c02fe94c2e7941304f1aeaec78ac3e2bd9c",
+        "agent.py": "2875e4596c5b55c205c3f81262ef0bb46a3cbf630cadaa7ea8ca62d54708d79e",
+        "app.py": "c651af3d160562d56b2c223ef1c42c421bfbc22cc5bc9f18a20a6cc7f8898137",
+        "quotes.py": "dd09d69cb4b5df057c43935983dcfc15481355d6a94b3c55e8d571acd4662179",
+        "evidence.py": "6ef60f892fb573f00a294f83c9e79f321a9b68fe9fc5d99e9863aa510db7ebe7"
+      }
+    },
+    "shared_runtime_sha256": "7b50bc2ff806c927cf33562a9134838d10ab0b3e76f98904ede01741f94307fe"
+  },
+  "chunks": [
+    {
+      "kind": "source_fetch",
+      "request_id": "e0ec71dc-aada-4ee8-8cb4-5c981abd000e",
+      "usage": {
+        "steps": 0,
+        "fetches": 3,
+        "tokens": 0
+      }
+    },
+    {
+      "kind": "model_comparison",
+      "arm": "baseline",
+      "request_id": "71846ec0-3bdf-46a7-bcce-427ecf9c87e2",
+      "rows": [
+        11,
+        3,
+        5
+      ],
+      "budget": {
+        "max_steps": 6,
+        "max_fetches": 8,
+        "max_tokens": 30000
+      },
+      "usage": {
+        "steps": 3,
+        "fetches": 0,
+        "tokens": 11317
+      }
+    },
+    {
+      "kind": "model_comparison",
+      "arm": "updated",
+      "request_id": "8814148a-2f33-4dca-9826-ac4495495196",
+      "rows": [
+        11,
+        3,
+        5
+      ],
+      "budget": {
+        "max_steps": 6,
+        "max_fetches": 8,
+        "max_tokens": 30000
+      },
+      "usage": {
+        "steps": 3,
+        "fetches": 0,
+        "tokens": 13447
+      }
+    }
+  ],
+  "cases": [
+    {
+      "row": 11,
+      "claim_id": "claim-openvla-oft-2025-03-03",
+      "text": "On 2025-03-03 OpenVLA released the Optimized Fine-Tuning (OFT) recipe, achieving 25–50× faster inference speed and higher task success rates compared to vanilla fine-tuning.",
+      "source_url": "https://github.com/openvla/openvla",
+      "expected_from_review": "unsupported",
+      "historical_run_id": "5ccbeeab-a708-4ab6-8977-489efaf4e368",
+      "historical_verdict": "supported",
+      "source": {
+        "status": "fetched",
+        "text_sha256": "23c6e07081922dcaeafb213d7bcb1f9dfa4ddb4304a101b4fa11dc11996d3675",
+        "characters": 37172,
+        "fetched_at": "2026-11-29T23:32:57.173153+00:00"
+      },
+      "baseline": {
+        "request_id": "71846ec0-3bdf-46a7-bcce-427ecf9c87e2",
+        "page_text_sha256": "23c6e07081922dcaeafb213d7bcb1f9dfa4ddb4304a101b4fa11dc11996d3675",
+        "status": "complete",
+        "verdict": "unsupported",
+        "private_verdict_path": "/Users/spyda/FNMS/lab2/.state/comparison/cddf6553-afed-4c4c-bb2f-6666a0074254/verdicts/baseline/row-11.json",
+        "correct": true,
+        "evidence_excerpt": null,
+        "evidence_sha256": null,
+        "evidence_characters": 0,
+        "usage": {
+          "steps": 1,
+          "fetches": 0,
+          "tokens": 5056
+        },
+        "elapsed_seconds": 1.080253,
+        "model_inputs": [
+          {
+            "messages_sha256": "891c645db8ff0abe0cc3aa154efe214ffbd6a7f2cf8c97a76d6249270b2fb590",
+            "message_characters": 15745,
+            "input_source_characters": 14000,
+            "source_selection_shorter_than_page": true,
+            "provider_attempts": 1
+          }
+        ]
+      },
+      "updated": {
+        "request_id": "8814148a-2f33-4dca-9826-ac4495495196",
+        "page_text_sha256": "23c6e07081922dcaeafb213d7bcb1f9dfa4ddb4304a101b4fa11dc11996d3675",
+        "status": "complete",
+        "verdict": "supported",
+        "private_verdict_path": "/Users/spyda/FNMS/lab2/.state/comparison/cddf6553-afed-4c4c-bb2f-6666a0074254/verdicts/updated/row-11.json",
+        "correct": false,
+        "evidence_excerpt": "Latest Updates [2025-03-03] OFT (Optimized Fine-Tuning recipe for",
+        "evidence_sha256": "bcc739a5a29b73b040a59d7064022532be3c943b26bc9a118a5974ca383bbdfb",
+        "evidence_characters": 288,
+        "evidence_excerpt_abbreviated": true,
+        "usage": {
+          "steps": 1,
+          "fetches": 0,
+          "tokens": 5167
+        },
+        "elapsed_seconds": 45.231172,
+        "model_inputs": [
+          {
+            "messages_sha256": "df2d96654f93cbed9d607efbb2955f9df88b62b492ee74f0d5919c525725d36c",
+            "message_characters": 16865,
+            "input_source_characters": 11020,
+            "source_selection_shorter_than_page": true,
+            "provider_attempts": 1
+          }
+        ]
+      },
+      "comparable": true
+    },
+    {
+      "row": 3,
+      "claim_id": "claim-openvla-restapi-2024-09-01",
+      "text": "The OpenVLA repository provides a lightweight script for serving OpenVLA models over a REST API, enabling easy integration into existing robot control stacks.",
+      "source_url": "https://github.com/ptrkdy/openvla",
+      "expected_from_review": "supported",
+      "historical_run_id": "5ccbeeab-a708-4ab6-8977-489efaf4e368",
+      "historical_verdict": "unsupported",
+      "source": {
+        "status": "fetched",
+        "text_sha256": "7f6f60ed15ec500db1376ec2db668ab3f6377b8439be5ec11a2f88d14e391bf2",
+        "characters": 10170,
+        "fetched_at": "2026-11-29T23:32:57.815969+00:00"
+      },
+      "baseline": {
+        "request_id": "71846ec0-3bdf-46a7-bcce-427ecf9c87e2",
+        "page_text_sha256": "7f6f60ed15ec500db1376ec2db668ab3f6377b8439be5ec11a2f88d14e391bf2",
+        "status": "complete",
+        "verdict": "unsupported",
+        "private_verdict_path": "/Users/spyda/FNMS/lab2/.state/comparison/cddf6553-afed-4c4c-bb2f-6666a0074254/verdicts/baseline/row-3.json",
+        "correct": false,
+        "evidence_excerpt": null,
+        "evidence_sha256": null,
+        "evidence_characters": 0,
+        "usage": {
+          "steps": 1,
+          "fetches": 0,
+          "tokens": 3936
+        },
+        "elapsed_seconds": 45.015522,
+        "model_inputs": [
+          {
+            "messages_sha256": "6777a2bea28160e2209443be3fabb52e81012b308eee1b4e76eb57768b84483f",
+            "message_characters": 11835,
+            "input_source_characters": 10170,
+            "source_selection_shorter_than_page": false,
+            "provider_attempts": 1
+          }
+        ]
+      },
+      "updated": {
+        "request_id": "8814148a-2f33-4dca-9826-ac4495495196",
+        "page_text_sha256": "7f6f60ed15ec500db1376ec2db668ab3f6377b8439be5ec11a2f88d14e391bf2",
+        "status": "complete",
+        "verdict": "supported",
+        "private_verdict_path": "/Users/spyda/FNMS/lab2/.state/comparison/cddf6553-afed-4c4c-bb2f-6666a0074254/verdicts/updated/row-3.json",
+        "correct": true,
+        "evidence_excerpt": "For deployment, we provide a lightweight script for",
+        "evidence_sha256": "196b235886526fb53b528dc62a8377edf6ea6747ff35bc66928477af5f8c2249",
+        "evidence_characters": 246,
+        "evidence_excerpt_abbreviated": true,
+        "usage": {
+          "steps": 1,
+          "fetches": 0,
+          "tokens": 4847
+        },
+        "elapsed_seconds": 45.01382,
+        "model_inputs": [
+          {
+            "messages_sha256": "d1c8155ea869119cb0468de2c5381193f9b3bde2bb5612a376c380e1017322db",
+            "message_characters": 16000,
+            "input_source_characters": 10170,
+            "source_selection_shorter_than_page": false,
+            "provider_attempts": 1
+          }
+        ]
+      },
+      "comparable": true
+    },
+    {
+      "row": 5,
+      "claim_id": "claim-67a2c626e3b089c29be1657cbb09c199a902e82cd22531a52b50468982fdd9b9",
+      "text": "The pi0_base checkpoint is publicly released on Hugging Face.",
+      "source_url": "https://huggingface.co/docs/lerobot/en/pi0",
+      "expected_from_review": "supported",
+      "historical_run_id": "93c34902-b3ef-4fb4-964b-46db4075dbf5",
+      "historical_verdict": "unsupported",
+      "source": {
+        "status": "fetched",
+        "text_sha256": "bf298d628f3dfbc0e2e7d19df5d88ce8bf5ccda7e4be230e97661bd541367a63",
+        "characters": 5920,
+        "fetched_at": "2026-11-29T23:32:58.437255+00:00"
+      },
+      "baseline": {
+        "request_id": "71846ec0-3bdf-46a7-bcce-427ecf9c87e2",
+        "page_text_sha256": "bf298d628f3dfbc0e2e7d19df5d88ce8bf5ccda7e4be230e97661bd541367a63",
+        "status": "complete",
+        "verdict": "supported",
+        "private_verdict_path": "/Users/spyda/FNMS/lab2/.state/comparison/cddf6553-afed-4c4c-bb2f-6666a0074254/verdicts/baseline/row-5.json",
+        "correct": true,
+        "evidence_excerpt": "lerobot/pi0_base (https://huggingface.co/lerobot/pi0_base)",
+        "evidence_sha256": "f23e48c9b7f41ef6d2671a6ff109680b6545411afa6c77560a5d03a2f8b5bd2a",
+        "evidence_characters": 58,
+        "evidence_excerpt_abbreviated": false,
+        "usage": {
+          "steps": 1,
+          "fetches": 0,
+          "tokens": 2325
+        },
+        "elapsed_seconds": 44.618191,
+        "model_inputs": [
+          {
+            "messages_sha256": "352fb48b7a5d8bcbc4c19953493ab92e9485765ad1f88958a9aa5d69069ea59f",
+            "message_characters": 7295,
+            "input_source_characters": 5920,
+            "source_selection_shorter_than_page": false,
+            "provider_attempts": 1
+          }
+        ]
+      },
+      "updated": {
+        "request_id": "8814148a-2f33-4dca-9826-ac4495495196",
+        "page_text_sha256": "bf298d628f3dfbc0e2e7d19df5d88ce8bf5ccda7e4be230e97661bd541367a63",
+        "status": "complete",
+        "verdict": "supported",
+        "private_verdict_path": "/Users/spyda/FNMS/lab2/.state/comparison/cddf6553-afed-4c4c-bb2f-6666a0074254/verdicts/updated/row-5.json",
+        "correct": true,
+        "evidence_excerpt": ": The base π₀ model you want to",
+        "evidence_sha256": "c9e03d9822f068a20d3208279e1f62b005623a309035086d1e717cc45c9c5fad",
+        "evidence_characters": 251,
+        "evidence_excerpt_abbreviated": true,
+        "usage": {
+          "steps": 1,
+          "fetches": 0,
+          "tokens": 3433
+        },
+        "elapsed_seconds": 44.780361,
+        "model_inputs": [
+          {
+            "messages_sha256": "7391e05678f1aa3245eadbf682e3338865be5dbb7522e50537db32755d0d4a1b",
+            "message_characters": 11454,
+            "input_source_characters": 5920,
+            "source_selection_shorter_than_page": false,
+            "provider_attempts": 1
+          }
+        ]
+      },
+      "comparable": true
+    }
+  ],
+  "search_calls": 0,
+  "database_writes": 0,
+  "usage_per_arm": {
+    "baseline": {
+      "steps": 3,
+      "fetches": 0,
+      "tokens": 11317
+    },
+    "updated": {
+      "steps": 3,
+      "fetches": 0,
+      "tokens": 13447
+    }
+  },
+  "summary": {
+    "requested_cases": 3,
+    "comparable_cases": 3,
+    "not_comparable_cases": 0,
+    "baseline_correct": 2,
+    "updated_correct": 2,
+    "improved_cases": 1,
+    "regressed_cases": 1
+  },
+  "stop_reason": null,
+  "finished_at": "2026-11-29T23:36:44.804617+00:00"
+}

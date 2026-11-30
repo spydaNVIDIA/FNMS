@@ -1,9 +1,13 @@
 """Regression checks for launcher secret isolation and non-destructive PID ownership."""
 
 import argparse
+import json
 import socket
+import subprocess
+import sys
 
 from dotenv import dotenv_values
+import pytest
 
 from scripts import manage
 
@@ -199,3 +203,102 @@ def test_render_blueprint_does_not_deploy_database_or_researcher():
     assert "DATABASE_URL" not in names
     assert "RESEARCHER_TOKEN" not in names
     assert {"VERIFIER_TOKEN", "MODEL_API_KEY", "LIVE_CALLS_APPROVED"} <= names
+
+
+def evaluate_reports(paths, output):
+    """Exercise the real CLI using temporary report files, without any HTTP calls."""
+    return subprocess.run(
+        [
+            sys.executable,
+            str(manage.ROOT / "scripts" / "cli.py"),
+            "evaluate",
+            "--reports",
+            *(str(path) for path in paths),
+            "--output",
+            str(output),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+
+def audit_report(run_id="run-one"):
+    return {
+        "run_id": run_id,
+        "developments": [
+            {
+                "claims": [
+                    {
+                        "claim_id": "same-claim-id",
+                        "text": "The model has seven billion parameters.",
+                        "source_url": "https://example.org/model",
+                        "verdict": "supported",
+                        "evidence": "seven billion parameters",
+                    }
+                ]
+            }
+        ],
+    }
+
+
+def test_evaluation_deduplicates_source_and_export_without_inflating_sample(tmp_path):
+    report = audit_report()
+    prototype = report["developments"][0]["claims"][0]
+    report["developments"][0]["claims"] = [
+        {**prototype, "claim_id": f"claim-{index}"} for index in range(9)
+    ] + [{**prototype, "claim_id": "unsupported-claim", "verdict": "unsupported", "evidence": None}]
+    source = tmp_path / "run.json"
+    exported = tmp_path / "exported-report.json"
+    source.write_text(json.dumps(report))
+    exported.write_text(json.dumps(report, indent=2, sort_keys=True))
+    output = tmp_path / "audit.json"
+    result = evaluate_reports([source, exported, source], output)
+    assert result.returncode == 0, result.stderr
+    audit = json.loads(output.read_text())
+    assert audit["counts"] == {
+        "supported": 9,
+        "unsupported": 1,
+        "unreachable": 0,
+        "unverified": 0,
+    }
+    assert audit["enough_supported_claims"] is False
+    assert len(audit["claims_to_hand_check"]) == 10
+    assert len({(claim["run_id"], claim["claim_id"]) for claim in audit["claims_to_hand_check"]}) == 10
+
+
+def test_evaluation_counts_same_claim_id_in_distinct_runs_as_distinct_observations(tmp_path):
+    paths = []
+    for run_id in ("run-one", "run-two"):
+        path = tmp_path / f"{run_id}.json"
+        path.write_text(json.dumps(audit_report(run_id)))
+        paths.append(path)
+    output = tmp_path / "audit.json"
+    result = evaluate_reports(paths, output)
+    assert result.returncode == 0, result.stderr
+    audit = json.loads(output.read_text())
+    assert audit["counts"]["supported"] == 2
+    assert {claim["run_id"] for claim in audit["claims_to_hand_check"]} == {"run-one", "run-two"}
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"text": "A conflicting factual claim."},
+        {"source_url": "https://example.org/different-source"},
+        {"verdict": "unsupported", "evidence": None},
+        {"evidence": "a different quotation"},
+    ],
+)
+def test_evaluation_rejects_inconsistent_duplicate_claims_before_writing_audit(tmp_path, change):
+    report = audit_report()
+    source = tmp_path / "run.json"
+    source.write_text(json.dumps(report))
+    report["developments"][0]["claims"][0].update(change)
+    conflicting = tmp_path / "conflicting-export.json"
+    conflicting.write_text(json.dumps(report))
+    output = tmp_path / "audit.json"
+    result = evaluate_reports([source, conflicting], output)
+    assert result.returncode == 1
+    assert "Conflicting copies of claim same-claim-id in run run-one" in result.stderr
+    assert not output.exists()

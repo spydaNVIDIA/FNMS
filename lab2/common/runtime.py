@@ -47,6 +47,68 @@ def provider_failure(response: httpx.Response) -> ProviderFailure:
     return ProviderFailure("provider_bad_response", f"Provider returned HTTP {status}")
 
 
+def source_text_from_html(decoded: str, source_url: str) -> str:
+    """Keep readable text and bounded link destinations as source data.
+
+    Dropping an anchor's href can erase the only named checkpoint identifier.
+    Destinations are never fetched here; any later fetch still uses the normal
+    URL/DNS/redirect checks. The expansion budget prevents tiny relative links
+    from multiplying a long base URL into an unbounded extracted document.
+    """
+    soup = BeautifulSoup(decoded, "html.parser")
+    for node in soup(["script", "style", "noscript", "svg", "nav", "footer"]):
+        node.decompose()
+    link_base = source_url
+    base = soup.find("base", href=True)
+    if base is not None:
+        try:
+            candidate = urljoin(source_url, base["href"])
+            parts = urlsplit(candidate)
+            link_base = (
+                candidate
+                if (
+                    parts.scheme in {"http", "https"}
+                    and parts.hostname
+                    and not parts.username
+                    and not parts.password
+                )
+                else None
+            )
+        except (TypeError, ValueError):
+            link_base = None
+    article = soup.find("article") or soup.find(attrs={"itemprop": "articleBody"})
+    main = article or soup.find("main") or soup
+    if article is None:
+        # Some documentation systems put their switcher/sidebar inside <main>.
+        # Prefer a uniquely identified prose body, never a hostname-specific rule.
+        prose = main.select(".prose")
+        if len(prose) == 1 and prose[0].find(["h1", "h2", "h3", "h4", "h5", "h6"]):
+            main = prose[0]
+    remaining_link_chars = 64_000
+    for anchor in main.find_all("a", href=True, limit=256):
+        href = anchor.get("href")
+        if not isinstance(href, str) or not href.strip() or href.startswith("#"):
+            continue
+        try:
+            # An invalid first <base> makes relative destinations ambiguous.
+            # Absolute HTTP(S) destinations remain usable without a base.
+            destination = urljoin(link_base or "", href)
+            parts = urlsplit(destination)
+            if parts.scheme not in {"http", "https"} or not parts.hostname:
+                continue
+            if parts.username or parts.password:
+                continue
+        except ValueError:
+            continue
+        if len(destination) > min(2048, remaining_link_chars):
+            continue
+        if anchor.get_text(strip=True) == destination:
+            continue
+        anchor.append(f" ({destination})")
+        remaining_link_chars -= len(destination)
+    return main.get_text("\n", strip=True)
+
+
 class Context:
     def __init__(self, service: str, request: WorkerRequest, *, started=None, client=None):
         self.service, self.request = service, request
@@ -405,13 +467,7 @@ class Context:
                             decoded = payload.decode("utf-8", errors="replace")
                             if content_type == "text/plain":
                                 return decoded
-                            soup = BeautifulSoup(decoded, "html.parser")
-                            for node in soup(
-                                ["script", "style", "noscript", "svg", "nav", "footer"]
-                            ):
-                                node.decompose()
-                            main = soup.find("article") or soup.find("main") or soup
-                            return main.get_text("\n", strip=True)
+                            return source_text_from_html(decoded, current)
                     except asyncio.CancelledError:
                         status = self.interruption_status(fetch_scope)
                         raise

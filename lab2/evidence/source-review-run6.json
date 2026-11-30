@@ -3,8 +3,8 @@
   "reviewer": "Codex (AI-assisted independent source review)",
   "student_hand_check_completed": false,
   "run_id": "39ca6bfb-7568-4a94-90a0-0a74c9c74b0e",
-  "input_artifact": "researcher-run6-active-replay.json",
-  "input_status": "Two saved findings observed while research was still active; final verifier labels are unavailable.",
+  "input_artifact": "/Users/spyda/FNMS/lab2/.state/reports/39ca6bfb-7568-4a94-90a0-0a74c9c74b0e.json",
+  "input_status": "Final orchestration report is partial: researcher exhausted its step budget; verifier failed with provider_bad_response. All three published claims are unverified with null evidence. No final semantic verdict is available for audit.",
   "method": "Read cited pages independently, checked full-page context, and consulted original project READMEs for qualification. No provider API keys were used. This is AI-assisted preparation, not the student's required hand-check.",
   "claims": [
     {
@@ -27,7 +27,10 @@
       "recorded_verifier_verdict": null,
       "verdict_correct": null,
       "student_verdict_correct": null,
-      "student_rationale": ""
+      "student_rationale": "",
+      "published_verdict": "unverified",
+      "audit_population_eligible": false,
+      "verdict_comparison_status": "not_applicable_no_completed_semantic_verdict"
     },
     {
       "claim_id": "c2",
@@ -49,14 +52,56 @@
       "recorded_verifier_verdict": null,
       "verdict_correct": null,
       "student_verdict_correct": null,
-      "student_rationale": ""
+      "student_rationale": "",
+      "published_verdict": "unverified",
+      "audit_population_eligible": false,
+      "verdict_comparison_status": "not_applicable_no_completed_semantic_verdict"
+    },
+    {
+      "claim_id": "c3",
+      "source_url": "https://www.physicalaifield.com/blog/robot-foundation-models-explained",
+      "reviewed_urls": [
+        "https://www.physicalaifield.com/blog/robot-foundation-models-explained/",
+        "https://huggingface.co/blog/smolvla",
+        "https://huggingface.co/lerobot/smolvla_base"
+      ],
+      "assessment": "The cited comparison supports model identity and public LeRobot access, but leaves checkpoint licensing to be checked separately.",
+      "expected_verdict_from_review": "not_fully_supported_by_cited_page_without_license_qualification",
+      "rationale": "The comparison table identifies SmolVLA 450M as a compact VLA available through LeRobot and says code and weights are accessible, while directing readers to verify checkpoint terms. The official Hugging Face announcement confirms the 450M model and the model card lists Apache 2.0. Those primary sources support the underlying model description, but they are additional sources; their content cannot be silently substituted for the researcher’s cited page.",
+      "source_limitations": "This is a secondary comparison with broad public-access wording rather than a specific checkpoint license declaration. The claim combines size, model type, release channel, and licensing. The verifier failed before publishing a trusted verdict, so no semantic error can be attributed to it for this claim.",
+      "recorded_verifier_verdict": null,
+      "verdict_correct": null,
+      "student_verdict_correct": null,
+      "student_rationale": "",
+      "published_verdict": "unverified",
+      "audit_population_eligible": false,
+      "verdict_comparison_status": "not_applicable_no_completed_semantic_verdict"
     }
   ],
   "counts": {
-    "reviewed_source_claims": 2,
+    "reviewed_source_claims": 3,
+    "published_labels": {
+      "supported": 0,
+      "unsupported": 0,
+      "unreachable": 0,
+      "unverified": 3
+    },
     "final_verifier_labels_compared": 0,
     "wrong_verdicts": null,
+    "required_supported_audit_population_contribution": 0,
+    "required_unsupported_audit_population_contribution": 0,
     "student_hand_checked_claims": 0
   },
-  "sampling_note": "These are currently available findings, not the required random sample of ten supported claims. Final labels and additional findings must be reviewed after completion."
+  "sampling_note": "All three claims are excluded from supported/unsupported verdict sampling because the final report labels them unverified after worker failure. This source-quality review neither invents verdicts nor changes the historical report.",
+  "run_status": "partial",
+  "failed_workers": [
+    {
+      "worker": "researcher",
+      "reason": "step_budget_exhausted"
+    },
+    {
+      "worker": "verifier",
+      "reason": "provider_bad_response"
+    }
+  ]
 }

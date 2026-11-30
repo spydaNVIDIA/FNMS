@@ -1,0 +1,134 @@
+{
+  "checked_at": "2026-11-29T22:23:16.990Z",
+  "base_url": "http://localhost:8010",
+  "evidence_type": "read-only actual browser inspection of saved live runs",
+  "login_succeeded": true,
+  "password_cleared": true,
+  "history_entries": 9,
+  "active_runs_at_start": [],
+  "active_runs_at_end": [],
+  "trials": [
+    {
+      "trial": 5,
+      "run_id": "5ccbeeab-a708-4ab6-8977-489efaf4e368",
+      "status": "complete",
+      "duration_seconds": 1125.165615,
+      "labels": [
+        "unsupported",
+        "supported",
+        "unsupported",
+        "unsupported",
+        "supported"
+      ],
+      "source_links": 5,
+      "evidence_excerpts": 2,
+      "failure_message": "",
+      "comparisons": {
+        "expected_status": true,
+        "finding_count": true,
+        "selected_run": true,
+        "ranked_titles": true,
+        "labels": true,
+        "links": true,
+        "excerpts": true,
+        "failures": true,
+        "duration": true,
+        "status_display": true
+      },
+      "passed": true
+    },
+    {
+      "trial": 7,
+      "run_id": "d7e6a1f8-606b-44d1-abc9-c0d0da0f8b3e",
+      "status": "partial",
+      "duration_seconds": 916.743429,
+      "labels": [
+        "unsupported",
+        "supported",
+        "supported",
+        "unsupported"
+      ],
+      "source_links": 4,
+      "evidence_excerpts": 2,
+      "failure_message": "researcher: step_budget_exhausted",
+      "comparisons": {
+        "expected_status": true,
+        "finding_count": true,
+        "selected_run": true,
+        "ranked_titles": true,
+        "labels": true,
+        "links": true,
+        "excerpts": true,
+        "failures": true,
+        "duration": true,
+        "status_display": true
+      },
+      "passed": true
+    },
+    {
+      "trial": 8,
+      "run_id": "f31c23b4-dcf5-4a9a-9cfb-c51bd54bc5a8",
+      "status": "partial",
+      "duration_seconds": 948.787335,
+      "labels": [
+        "unreachable",
+        "unsupported",
+        "supported",
+        "unsupported",
+        "supported"
+      ],
+      "source_links": 5,
+      "evidence_excerpts": 2,
+      "failure_message": "researcher: step_budget_exhausted",
+      "comparisons": {
+        "expected_status": true,
+        "finding_count": true,
+        "selected_run": true,
+        "ranked_titles": true,
+        "labels": true,
+        "links": true,
+        "excerpts": true,
+        "failures": true,
+        "duration": true,
+        "status_display": true
+      },
+      "passed": true
+    },
+    {
+      "trial": 9,
+      "run_id": "93c34902-b3ef-4fb4-964b-46db4075dbf5",
+      "status": "complete",
+      "duration_seconds": 433.351269,
+      "labels": [
+        "supported",
+        "supported",
+        "unsupported"
+      ],
+      "source_links": 3,
+      "evidence_excerpts": 2,
+      "failure_message": "",
+      "comparisons": {
+        "expected_status": true,
+        "finding_count": true,
+        "selected_run": true,
+        "ranked_titles": true,
+        "labels": true,
+        "links": true,
+        "excerpts": true,
+        "failures": true,
+        "duration": true,
+        "status_display": true
+      },
+      "passed": true
+    }
+  ],
+  "reloads_after_login": 0,
+  "polling_requests_after_refresh_settled": 0,
+  "run_button_enabled": true,
+  "terminal_polling_check_applicable": true,
+  "javascript_errors": [],
+  "provider_run_requests_triggered": 0,
+  "logout_clears_token": true,
+  "logout_shows_login": true,
+  "passed": true
+}

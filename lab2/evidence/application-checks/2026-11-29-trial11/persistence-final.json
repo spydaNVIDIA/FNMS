@@ -1,0 +1,155 @@
+{
+  "run_id": "32f8129f-26dc-4e53-9e37-974862fdbba3",
+  "status": "partial",
+  "duration_seconds": 225.227387,
+  "checked_at": "2026-11-29T23:44:39.593772+00:00",
+  "effective_settings_supplied_by_coordinator": {
+    "verifier": "current V2.1",
+    "verifier_url": "http://127.0.0.1:8012",
+    "model": "openai/gpt-oss-20b",
+    "limitation": "Provider and worker settings are supplied by the test coordinator; the UI does not expose them."
+  },
+  "observed_owned_process_settings": {
+    "observed_at": "2026-11-29T23:42:50.689512+00:00",
+    "method": "Inspect only the three launcher-owned process environments; persist only MODEL_NAME, MODEL_MIN_INTERVAL_SECONDS and VERIFIER_URL. Raw process output is not stored.",
+    "processes": {
+      "researcher": {
+        "pid": 43621,
+        "started": "Sun Nov 29 15:38:46 2026",
+        "settings": {
+          "MODEL_NAME": "openai/gpt-oss-20b",
+          "MODEL_MIN_INTERVAL_SECONDS": "45"
+        }
+      },
+      "verifier": {
+        "pid": 43652,
+        "started": "Sun Nov 29 15:38:46 2026",
+        "settings": {
+          "MODEL_NAME": "openai/gpt-oss-20b",
+          "MODEL_MIN_INTERVAL_SECONDS": "45"
+        }
+      },
+      "orchestrator": {
+        "pid": 43661,
+        "started": "Sun Nov 29 15:38:47 2026",
+        "settings": {
+          "VERIFIER_URL": "http://127.0.0.1:8012"
+        }
+      }
+    }
+  },
+  "checks": {
+    "observed_worker_models_and_pacing_match_trial": true,
+    "observed_verifier_endpoint_is_local_8012": true,
+    "postgresql_transaction_read_only": true,
+    "api_database_file_snapshots_identical": true,
+    "api_database_file_markdown_identical": true,
+    "api_database_file_status_identical": true,
+    "duration_matches_database_timestamps": true,
+    "requested_topic_and_k_preserved": true,
+    "prior_saved_reports_unchanged": true,
+    "observed_code_unchanged_since_active_check": true,
+    "ledger_charges_equal_total": true,
+    "charges_within_total_budget": true,
+    "ledger_charges_within_allocations": true,
+    "all_model_events_belong_to_ledger": true,
+    "all_supported_claims_have_bounded_evidence": true,
+    "complete_status_requires_no_failed_workers": true,
+    "researcher_trace_model_usage_matches_reported": true
+  },
+  "all_checks_passed": true,
+  "development_count": 3,
+  "claim_count": 3,
+  "verdict_counts": {
+    "unverified": 3
+  },
+  "failed_workers": [
+    {
+      "worker": "researcher",
+      "reason": "provider_daily_quota"
+    }
+  ],
+  "charged_usage": {
+    "steps": 6,
+    "fetches": 2,
+    "tokens": 24752
+  },
+  "ledger": {
+    "45f22495-2e58-4087-9e9e-01893c9866a0": {
+      "worker": "researcher",
+      "allocated": {
+        "steps": 18,
+        "fetches": 16,
+        "tokens": 120000
+      },
+      "charged": {
+        "steps": 6,
+        "fetches": 2,
+        "tokens": 24752
+      },
+      "reported": {
+        "steps": 6,
+        "fetches": 2,
+        "tokens": 24752
+      }
+    }
+  },
+  "model_attempt_count": 6,
+  "model_status_counts": {
+    "ok": 5,
+    "provider_daily_quota": 1
+  },
+  "quota_auth_payment_events": [
+    {
+      "ts": "2026-11-29T23:43:52.248924+00:00",
+      "service": "researcher",
+      "run_id": "32f8129f-26dc-4e53-9e37-974862fdbba3",
+      "request_id": "45f22495-2e58-4087-9e9e-01893c9866a0",
+      "step": 6,
+      "direction": "out",
+      "endpoint_or_tool": "model",
+      "status": "provider_daily_quota",
+      "latency_ms": 134.747,
+      "attempt": 1,
+      "tokens": 14000
+    }
+  ],
+  "report_sha256": "a08305ba2345cc1a4c06f57d47a176f3c5c736d557265f11ef923a7b043913aa",
+  "markdown_sha256": "dd52b881ad4bb115ff901bf5f2691d30b85fdc4f2596dee8793c94aa86528b46",
+  "prior_report_files_checked": 20,
+  "limitations": "Application configured with a local V2.1 verifier and live 20B model. The researcher daily-quota failure prevented verifier dispatch; this trial does not certify V2.1 end-to-end verification or Render deployment. Accounting and evidence-shape checks do not independently certify semantic accuracy.",
+  "stale_development_count": 3,
+  "fresh_development_count": 0,
+  "verifier_dispatched": false,
+  "snapshot_message": "No new results; previous ranking is stale.",
+  "export": {
+    "directory": "/Users/spyda/Documents/ChatGPT/fnms/lab2-work/evidence/32f8129f-26dc-4e53-9e37-974862fdbba3",
+    "manifest": {
+      "run_id": "32f8129f-26dc-4e53-9e37-974862fdbba3",
+      "status": "partial",
+      "services_exported": [
+        "orchestrator",
+        "researcher"
+      ],
+      "missing_service_logs": [
+        "verifier"
+      ],
+      "note": "Exported application records. This manifest does not certify live or Render execution."
+    },
+    "missing_verifier_explanation": "Researcher ended with provider_daily_quota. The orchestrator used stale fallback and did not call the verifier; no verifier trace exists for this run.",
+    "checks": {
+      "export_json_matches_saved_report": true,
+      "export_markdown_matches_saved_report": true,
+      "exported_trace_run_ids_match": true,
+      "exported_model_attempt_count_matches": true,
+      "verifier_trace_absent_because_not_dispatched": true
+    },
+    "sha256": {
+      "report.json": "a08305ba2345cc1a4c06f57d47a176f3c5c736d557265f11ef923a7b043913aa",
+      "report.md": "dd52b881ad4bb115ff901bf5f2691d30b85fdc4f2596dee8793c94aa86528b46",
+      "researcher.jsonl": "9ac62ed7ddc3a449335fc264ecc95b77b47118a572af4691338de56c9e868a0b",
+      "manifest.json": "7e8c56c2ce7e8887d4c0f803899f111150fdab511eae1ed541f7a7dfe86688b6",
+      "orchestrator.jsonl": "623f608508997f173bd46b4ea0be4c68d236c332b1a20c44426ab52ab11515e4"
+    }
+  }
+}

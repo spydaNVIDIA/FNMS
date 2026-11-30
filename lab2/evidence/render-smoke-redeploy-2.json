@@ -1,0 +1,131 @@
+{
+  "blocked_response": {
+    "error": null,
+    "request_id": "a9db8da3-e7ac-4839-aebc-3aa404b1d7ae",
+    "result": {
+      "verdicts": [
+        {
+          "claim_id": "blocked-1",
+          "evidence": null,
+          "verdict": "unreachable"
+        },
+        {
+          "claim_id": "blocked-2",
+          "evidence": null,
+          "verdict": "unreachable"
+        },
+        {
+          "claim_id": "blocked-3",
+          "evidence": null,
+          "verdict": "unreachable"
+        },
+        {
+          "claim_id": "blocked-4",
+          "evidence": null,
+          "verdict": "unreachable"
+        },
+        {
+          "claim_id": "blocked-5",
+          "evidence": null,
+          "verdict": "unreachable"
+        },
+        {
+          "claim_id": "blocked-6",
+          "evidence": null,
+          "verdict": "unreachable"
+        }
+      ]
+    },
+    "run_id": "9f69c317-ddab-419e-9053-4ce8d2b93b16",
+    "status": "complete",
+    "usage": {
+      "fetches": 0,
+      "steps": 0,
+      "tokens": 0
+    }
+  },
+  "blocked_urls": [
+    "http://169.254.169.254/",
+    "http://localhost/",
+    "http://[::1]/",
+    "http://[fc00::1]/",
+    "http://[fe80::1]/",
+    "http://0.0.0.0/"
+  ],
+  "cached_response_sha256": "5cc58e84b0528e1347d49262841f8042729a1b7d58fbad9e2d2130ee1b156595",
+  "checks": {
+    "auth_before_body_validation": true,
+    "authenticated_bad_json_400": true,
+    "blocked_addresses_unreachable_without_fetch": true,
+    "changed_body_409": true,
+    "completed_replay_identical": true,
+    "public_health": true
+  },
+  "cold_start_eligible_at": "2026-11-29T20:55:14.152071+00:00",
+  "fixture_run_id": "9f69c317-ddab-419e-9053-4ce8d2b93b16",
+  "idle_measurement_condition": "No other browser, health poll, dashboard visit, or client request may contact this service during the idle window.",
+  "kind": "actual_render_non_spending_smoke",
+  "last_contact_at": "2026-11-29T20:39:14.152071+00:00",
+  "model_or_search_calls_requested": 0,
+  "origin": "https://fnms-lab2-verifier.onrender.com",
+  "original_response_sha256": "5cc58e84b0528e1347d49262841f8042729a1b7d58fbad9e2d2130ee1b156595",
+  "passed": true,
+  "requests": [
+    {
+      "completed_at": "2026-11-29T20:39:13.373321+00:00",
+      "http_status": 200,
+      "latency_ms": 236.447,
+      "method": "GET",
+      "name": "health-readiness-1",
+      "path": "/healthz",
+      "started_at": "2026-11-29T20:39:13.136894+00:00"
+    },
+    {
+      "completed_at": "2026-11-29T20:39:13.449602+00:00",
+      "http_status": 401,
+      "latency_ms": 76.239,
+      "method": "POST",
+      "name": "unauthenticated-malformed",
+      "path": "/verify",
+      "started_at": "2026-11-29T20:39:13.373384+00:00"
+    },
+    {
+      "completed_at": "2026-11-29T20:39:13.561929+00:00",
+      "http_status": 400,
+      "latency_ms": 112.318,
+      "method": "POST",
+      "name": "authenticated-malformed",
+      "path": "/verify",
+      "started_at": "2026-11-29T20:39:13.449628+00:00"
+    },
+    {
+      "completed_at": "2026-11-29T20:39:13.997434+00:00",
+      "http_status": 200,
+      "latency_ms": 435.401,
+      "method": "POST",
+      "name": "blocked-addresses",
+      "path": "/verify",
+      "started_at": "2026-11-29T20:39:13.562043+00:00"
+    },
+    {
+      "completed_at": "2026-11-29T20:39:14.074717+00:00",
+      "http_status": 200,
+      "latency_ms": 77.257,
+      "method": "POST",
+      "name": "completed-replay-reordered-json",
+      "path": "/verify",
+      "started_at": "2026-11-29T20:39:13.997475+00:00"
+    },
+    {
+      "completed_at": "2026-11-29T20:39:14.152071+00:00",
+      "http_status": 409,
+      "latency_ms": 77.241,
+      "method": "POST",
+      "name": "changed-valid-body-conflict",
+      "path": "/verify",
+      "started_at": "2026-11-29T20:39:14.074843+00:00"
+    }
+  ],
+  "started_at": "2026-11-29T20:39:13.090982+00:00",
+  "worker_request_id": "a9db8da3-e7ac-4839-aebc-3aa404b1d7ae"
+}

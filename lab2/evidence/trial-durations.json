@@ -1,5 +1,5 @@
 {
-  "observed_at": "2026-11-29T20:26:05.650134+00:00",
+  "observed_at": "2026-11-29T23:45:27.771914+00:00",
   "runs": [
     {
       "run_id": "72b388a4-8d9b-45a9-8e8b-ee2de80d42cb",
@@ -42,6 +42,41 @@
       "started_at": "2026-11-29T20:11:17.383563+00:00",
       "completed_at": "2026-11-29T20:25:48.168509+00:00",
       "duration_seconds": 870.784946
+    },
+    {
+      "run_id": "d7e6a1f8-606b-44d1-abc9-c0d0da0f8b3e",
+      "status": "partial",
+      "started_at": "2026-11-29T20:39:40.233204+00:00",
+      "completed_at": "2026-11-29T20:54:56.976633+00:00",
+      "duration_seconds": 916.743429
+    },
+    {
+      "run_id": "f31c23b4-dcf5-4a9a-9cfb-c51bd54bc5a8",
+      "status": "partial",
+      "started_at": "2026-11-29T20:56:28.920861+00:00",
+      "completed_at": "2026-11-29T21:12:17.708196+00:00",
+      "duration_seconds": 948.787335
+    },
+    {
+      "run_id": "93c34902-b3ef-4fb4-964b-46db4075dbf5",
+      "status": "complete",
+      "started_at": "2026-11-29T21:13:25.287021+00:00",
+      "completed_at": "2026-11-29T21:20:38.638290+00:00",
+      "duration_seconds": 433.351269
+    },
+    {
+      "run_id": "fe333453-5883-419b-8c05-1cb8df5ef615",
+      "status": "partial",
+      "started_at": "2026-11-29T22:56:51.318435+00:00",
+      "completed_at": "2026-11-29T23:07:22.964320+00:00",
+      "duration_seconds": 631.645885
+    },
+    {
+      "run_id": "32f8129f-26dc-4e53-9e37-974862fdbba3",
+      "status": "partial",
+      "started_at": "2026-11-29T23:40:07.054938+00:00",
+      "completed_at": "2026-11-29T23:43:52.282325+00:00",
+      "duration_seconds": 225.227387
     }
   ]
 }
