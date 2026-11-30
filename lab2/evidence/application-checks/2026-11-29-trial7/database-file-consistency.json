@@ -1,0 +1,37 @@
+{
+  "run_id": "d7e6a1f8-606b-44d1-abc9-c0d0da0f8b3e",
+  "checked_at": "2026-11-29T20:56:28.228286+00:00",
+  "database_snapshot_matches_saved_json": true,
+  "database_markdown_matches_saved_file": true,
+  "database_status_matches_snapshot": true,
+  "database_duration_seconds": 916.743429,
+  "saved_report_sha256": "bf572ed45b93676e20b499bfbd45f689c30520ed98f54fd83f3878bf2066f7cc",
+  "historical_export_checks": [
+    {
+      "run_id": "72b388a4-8d9b-45a9-8e8b-ee2de80d42cb",
+      "identical": true
+    },
+    {
+      "run_id": "6ff05126-d32d-4e07-8f3e-c084a4b0b47f",
+      "identical": true
+    },
+    {
+      "run_id": "c91e5bbc-5372-48e6-9dc3-b40e56a27e81",
+      "identical": true
+    },
+    {
+      "run_id": "99850bfa-e440-4638-8168-6658f7901c51",
+      "identical": true
+    },
+    {
+      "run_id": "5ccbeeab-a708-4ab6-8977-489efaf4e368",
+      "identical": true
+    },
+    {
+      "run_id": "39ca6bfb-7568-4a94-90a0-0a74c9c74b0e",
+      "identical": true
+    }
+  ],
+  "database_write_statements": 0,
+  "passed": true
+}

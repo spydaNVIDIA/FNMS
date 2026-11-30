@@ -1,0 +1,149 @@
+{
+  "kind": "actual_http_non_spending_trials",
+  "created_at": "2026-11-29T22:23:35.236109+00:00",
+  "base_url": "http://127.0.0.1:8010",
+  "passed": 11,
+  "total": 11,
+  "trials": [
+    {
+      "test": "orchestrator health",
+      "passed": true,
+      "details": {
+        "http_status": 200
+      },
+      "elapsed_ms": 9.0
+    },
+    {
+      "test": "orchestrator user login and safe user response",
+      "passed": true,
+      "details": {
+        "authenticated": true,
+        "password_hash_exposed": false
+      },
+      "elapsed_ms": 67.51
+    },
+    {
+      "test": "researcher public health",
+      "passed": true,
+      "details": {
+        "http_status": 200
+      },
+      "elapsed_ms": 9.1
+    },
+    {
+      "test": "researcher authentication precedes JSON parsing",
+      "passed": true,
+      "details": {
+        "unauthenticated_malformed": 401,
+        "wrong_token": 401,
+        "authenticated_malformed": 400,
+        "invalid_schema": 400
+      },
+      "elapsed_ms": 23.16
+    },
+    {
+      "test": "researcher zero-spend replay and conflicting ID",
+      "passed": true,
+      "details": {
+        "request_id": "2e12c6f3-0980-4bf6-9b0e-cc6f5955ae51",
+        "run_id": "a75316f8-4d05-4df1-8b50-7c650b05de01",
+        "status": "partial",
+        "identical_replay": true,
+        "changed_body_status": 409,
+        "usage": {
+          "steps": 0,
+          "fetches": 0,
+          "tokens": 0
+        }
+      },
+      "elapsed_ms": 15.46
+    },
+    {
+      "test": "researcher tiny request budget",
+      "passed": true,
+      "details": {
+        "request_id": "24445675-9011-450f-b2ce-b73a2d8f1514",
+        "status": "partial",
+        "error": {
+          "code": "time_budget_exhausted",
+          "message": "Worker elapsed-time budget exhausted",
+          "retryable": false
+        },
+        "note": "Forbidden-source verifier may finish before deadline."
+      },
+      "elapsed_ms": 6.8
+    },
+    {
+      "test": "verifier public health",
+      "passed": true,
+      "details": {
+        "http_status": 200
+      },
+      "elapsed_ms": 149.84
+    },
+    {
+      "test": "verifier authentication precedes JSON parsing",
+      "passed": true,
+      "details": {
+        "unauthenticated_malformed": 401,
+        "wrong_token": 401,
+        "authenticated_malformed": 400,
+        "invalid_schema": 400
+      },
+      "elapsed_ms": 266.39
+    },
+    {
+      "test": "verifier zero-spend replay and conflicting ID",
+      "passed": true,
+      "details": {
+        "request_id": "72716c1c-1f81-48ab-9fc6-025f4c933f0b",
+        "run_id": "3b74602a-3e63-48b8-af82-706f73c993f4",
+        "status": "complete",
+        "identical_replay": true,
+        "changed_body_status": 409,
+        "usage": {
+          "steps": 0,
+          "fetches": 0,
+          "tokens": 0
+        }
+      },
+      "elapsed_ms": 306.16
+    },
+    {
+      "test": "verifier tiny request budget",
+      "passed": true,
+      "details": {
+        "request_id": "56d68644-0b6c-42ed-8083-e6818b4da8fe",
+        "status": "partial",
+        "error": {
+          "code": "time_budget_exhausted",
+          "message": "Worker elapsed-time budget exhausted",
+          "retryable": false
+        },
+        "note": "Forbidden-source verifier may finish before deadline."
+      },
+      "elapsed_ms": 159.63
+    },
+    {
+      "test": "verifier metadata, localhost and IPv6 blocked before HTTP",
+      "passed": true,
+      "details": {
+        "request_id": "20169568-05fe-43e0-b813-8ab1c235407c",
+        "blocked_urls": [
+          "http://169.254.169.254/",
+          "http://localhost/",
+          "http://[::1]/",
+          "http://[fc00::1]/",
+          "http://[fe80::1]/"
+        ],
+        "usage": {
+          "steps": 0,
+          "fetches": 0,
+          "tokens": 0
+        }
+      },
+      "elapsed_ms": 198.26
+    }
+  ],
+  "limitations": "No successful live research or Render cold-start claim is made by these trials."
+}

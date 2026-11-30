@@ -1,0 +1,106 @@
+{
+  "review_date": "2026-11-29",
+  "run_id": "32f8129f-26dc-4e53-9e37-974862fdbba3",
+  "source_report": "32f8129f-26dc-4e53-9e37-974862fdbba3/report.json",
+  "report_sha256": "a08305ba2345cc1a4c06f57d47a176f3c5c736d557265f11ef923a7b043913aa",
+  "run_status": "partial",
+  "report_message": "No new results; previous ranking is stale.",
+  "failed_workers": [
+    {
+      "worker": "researcher",
+      "reason": "provider_daily_quota"
+    }
+  ],
+  "method": "Compare the terminal report against trial 10 and its existing source review. This run contains no fresh published claims; no source pages were fetched again and no provider requests were made for this review.",
+  "findings": "Researcher daily-quota failure yielded no new saved findings. The report carries forward all three trial-10 findings with stale=true and bucket=still. Their original claim text, source URLs, unverified verdicts and null evidence are unchanged. The ledger contains only a researcher request; no verifier result exists for trial 11.",
+  "origin_report_sha256": "425cb495daccf3856f8d0c215e7f0ab3c9f750c8c50bcb5e30d5f5a132cc57da",
+  "claims": [
+    {
+      "development_id": "octo-base-2024",
+      "claim_id": "claim-9fde841879a486eb5c9a3613a3a7d6c13c22dd1910a9eb32e5b8c7ea840f2115",
+      "claim_text": "Octo-Base checkpoint with 93M parameters was released in 2024 and is publicly available on Hugging Face.",
+      "source_url": "https://robotics.growbotics.ai/projects/foundation-models/octo",
+      "stale": true,
+      "bucket": "still",
+      "recorded_verdict": "unverified",
+      "recorded_evidence": null,
+      "origin_run_id": "fe333453-5883-419b-8c05-1cb8df5ef615",
+      "identical_to_origin_claim": true,
+      "source_access": "not_refetched_stale_carry_forward",
+      "prior_source_review": "source-review-run10.json",
+      "prior_cited_source_support": "qualified",
+      "prior_whole_claim_status": "release_year_unresolved_without_checkpoint_version",
+      "qualifications_from_prior_review": [
+        "Compound claim combines model size, release year and hosting.",
+        "If Base means version 1.5, the report overlaps substantially with claim 3; if it means the original Base, the 2024 year needs stronger evidence.",
+        "A repository commit date is not conclusive proof of the first public-release date."
+      ],
+      "accuracy_scored": false,
+      "verdict_correct": null
+    },
+    {
+      "development_id": "pi0-checkpoint-2026",
+      "claim_id": "claim-0ebe87eb2ffc9223bc227c04742334e057fcbc29a5324e74115cb9925eb1d447",
+      "claim_text": "π0 (openpi) checkpoint is publicly available on Hugging Face.",
+      "source_url": "https://freeapihub.com/ai-models/pi-zero",
+      "stale": true,
+      "bucket": "still",
+      "recorded_verdict": "unverified",
+      "recorded_evidence": null,
+      "origin_run_id": "fe333453-5883-419b-8c05-1cb8df5ef615",
+      "identical_to_origin_claim": true,
+      "source_access": "not_refetched_stale_carry_forward",
+      "prior_source_review": "source-review-run10.json",
+      "prior_cited_source_support": "supported",
+      "prior_whole_claim_status": "supported_broadly_with_distribution_qualification",
+      "qualifications_from_prior_review": [
+        "Do not substitute LeRobot distribution identity for an explicitly original openpi artifact.",
+        "The development identifier contains 2026, but the claim does not assert a 2026 release.",
+        "No conclusion about unrestricted weight licensing follows from public hosting."
+      ],
+      "accuracy_scored": false,
+      "verdict_correct": null
+    },
+    {
+      "development_id": "octo-base-1-5-2024",
+      "claim_id": "claim-f1f6111eae09937351fffeff15a5e18edc80d899b4ddcfd02a279cd4f170409f",
+      "claim_text": "Octo-Base 1.5 checkpoint is publicly released.",
+      "source_url": "https://www.roboatlas.ai/en-US/models/octo/octo-base-1-5",
+      "stale": true,
+      "bucket": "still",
+      "recorded_verdict": "unverified",
+      "recorded_evidence": null,
+      "origin_run_id": "fe333453-5883-419b-8c05-1cb8df5ef615",
+      "identical_to_origin_claim": true,
+      "source_access": "not_refetched_stale_carry_forward",
+      "prior_source_review": "source-review-run10.json",
+      "prior_cited_source_support": "supported",
+      "prior_whole_claim_status": "supported",
+      "qualifications_from_prior_review": [
+        "Availability is supported; no release date is asserted in this claim.",
+        "Its distinction from claim 1 is unclear because claim 1 does not identify the original Base version."
+      ],
+      "accuracy_scored": false,
+      "verdict_correct": null
+    }
+  ],
+  "counts": {
+    "displayed_claims": 3,
+    "fresh_published_claims": 0,
+    "stale_carried_claims": 3,
+    "fresh_unverified_claims": 0,
+    "recorded_unverified_stale_claims": 3,
+    "completed_verifier_verdicts": 0,
+    "accuracy_denominator": 0,
+    "correct_verdicts": null,
+    "wrong_verdicts": null
+  },
+  "source_review_interpretation": "The source findings from trial 10 remain qualifications on the carried material, not new observations. The Octo Base release-year/version ambiguity, pi0 distribution qualification, and potential overlap with Octo Base 1.5 remain unchanged.",
+  "evaluation_effect": "Do not add these stale copies to the frozen nineteen-claim audit, to a fresh-claim population, or to a V2.1 semantic-accuracy numerator/denominator. This trial demonstrates quota-failure reporting and stale fallback, not successful end-to-end verification.",
+  "preservation": "The actual terminal report was not modified. Its SHA-256 was checked before and after writing this review.",
+  "charged_usage": {
+    "steps": 6,
+    "fetches": 2,
+    "tokens": 24752
+  }
+}

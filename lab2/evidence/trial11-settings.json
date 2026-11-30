@@ -1,0 +1,37 @@
+{
+  "recorded_at": "2026-11-29T23:46:36.696021+00:00",
+  "trial": 11,
+  "run_id": "32f8129f-26dc-4e53-9e37-974862fdbba3",
+  "version": "V2.1",
+  "model": "openai/gpt-oss-20b",
+  "model_interval_seconds": 45,
+  "verifier_url": "http://127.0.0.1:8012",
+  "deployment_kind": "three local HTTP services; configured Render verifier not used",
+  "k": 3,
+  "topic": "Publicly released checkpoints for the Octo, pi-zero, and SmolVLA robotics foundation models",
+  "start_method": "one authenticated real-browser UI submission with one accepted confirmation",
+  "terminal_status": "partial",
+  "researcher_accepted_finish": false,
+  "researcher_model_steps": 6,
+  "researcher_successful_model_calls": 5,
+  "researcher_failure": "provider_daily_quota",
+  "fresh_findings": 0,
+  "stale_fallback_findings": 3,
+  "verifier_invoked": false,
+  "verifier_model_calls": 0,
+  "charged_usage": {
+    "steps": 6,
+    "fetches": 2,
+    "tokens": 24752
+  },
+  "duration_seconds": 225.227387,
+  "semantic_evaluation": "No fresh claim or completed verifier decision; zero accuracy denominator. Existing nineteen-row review unchanged.",
+  "process_settings_artifact": "application-checks/2026-11-29-trial11/process-settings.json",
+  "regression_artifact": "application-checks/verifier-v2-1-regression-2026-11-29.json",
+  "restored_after_testing": {
+    "model_default": "openai/gpt-oss-120b",
+    "verifier_url": "https://fnms-lab2-verifier.onrender.com",
+    "env_file_changed": false,
+    "further_model_calls": 0
+  }
+}

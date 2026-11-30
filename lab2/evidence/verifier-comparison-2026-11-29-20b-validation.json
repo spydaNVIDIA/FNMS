@@ -1,0 +1,138 @@
+{
+  "comparison": "/Users/spyda/FNMS/lab2/evidence/verifier-comparison-2026-11-29-20b.json",
+  "comparison_sha256": "be897423135e60b53ee52574d18d5b8066169d423356e58fdef37072e0eb045f",
+  "status": "complete",
+  "model": "openai/gpt-oss-20b",
+  "checks": {
+    "all_nine_pairs_comparable": true,
+    "both_frozen_code_copies_match_hashes": true,
+    "source_cache_matches_hashes": true,
+    "both_arms_match_cached_full_page_and_private_verdicts": true,
+    "all_evidence_passes_required_normalized_substring_rule": true,
+    "review_expectations_match_audit": true,
+    "public_quotes_within_25_words_per_host": true,
+    "all_provider_events_belong_to_recorded_model_chunks": true,
+    "every_chunk_trace_usage_matches_recorded_usage": true,
+    "chunk_usage_within_original_limits": true,
+    "arm_usage_equals_chunks_and_within_global_caps": true,
+    "no_model_event_auth_quota_payment_failure": true,
+    "total_model_attempts_within_24": true,
+    "no_search_traces": true,
+    "fetch_usage_equals_trace_events": true,
+    "summary_recalculated_from_pairs": true,
+    "traced_spacing_consistent_with_45_seconds_at_0_1s_resolution": true
+  },
+  "all_checks_passed": true,
+  "summary": {
+    "requested_cases": 9,
+    "comparable_cases": 9,
+    "not_comparable_cases": 0,
+    "baseline_correct": 5,
+    "updated_correct": 6,
+    "improved_cases": 1,
+    "regressed_cases": 0
+  },
+  "model_attempts": 21,
+  "model_trace_statuses": {
+    "ok": 19,
+    "provider_bad_response": 2
+  },
+  "min_inferred_provider_start_spacing_seconds": 44.968192,
+  "duration_seconds": 902.475447,
+  "usage_per_arm": {
+    "baseline": {
+      "steps": 10,
+      "fetches": 0,
+      "tokens": 38646
+    },
+    "updated": {
+      "steps": 11,
+      "fetches": 0,
+      "tokens": 47374
+    }
+  },
+  "pairs": [
+    {
+      "row": 11,
+      "expected": "unsupported",
+      "baseline": "supported",
+      "updated": "supported",
+      "baseline_correct": false,
+      "updated_correct": false
+    },
+    {
+      "row": 3,
+      "expected": "supported",
+      "baseline": "unsupported",
+      "updated": "unsupported",
+      "baseline_correct": false,
+      "updated_correct": false
+    },
+    {
+      "row": 5,
+      "expected": "supported",
+      "baseline": "unsupported",
+      "updated": "unsupported",
+      "baseline_correct": false,
+      "updated_correct": false
+    },
+    {
+      "row": 8,
+      "expected": "supported",
+      "baseline": "supported",
+      "updated": "supported",
+      "baseline_correct": true,
+      "updated_correct": true
+    },
+    {
+      "row": 9,
+      "expected": "supported",
+      "baseline": "supported",
+      "updated": "supported",
+      "baseline_correct": true,
+      "updated_correct": true
+    },
+    {
+      "row": 7,
+      "expected": "supported",
+      "baseline": "supported",
+      "updated": "supported",
+      "baseline_correct": true,
+      "updated_correct": true
+    },
+    {
+      "row": 2,
+      "expected": "supported",
+      "baseline": "unsupported",
+      "updated": "supported",
+      "baseline_correct": false,
+      "updated_correct": true
+    },
+    {
+      "row": 4,
+      "expected": "unsupported",
+      "baseline": "unsupported",
+      "updated": "unsupported",
+      "baseline_correct": true,
+      "updated_correct": true
+    },
+    {
+      "row": 14,
+      "expected": "supported",
+      "baseline": "supported",
+      "updated": "supported",
+      "baseline_correct": true,
+      "updated_correct": true
+    }
+  ],
+  "limitations": [
+    "Selected reviewed cases, not held-out accuracy.",
+    "The 20B comparison followed 120B daily-quota exhaustion; it cannot establish improvement on 120B.",
+    "Both arms use current frozen sources and the same runtime; this is neither reconstruction of historical context nor an HTTP deployment trial.",
+    "Complete means every pair was evaluated; it does not mean all verdicts were correct."
+  ],
+  "validation_notes": [
+    "Source text was decoded directly from cached bytes, preserving carriage returns; universal newline conversion would incorrectly change the hash of row 2.",
+    "Provider starts are inferred from UTC completion timestamps minus monotonic latency. Shared 45-second monotonic pacing is verified by code and an offline test; logs are consistent within 0.1 seconds but do not record monotonic provider starts directly."
+  ]
+}

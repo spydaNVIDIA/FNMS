@@ -1,0 +1,36 @@
+{
+  "recorded_at": "2026-11-29T22:57:09.377065+00:00",
+  "trial": 10,
+  "run_id": "fe333453-5883-419b-8c05-1cb8df5ef615",
+  "baseline_git_commit": "6faadc50da473df3e9098737f9b4c0c8737828cf",
+  "verifier_file_sha256": {
+    "__init__.py": "c7fa50eec642de8b6189b70741c87ddaa5518bd1b883cbc5d6dcc45f5962fe3b",
+    "context.py": "8adaf6384b2eb0735ee002b284d55c02fe94c2e7941304f1aeaec78ac3e2bd9c",
+    "agent.py": "e9ab78a1c845e8cf4ba01b7452af9c96f2612a49fd13f0b918d6b95ff3ba2e21",
+    "app.py": "c651af3d160562d56b2c223ef1c42c421bfbc22cc5bc9f18a20a6cc7f8898137",
+    "evidence.py": "6ef60f892fb573f00a294f83c9e79f321a9b68fe9fc5d99e9863aa510db7ebe7"
+  },
+  "local_researcher_model": "openai/gpt-oss-120b",
+  "local_verifier_model": "openai/gpt-oss-120b",
+  "model_interval_seconds": 45.0,
+  "verifier_url": "http://127.0.0.1:8012",
+  "deployment_kind": "three separate local HTTP services; updated verifier not yet on Render",
+  "k": 3,
+  "topic": "Publicly released checkpoints for the Octo, pi-zero, and SmolVLA robotics foundation models",
+  "selection_note": "Same topic and K as trial9; no claims, source URLs, or desired verdicts were supplied.",
+  "terminal_status": "partial",
+  "researcher_accepted_finish": true,
+  "researcher_model_steps": 15,
+  "fresh_findings": 3,
+  "verifier_failure": "provider_daily_quota",
+  "verifier_model_attempts": 1,
+  "verdicts": {
+    "unverified": 3
+  },
+  "charged_usage": {
+    "steps": 16,
+    "fetches": 8,
+    "tokens": 47202
+  },
+  "semantic_evaluation": "Not possible: no verifier decision returned. No false-positive/false-negative improvement inferred."
+}

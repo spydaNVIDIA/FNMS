@@ -1,0 +1,96 @@
+{
+  "checked_at_utc": "2026-11-29T23:40:28.324Z",
+  "mode": "active",
+  "run_id": "32f8129f-26dc-4e53-9e37-974862fdbba3",
+  "browser": "Chromium (installed Google Chrome), 1440x1050, America/Los_Angeles",
+  "request_policy": "GET/HEAD only except login; run-now POST and other mutations blocked; no synthetic snapshot rendering",
+  "login": true,
+  "passwordCleared": true,
+  "status_before": "running",
+  "status_after": "running",
+  "duration_before": null,
+  "duration_after": null,
+  "durationAdvanced": false,
+  "uiDurationBefore": "11/29/2026, 3:40:07 PM · running · in progress",
+  "uiDurationAfter": "11/29/2026, 3:40:07 PM · running · in progress",
+  "uiDurationAdvanced": false,
+  "rapidRefreshClicks": 5,
+  "timerSamples": [
+    {
+      "at": "2026-11-29T23:40:22.251Z",
+      "pending": 1,
+      "runMeta": "11/29/2026, 3:40:07 PM · running · in progress"
+    },
+    {
+      "at": "2026-11-29T23:40:23.255Z",
+      "pending": 1,
+      "runMeta": "11/29/2026, 3:40:07 PM · running · in progress"
+    },
+    {
+      "at": "2026-11-29T23:40:24.260Z",
+      "pending": 1,
+      "runMeta": "11/29/2026, 3:40:07 PM · running · in progress"
+    },
+    {
+      "at": "2026-11-29T23:40:25.273Z",
+      "pending": 1,
+      "runMeta": "11/29/2026, 3:40:07 PM · running · in progress"
+    },
+    {
+      "at": "2026-11-29T23:40:26.277Z",
+      "pending": 1,
+      "runMeta": "11/29/2026, 3:40:07 PM · running · in progress"
+    },
+    {
+      "at": "2026-11-29T23:40:27.282Z",
+      "pending": 1,
+      "runMeta": "11/29/2026, 3:40:07 PM · running · in progress"
+    },
+    {
+      "at": "2026-11-29T23:40:28.286Z",
+      "pending": 1,
+      "runMeta": "11/29/2026, 3:40:07 PM · running · in progress"
+    }
+  ],
+  "maxPendingPollTimers": 1,
+  "singlePollingTimer": true,
+  "pollRequestsAfterRapidRefresh": 3,
+  "pollingWithoutNavigation": true,
+  "navigationCountAfterInitialLoad": 0,
+  "javascriptErrors": [],
+  "apiErrors": [],
+  "blockedMutations": [],
+  "runNowRequests": 0,
+  "apiUiChecks": {
+    "selectedRun": true,
+    "status": true,
+    "statusMessage": true,
+    "findingsVerdictsAndExcerpts": true,
+    "failureMessages": true,
+    "chargedUsage": true,
+    "dropped": true
+  },
+  "ui": {
+    "runId": "32f8129f-26dc-4e53-9e37-974862fdbba3",
+    "runMeta": "11/29/2026, 3:40:07 PM · running · in progress",
+    "status": "Research is running…",
+    "failures": "",
+    "error": "",
+    "usage": "",
+    "dropped": "Dropped: None",
+    "runButtonDisabled": true,
+    "findings": []
+  },
+  "apiSnapshot": {
+    "id": "32f8129f-26dc-4e53-9e37-974862fdbba3",
+    "status": "running",
+    "started_at": "2026-11-29T23:40:07.054938+00:00",
+    "duration_seconds": null,
+    "snapshot": {
+      "topic": "Publicly released checkpoints for the Octo, pi-zero, and SmolVLA robotics foundation models",
+      "k": 3
+    }
+  },
+  "logoutClearsToken": true,
+  "durationDisplayInterpretation": "Current design: running runs have duration_seconds=null and display in progress; final elapsed duration is saved on completion. A ticking live duration is not asserted by this check."
+}

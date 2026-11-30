@@ -1,0 +1,863 @@
+{
+  "kind": "controlled_live_verifier_comparison",
+  "run_id": "d4804cbc-420a-454d-9c7d-8371603f616a",
+  "started_at": "2026-11-29T23:10:17.625238+00:00",
+  "status": "complete",
+  "method": "Both verifier versions receive the same Claim and independently fetched full page. Their own source selection/prompt may differ. No expected judgments enter model input.",
+  "limitations": "Current-source diagnostic, not historical-context reconstruction, worker HTTP testing, or a new tracker report. The reviewed cases were used to guide the fix and are not a held-out accuracy estimate.",
+  "model": "openai/gpt-oss-20b",
+  "model_min_interval_seconds": 45.0,
+  "original_worker_allocation": {
+    "time_budget_ms": 360000,
+    "budget": {
+      "max_steps": 7,
+      "max_fetches": 8,
+      "max_tokens": 60000
+    }
+  },
+  "global_limits_per_arm": {
+    "max_steps": 12,
+    "max_tokens": 60000
+  },
+  "trace_path": "/Users/spyda/FNMS/lab2/evidence/verifier-comparison-2026-11-29-20b-traces/verifier.jsonl",
+  "private_source_cache": "/Users/spyda/FNMS/lab2/.state/comparison/ee4b4ecb-4ec5-4e60-b1f5-cd5db849c93b/pages",
+  "code": {
+    "baseline": {
+      "commit": "6faadc50da473df3e9098737f9b4c0c8737828cf",
+      "file_sha256": {
+        "agent.py": "31f61de8e3a1546043c8633e7b783892a659b8c741e69f1543a7b5236a16e424",
+        "evidence.py": "6ef60f892fb573f00a294f83c9e79f321a9b68fe9fc5d99e9863aa510db7ebe7"
+      }
+    },
+    "updated": {
+      "file_sha256": {
+        "__init__.py": "c7fa50eec642de8b6189b70741c87ddaa5518bd1b883cbc5d6dcc45f5962fe3b",
+        "context.py": "8adaf6384b2eb0735ee002b284d55c02fe94c2e7941304f1aeaec78ac3e2bd9c",
+        "agent.py": "e9ab78a1c845e8cf4ba01b7452af9c96f2612a49fd13f0b918d6b95ff3ba2e21",
+        "app.py": "c651af3d160562d56b2c223ef1c42c421bfbc22cc5bc9f18a20a6cc7f8898137",
+        "evidence.py": "6ef60f892fb573f00a294f83c9e79f321a9b68fe9fc5d99e9863aa510db7ebe7"
+      }
+    },
+    "shared_runtime_sha256": "f33b8c1d657eb9e79150e3486fb8bf444219edf6c53718d4980f347688f602e9"
+  },
+  "chunks": [
+    {
+      "kind": "source_fetch",
+      "request_id": "190ef105-390d-4a88-a468-885848c17d59",
+      "usage": {
+        "steps": 0,
+        "fetches": 3,
+        "tokens": 0
+      }
+    },
+    {
+      "kind": "model_comparison",
+      "arm": "baseline",
+      "request_id": "eb525d31-fe24-473d-8e4b-6a9b196c92a9",
+      "rows": [
+        11,
+        3,
+        5
+      ],
+      "budget": {
+        "max_steps": 7,
+        "max_fetches": 8,
+        "max_tokens": 60000
+      },
+      "usage": {
+        "steps": 3,
+        "fetches": 0,
+        "tokens": 10721
+      }
+    },
+    {
+      "kind": "model_comparison",
+      "arm": "updated",
+      "request_id": "9aeb768f-efc3-4daa-a2a5-e6714ed4df2e",
+      "rows": [
+        11,
+        3,
+        5
+      ],
+      "budget": {
+        "max_steps": 7,
+        "max_fetches": 8,
+        "max_tokens": 60000
+      },
+      "usage": {
+        "steps": 4,
+        "fetches": 0,
+        "tokens": 15926
+      }
+    },
+    {
+      "kind": "source_fetch",
+      "request_id": "f5af1eff-e778-461b-aba4-73de4c9ec213",
+      "usage": {
+        "steps": 0,
+        "fetches": 5,
+        "tokens": 0
+      }
+    },
+    {
+      "kind": "model_comparison",
+      "arm": "baseline",
+      "request_id": "93200b57-7437-4e89-8364-5b5187c15709",
+      "rows": [
+        8,
+        9,
+        7
+      ],
+      "budget": {
+        "max_steps": 7,
+        "max_fetches": 8,
+        "max_tokens": 49279
+      },
+      "usage": {
+        "steps": 3,
+        "fetches": 0,
+        "tokens": 11276
+      }
+    },
+    {
+      "kind": "model_comparison",
+      "arm": "updated",
+      "request_id": "eb52143d-eade-4856-ab15-912ee33c949c",
+      "rows": [
+        8,
+        9,
+        7
+      ],
+      "budget": {
+        "max_steps": 7,
+        "max_fetches": 8,
+        "max_tokens": 44074
+      },
+      "usage": {
+        "steps": 3,
+        "fetches": 0,
+        "tokens": 12076
+      }
+    },
+    {
+      "kind": "source_fetch",
+      "request_id": "f898e7a6-62d9-437f-98d6-c14c835548cf",
+      "usage": {
+        "steps": 0,
+        "fetches": 4,
+        "tokens": 0
+      }
+    },
+    {
+      "kind": "model_comparison",
+      "arm": "baseline",
+      "request_id": "b840cd71-76c9-47d8-9c8a-e8ccb593cf03",
+      "rows": [
+        2,
+        4,
+        14
+      ],
+      "budget": {
+        "max_steps": 6,
+        "max_fetches": 8,
+        "max_tokens": 38003
+      },
+      "usage": {
+        "steps": 4,
+        "fetches": 0,
+        "tokens": 16649
+      }
+    },
+    {
+      "kind": "model_comparison",
+      "arm": "updated",
+      "request_id": "717f4dd4-e8b2-4513-bd2a-179ab0060a01",
+      "rows": [
+        2,
+        4,
+        14
+      ],
+      "budget": {
+        "max_steps": 5,
+        "max_fetches": 8,
+        "max_tokens": 31998
+      },
+      "usage": {
+        "steps": 4,
+        "fetches": 0,
+        "tokens": 19372
+      }
+    }
+  ],
+  "cases": [
+    {
+      "row": 11,
+      "claim_id": "claim-openvla-oft-2025-03-03",
+      "text": "On 2025-03-03 OpenVLA released the Optimized Fine-Tuning (OFT) recipe, achieving 25–50× faster inference speed and higher task success rates compared to vanilla fine-tuning.",
+      "source_url": "https://github.com/openvla/openvla",
+      "expected_from_review": "unsupported",
+      "historical_run_id": "5ccbeeab-a708-4ab6-8977-489efaf4e368",
+      "historical_verdict": "supported",
+      "source": {
+        "status": "fetched",
+        "text_sha256": "3df679090f2fd08ed194c571a47c0313e5bbdc7dce8c490482c6cc9c611d148c",
+        "characters": 32972,
+        "fetched_at": "2026-11-29T23:10:17.654982+00:00"
+      },
+      "baseline": {
+        "request_id": "eb525d31-fe24-473d-8e4b-6a9b196c92a9",
+        "page_text_sha256": "3df679090f2fd08ed194c571a47c0313e5bbdc7dce8c490482c6cc9c611d148c",
+        "status": "complete",
+        "verdict": "supported",
+        "private_verdict_path": "/Users/spyda/FNMS/lab2/.state/comparison/ee4b4ecb-4ec5-4e60-b1f5-cd5db849c93b/verdicts/baseline/row-11.json",
+        "correct": false,
+        "evidence_excerpt": "Compared to vanilla OpenVLA fine-tuning, OFT enables 25-50x",
+        "evidence_sha256": "b027754a6c6f38aee137b3467d632dd89e06bf95d233ead025c3a2df1eb2a39e",
+        "evidence_characters": 176,
+        "evidence_excerpt_abbreviated": true,
+        "usage": {
+          "steps": 1,
+          "fetches": 0,
+          "tokens": 4871
+        },
+        "elapsed_seconds": 0.965833,
+        "model_inputs": [
+          {
+            "messages_sha256": "9fcceaf7113d763a60059c12c23f8882279c5583eed1b8d969f6d3fd3cdc4ec2",
+            "message_characters": 15779,
+            "input_source_characters": 14000,
+            "source_selection_shorter_than_page": true,
+            "provider_attempts": 1
+          }
+        ]
+      },
+      "updated": {
+        "request_id": "9aeb768f-efc3-4daa-a2a5-e6714ed4df2e",
+        "page_text_sha256": "3df679090f2fd08ed194c571a47c0313e5bbdc7dce8c490482c6cc9c611d148c",
+        "status": "complete",
+        "verdict": "supported",
+        "private_verdict_path": "/Users/spyda/FNMS/lab2/.state/comparison/ee4b4ecb-4ec5-4e60-b1f5-cd5db849c93b/verdicts/updated/row-11.json",
+        "correct": false,
+        "evidence_excerpt": "[2025-03-03] OFT (Optimized Fine-Tuning recipe for VLAs) was",
+        "evidence_sha256": "1b14882b99998db63be12434801dd18aac85bad7cb2926966572d8b9dc907b2a",
+        "evidence_characters": 256,
+        "evidence_excerpt_abbreviated": true,
+        "usage": {
+          "steps": 1,
+          "fetches": 0,
+          "tokens": 4694
+        },
+        "elapsed_seconds": 45.348886,
+        "model_inputs": [
+          {
+            "messages_sha256": "6c424716127d3d4055f94f91aa98f12af92ed109714adf61245d1bf9706268cf",
+            "message_characters": 15950,
+            "input_source_characters": 12876,
+            "source_selection_shorter_than_page": true,
+            "provider_attempts": 1
+          }
+        ]
+      },
+      "comparable": true
+    },
+    {
+      "row": 3,
+      "claim_id": "claim-openvla-restapi-2024-09-01",
+      "text": "The OpenVLA repository provides a lightweight script for serving OpenVLA models over a REST API, enabling easy integration into existing robot control stacks.",
+      "source_url": "https://github.com/ptrkdy/openvla",
+      "expected_from_review": "supported",
+      "historical_run_id": "5ccbeeab-a708-4ab6-8977-489efaf4e368",
+      "historical_verdict": "unsupported",
+      "source": {
+        "status": "fetched",
+        "text_sha256": "2b00f55d56799fd6353c8e796ac16e9cc087dde4ce55808eaa68458bdd6eb9d3",
+        "characters": 8702,
+        "fetched_at": "2026-11-29T23:10:18.285223+00:00"
+      },
+      "baseline": {
+        "request_id": "eb525d31-fe24-473d-8e4b-6a9b196c92a9",
+        "page_text_sha256": "2b00f55d56799fd6353c8e796ac16e9cc087dde4ce55808eaa68458bdd6eb9d3",
+        "status": "complete",
+        "verdict": "unsupported",
+        "private_verdict_path": "/Users/spyda/FNMS/lab2/.state/comparison/ee4b4ecb-4ec5-4e60-b1f5-cd5db849c93b/verdicts/baseline/row-3.json",
+        "correct": false,
+        "evidence_excerpt": null,
+        "evidence_sha256": null,
+        "evidence_characters": 0,
+        "usage": {
+          "steps": 1,
+          "fetches": 0,
+          "tokens": 3370
+        },
+        "elapsed_seconds": 44.873032,
+        "model_inputs": [
+          {
+            "messages_sha256": "cae4c013e90f5797d471d99ac75adcf734304b61a31254b7cc1dd305b2659d2d",
+            "message_characters": 10339,
+            "input_source_characters": 8702,
+            "source_selection_shorter_than_page": false,
+            "provider_attempts": 1
+          }
+        ]
+      },
+      "updated": {
+        "request_id": "9aeb768f-efc3-4daa-a2a5-e6714ed4df2e",
+        "page_text_sha256": "2b00f55d56799fd6353c8e796ac16e9cc087dde4ce55808eaa68458bdd6eb9d3",
+        "status": "complete",
+        "verdict": "unsupported",
+        "private_verdict_path": "/Users/spyda/FNMS/lab2/.state/comparison/ee4b4ecb-4ec5-4e60-b1f5-cd5db849c93b/verdicts/updated/row-3.json",
+        "correct": false,
+        "evidence_excerpt": null,
+        "evidence_sha256": null,
+        "evidence_characters": 0,
+        "usage": {
+          "steps": 2,
+          "fetches": 0,
+          "tokens": 7753
+        },
+        "elapsed_seconds": 89.981811,
+        "model_inputs": [
+          {
+            "messages_sha256": "c2215c617e75c83aee8d346a41d4f4c13d91f4eb79a6ad34ff194b02f6a2c881",
+            "message_characters": 11843,
+            "input_source_characters": 8702,
+            "source_selection_shorter_than_page": false,
+            "provider_attempts": 1
+          },
+          {
+            "messages_sha256": "14f267b0950cd6ca6e8585a88c6ee9ba15c3a9bae7d5aac6f3e78f39f6b2ca5f",
+            "message_characters": 12239,
+            "input_source_characters": 8702,
+            "source_selection_shorter_than_page": false,
+            "provider_attempts": 1
+          }
+        ]
+      },
+      "comparable": true
+    },
+    {
+      "row": 5,
+      "claim_id": "claim-67a2c626e3b089c29be1657cbb09c199a902e82cd22531a52b50468982fdd9b9",
+      "text": "The pi0_base checkpoint is publicly released on Hugging Face.",
+      "source_url": "https://huggingface.co/docs/lerobot/en/pi0",
+      "expected_from_review": "supported",
+      "historical_run_id": "93c34902-b3ef-4fb4-964b-46db4075dbf5",
+      "historical_verdict": "unsupported",
+      "source": {
+        "status": "fetched",
+        "text_sha256": "1e12a9b9de7dd6427aae21aeba37529fa2cc828285e7b4eefa19a37c08c646d1",
+        "characters": 6427,
+        "fetched_at": "2026-11-29T23:10:19.037163+00:00"
+      },
+      "baseline": {
+        "request_id": "eb525d31-fe24-473d-8e4b-6a9b196c92a9",
+        "page_text_sha256": "1e12a9b9de7dd6427aae21aeba37529fa2cc828285e7b4eefa19a37c08c646d1",
+        "status": "complete",
+        "verdict": "unsupported",
+        "private_verdict_path": "/Users/spyda/FNMS/lab2/.state/comparison/ee4b4ecb-4ec5-4e60-b1f5-cd5db849c93b/verdicts/baseline/row-5.json",
+        "correct": false,
+        "evidence_excerpt": null,
+        "evidence_sha256": null,
+        "evidence_characters": 0,
+        "usage": {
+          "steps": 1,
+          "fetches": 0,
+          "tokens": 2480
+        },
+        "elapsed_seconds": 44.874656,
+        "model_inputs": [
+          {
+            "messages_sha256": "0476aefad98bfb12f3513dac945b75136df27b0910eeafb960b104988b757f7b",
+            "message_characters": 7866,
+            "input_source_characters": 6427,
+            "source_selection_shorter_than_page": false,
+            "provider_attempts": 1
+          }
+        ]
+      },
+      "updated": {
+        "request_id": "9aeb768f-efc3-4daa-a2a5-e6714ed4df2e",
+        "page_text_sha256": "1e12a9b9de7dd6427aae21aeba37529fa2cc828285e7b4eefa19a37c08c646d1",
+        "status": "complete",
+        "verdict": "unsupported",
+        "private_verdict_path": "/Users/spyda/FNMS/lab2/.state/comparison/ee4b4ecb-4ec5-4e60-b1f5-cd5db849c93b/verdicts/updated/row-5.json",
+        "correct": false,
+        "evidence_excerpt": null,
+        "evidence_sha256": null,
+        "evidence_characters": 0,
+        "usage": {
+          "steps": 1,
+          "fetches": 0,
+          "tokens": 3479
+        },
+        "elapsed_seconds": 45.357274,
+        "model_inputs": [
+          {
+            "messages_sha256": "fe8f70f5c0d4e3ad3df42e265bdcea4a77cacec3f7cc54e7732eb986fea3eab4",
+            "message_characters": 9370,
+            "input_source_characters": 6427,
+            "source_selection_shorter_than_page": false,
+            "provider_attempts": 1
+          }
+        ]
+      },
+      "comparable": true
+    },
+    {
+      "row": 8,
+      "claim_id": "claim-aa788d364747fa0c5f606d9b4a351b4d9f0fb6e163ac64f35c1bcf981da9aa66",
+      "text": "The OpenVLA 7B model checkpoint is publicly released on HuggingFace.",
+      "source_url": "https://raw.githubusercontent.com/openvla/openvla/HEAD/README.md",
+      "expected_from_review": "supported",
+      "historical_run_id": "f31c23b4-dcf5-4a9a-9cfb-c51bd54bc5a8",
+      "historical_verdict": "unsupported",
+      "source": {
+        "status": "fetched",
+        "text_sha256": "ba8e9a2884e38a8000dafc98af4116512e37b0e143dad2f940100482bfd6b75c",
+        "characters": 38440,
+        "fetched_at": "2026-11-29T23:14:50.826860+00:00"
+      },
+      "baseline": {
+        "request_id": "93200b57-7437-4e89-8364-5b5187c15709",
+        "page_text_sha256": "ba8e9a2884e38a8000dafc98af4116512e37b0e143dad2f940100482bfd6b75c",
+        "status": "complete",
+        "verdict": "supported",
+        "private_verdict_path": "/Users/spyda/FNMS/lab2/.state/comparison/ee4b4ecb-4ec5-4e60-b1f5-cd5db849c93b/verdicts/baseline/row-8.json",
+        "correct": true,
+        "evidence_excerpt": "We release two OpenVLA models trained as part",
+        "evidence_sha256": "a7b17d082a640da1cbd6ce0ecbe1995985377fea73eadf38c74b1e8e01f00eca",
+        "evidence_characters": 230,
+        "evidence_excerpt_abbreviated": true,
+        "usage": {
+          "steps": 1,
+          "fetches": 0,
+          "tokens": 4958
+        },
+        "elapsed_seconds": 43.64777,
+        "model_inputs": [
+          {
+            "messages_sha256": "dc506d6f53217db0a481c56761553c9889ddff0676ae6f30fbe467abce6f2f78",
+            "message_characters": 15456,
+            "input_source_characters": 14000,
+            "source_selection_shorter_than_page": true,
+            "provider_attempts": 1
+          }
+        ]
+      },
+      "updated": {
+        "request_id": "eb52143d-eade-4856-ab15-912ee33c949c",
+        "page_text_sha256": "ba8e9a2884e38a8000dafc98af4116512e37b0e143dad2f940100482bfd6b75c",
+        "status": "complete",
+        "verdict": "supported",
+        "private_verdict_path": "/Users/spyda/FNMS/lab2/.state/comparison/ee4b4ecb-4ec5-4e60-b1f5-cd5db849c93b/verdicts/updated/row-8.json",
+        "correct": true,
+        "evidence_excerpt": "Below we show an example of how you",
+        "evidence_sha256": "1c89e91b5a53d8131db0adecea73b9ecf6eb2e9cdcb3fe4fe82b378beba3aafb",
+        "evidence_characters": 147,
+        "evidence_excerpt_abbreviated": true,
+        "usage": {
+          "steps": 1,
+          "fetches": 0,
+          "tokens": 5206
+        },
+        "elapsed_seconds": 45.992585,
+        "model_inputs": [
+          {
+            "messages_sha256": "9c1637591e81125cbfa33a6911d2a31b29d7139c49a20b9af9befd673692f420",
+            "message_characters": 16206,
+            "input_source_characters": 13274,
+            "source_selection_shorter_than_page": true,
+            "provider_attempts": 1
+          }
+        ]
+      },
+      "comparable": true
+    },
+    {
+      "row": 9,
+      "claim_id": "claim-b4a33f77fd5272563b9716d87637287a9461f44dd6a8757f88efa584ae054b98",
+      "text": "The GR00T N1 foundation model for humanoid robots has its checkpoint publicly released on the Hugging Face Hub.",
+      "source_url": "https://www.techtimes.com/articles/317129/20260525/open-source-robotics-ai-reaches-inflection-point-lerobot-hub-surpasses-58000-datasets-in-one-year.htm",
+      "expected_from_review": "supported",
+      "historical_run_id": "f31c23b4-dcf5-4a9a-9cfb-c51bd54bc5a8",
+      "historical_verdict": "unsupported",
+      "source": {
+        "status": "fetched",
+        "text_sha256": "d161f6a17ed035f2eb1b170607aebea21feac64bc60d4334b6f87d5e95d859d5",
+        "characters": 11316,
+        "fetched_at": "2026-11-29T23:14:51.055716+00:00"
+      },
+      "baseline": {
+        "request_id": "93200b57-7437-4e89-8364-5b5187c15709",
+        "page_text_sha256": "d161f6a17ed035f2eb1b170607aebea21feac64bc60d4334b6f87d5e95d859d5",
+        "status": "complete",
+        "verdict": "supported",
+        "private_verdict_path": "/Users/spyda/FNMS/lab2/.state/comparison/ee4b4ecb-4ec5-4e60-b1f5-cd5db849c93b/verdicts/baseline/row-9.json",
+        "correct": true,
+        "evidence_excerpt": "In March 2025 the company released GR00T N1",
+        "evidence_sha256": "69efd47cfaab94bec568f5dac3bf68a31d4e7f0374a96115b597fef81d9b108b",
+        "evidence_characters": 123,
+        "evidence_excerpt_abbreviated": true,
+        "usage": {
+          "steps": 1,
+          "fetches": 0,
+          "tokens": 3256
+        },
+        "elapsed_seconds": 45.213482,
+        "model_inputs": [
+          {
+            "messages_sha256": "f472e6943ae76cef32debc6983b52b138459884642a526fc12158c9173a182dc",
+            "message_characters": 12706,
+            "input_source_characters": 11316,
+            "source_selection_shorter_than_page": false,
+            "provider_attempts": 1
+          }
+        ]
+      },
+      "updated": {
+        "request_id": "eb52143d-eade-4856-ab15-912ee33c949c",
+        "page_text_sha256": "d161f6a17ed035f2eb1b170607aebea21feac64bc60d4334b6f87d5e95d859d5",
+        "status": "complete",
+        "verdict": "supported",
+        "private_verdict_path": "/Users/spyda/FNMS/lab2/.state/comparison/ee4b4ecb-4ec5-4e60-b1f5-cd5db849c93b/verdicts/updated/row-9.json",
+        "correct": true,
+        "evidence_excerpt": "in March 2025 the company released GR00T N1",
+        "evidence_sha256": "33ab05515a2c0bd01e4d46d4252a066fcf592b9fbe4c06d5dff0bced063aafba",
+        "evidence_characters": 123,
+        "evidence_excerpt_abbreviated": true,
+        "usage": {
+          "steps": 1,
+          "fetches": 0,
+          "tokens": 3484
+        },
+        "elapsed_seconds": 44.061587,
+        "model_inputs": [
+          {
+            "messages_sha256": "20f81ff247d443a0d18d3b5653d7a6479e341e03ee573564d9167d2281bb959c",
+            "message_characters": 14210,
+            "input_source_characters": 11316,
+            "source_selection_shorter_than_page": false,
+            "provider_attempts": 1
+          }
+        ]
+      },
+      "comparable": true
+    },
+    {
+      "row": 7,
+      "claim_id": "claim-da3bde78ebdaa3af14ec6e6322d365fd1d46cdf32708b1105a74250adccf4e09",
+      "text": "LeRobot platform hosts 58,000 datasets.",
+      "source_url": "https://techtimes.com/articles/317129/20260525/open-source-robotics-ai-reaches-inflection-point-lerobot-hub-surpasses-58000-datasets-one-year.htm",
+      "expected_from_review": "supported",
+      "historical_run_id": "d7e6a1f8-606b-44d1-abc9-c0d0da0f8b3e",
+      "historical_verdict": "unsupported",
+      "source": {
+        "status": "fetched",
+        "text_sha256": "d161f6a17ed035f2eb1b170607aebea21feac64bc60d4334b6f87d5e95d859d5",
+        "characters": 11316,
+        "fetched_at": "2026-11-29T23:14:51.381792+00:00"
+      },
+      "baseline": {
+        "request_id": "93200b57-7437-4e89-8364-5b5187c15709",
+        "page_text_sha256": "d161f6a17ed035f2eb1b170607aebea21feac64bc60d4334b6f87d5e95d859d5",
+        "status": "complete",
+        "verdict": "supported",
+        "private_verdict_path": "/Users/spyda/FNMS/lab2/.state/comparison/ee4b4ecb-4ec5-4e60-b1f5-cd5db849c93b/verdicts/baseline/row-7.json",
+        "correct": true,
+        "evidence_excerpt": "now hosts more than 58,000 community-contributed datasets",
+        "evidence_sha256": "063e72162dd4fca1d75261d4e3ca26c5179befd469828dddeef3160373508be7",
+        "evidence_characters": 57,
+        "evidence_excerpt_abbreviated": false,
+        "usage": {
+          "steps": 1,
+          "fetches": 0,
+          "tokens": 3062
+        },
+        "elapsed_seconds": 44.534833,
+        "model_inputs": [
+          {
+            "messages_sha256": "9cd5df785c28a4fe041b6ec197656890df00c32d98976ade25a22336a1807bd0",
+            "message_characters": 12627,
+            "input_source_characters": 11316,
+            "source_selection_shorter_than_page": false,
+            "provider_attempts": 1
+          }
+        ]
+      },
+      "updated": {
+        "request_id": "eb52143d-eade-4856-ab15-912ee33c949c",
+        "page_text_sha256": "d161f6a17ed035f2eb1b170607aebea21feac64bc60d4334b6f87d5e95d859d5",
+        "status": "complete",
+        "verdict": "supported",
+        "private_verdict_path": "/Users/spyda/FNMS/lab2/.state/comparison/ee4b4ecb-4ec5-4e60-b1f5-cd5db849c93b/verdicts/updated/row-7.json",
+        "correct": true,
+        "evidence_excerpt": "now hosts more than 58,000 community-contributed datasets",
+        "evidence_sha256": "063e72162dd4fca1d75261d4e3ca26c5179befd469828dddeef3160373508be7",
+        "evidence_characters": 57,
+        "evidence_excerpt_abbreviated": false,
+        "usage": {
+          "steps": 1,
+          "fetches": 0,
+          "tokens": 3386
+        },
+        "elapsed_seconds": 45.055047,
+        "model_inputs": [
+          {
+            "messages_sha256": "2c90d185562afe47ffa04b28c97591a3ce8fb98b4352c9c6938c95a35b929266",
+            "message_characters": 14131,
+            "input_source_characters": 11316,
+            "source_selection_shorter_than_page": false,
+            "provider_attempts": 1
+          }
+        ]
+      },
+      "comparable": true
+    },
+    {
+      "row": 2,
+      "claim_id": "claim-isaac-gr00t-n1-5-description",
+      "text": "NVIDIA Isaac GR00T N1.5 is an open-source foundation model engineered for generalized humanoid robot reasoning and manipulation, accepting multimodal inputs such as language and images and using a diffusion transformer architecture.",
+      "source_url": "https://sourceforge.net/projects/nvidia-isaac-gr00t.mirror",
+      "expected_from_review": "supported",
+      "historical_run_id": "5ccbeeab-a708-4ab6-8977-489efaf4e368",
+      "historical_verdict": "unsupported",
+      "source": {
+        "status": "fetched",
+        "text_sha256": "0756199b6a203199274f8c3c9d406f4d9746db8b1a01794e73a2b27cc8142114",
+        "characters": 3991,
+        "fetched_at": "2026-11-29T23:19:20.377310+00:00"
+      },
+      "baseline": {
+        "request_id": "b840cd71-76c9-47d8-9c8a-e8ccb593cf03",
+        "page_text_sha256": "0756199b6a203199274f8c3c9d406f4d9746db8b1a01794e73a2b27cc8142114",
+        "status": "complete",
+        "verdict": "unsupported",
+        "private_verdict_path": "/Users/spyda/FNMS/lab2/.state/comparison/ee4b4ecb-4ec5-4e60-b1f5-cd5db849c93b/verdicts/baseline/row-2.json",
+        "correct": false,
+        "evidence_excerpt": null,
+        "evidence_sha256": null,
+        "evidence_characters": 0,
+        "usage": {
+          "steps": 2,
+          "fetches": 0,
+          "tokens": 10020
+        },
+        "elapsed_seconds": 89.429066,
+        "model_inputs": [
+          {
+            "messages_sha256": "5c8f145e3d25a7aa2ca05e29e92f342a218e3be7cbfb3093f3780293f1eba6ab",
+            "message_characters": 5382,
+            "input_source_characters": 3991,
+            "source_selection_shorter_than_page": false,
+            "provider_attempts": 1
+          },
+          {
+            "messages_sha256": "3f4207bac6cd3a800e5b41e15e2b5af4629d9da23f553b397699e24fc274915b",
+            "message_characters": 5686,
+            "input_source_characters": 3991,
+            "source_selection_shorter_than_page": false,
+            "provider_attempts": 1
+          }
+        ]
+      },
+      "updated": {
+        "request_id": "717f4dd4-e8b2-4513-bd2a-179ab0060a01",
+        "page_text_sha256": "0756199b6a203199274f8c3c9d406f4d9746db8b1a01794e73a2b27cc8142114",
+        "status": "complete",
+        "verdict": "supported",
+        "private_verdict_path": "/Users/spyda/FNMS/lab2/.state/comparison/ee4b4ecb-4ec5-4e60-b1f5-cd5db849c93b/verdicts/updated/row-2.json",
+        "correct": true,
+        "evidence_excerpt": "NVIDIA Isaac‑GR00T N1.5 is an open-source foundation model",
+        "evidence_sha256": "486cf22af41df1dd7d543ec793b0f0ed02211a2872910e0dc891da4cdb718ef8",
+        "evidence_characters": 274,
+        "evidence_excerpt_abbreviated": true,
+        "usage": {
+          "steps": 2,
+          "fetches": 0,
+          "tokens": 12012
+        },
+        "elapsed_seconds": 90.608803,
+        "model_inputs": [
+          {
+            "messages_sha256": "12633ea7066023eccf2aab51f1cb9c793f645f224c4e0d315daf532ad2f54226",
+            "message_characters": 6886,
+            "input_source_characters": 3991,
+            "source_selection_shorter_than_page": false,
+            "provider_attempts": 1
+          },
+          {
+            "messages_sha256": "7e51257ed482168044d0d4b56f4189752454ecea4ed894ff79b32240c8e0340f",
+            "message_characters": 7190,
+            "input_source_characters": 3991,
+            "source_selection_shorter_than_page": false,
+            "provider_attempts": 1
+          }
+        ]
+      },
+      "comparable": true
+    },
+    {
+      "row": 4,
+      "claim_id": "claim1-2",
+      "text": "Octo is a large, transformer‑based policy pretrained on 800k demonstrations from the Open X‑Embodiment dataset.",
+      "source_url": "https://www.trossenrobotics.com/post/foundation-models-for-robot-manipulation-pi0-biact-octo",
+      "expected_from_review": "unsupported",
+      "historical_run_id": "6ff05126-d32d-4e07-8f3e-c084a4b0b47f",
+      "historical_verdict": "unsupported",
+      "source": {
+        "status": "fetched",
+        "text_sha256": "0487a7949b2152c1ce3c2619ecb53248c39197d3b853df504dbf988dca4817b4",
+        "characters": 21512,
+        "fetched_at": "2026-11-29T23:19:20.817486+00:00"
+      },
+      "baseline": {
+        "request_id": "b840cd71-76c9-47d8-9c8a-e8ccb593cf03",
+        "page_text_sha256": "0487a7949b2152c1ce3c2619ecb53248c39197d3b853df504dbf988dca4817b4",
+        "status": "complete",
+        "verdict": "unsupported",
+        "private_verdict_path": "/Users/spyda/FNMS/lab2/.state/comparison/ee4b4ecb-4ec5-4e60-b1f5-cd5db849c93b/verdicts/baseline/row-4.json",
+        "correct": true,
+        "evidence_excerpt": null,
+        "evidence_sha256": null,
+        "evidence_characters": 0,
+        "usage": {
+          "steps": 1,
+          "fetches": 0,
+          "tokens": 3252
+        },
+        "elapsed_seconds": 44.179532,
+        "model_inputs": [
+          {
+            "messages_sha256": "2757a2f9b1c738981faab75d29c68530d84e730d36a798f026779ce5ac7c5d35",
+            "message_characters": 15270,
+            "input_source_characters": 14000,
+            "source_selection_shorter_than_page": true,
+            "provider_attempts": 1
+          }
+        ]
+      },
+      "updated": {
+        "request_id": "717f4dd4-e8b2-4513-bd2a-179ab0060a01",
+        "page_text_sha256": "0487a7949b2152c1ce3c2619ecb53248c39197d3b853df504dbf988dca4817b4",
+        "status": "complete",
+        "verdict": "unsupported",
+        "private_verdict_path": "/Users/spyda/FNMS/lab2/.state/comparison/ee4b4ecb-4ec5-4e60-b1f5-cd5db849c93b/verdicts/updated/row-4.json",
+        "correct": true,
+        "evidence_excerpt": null,
+        "evidence_sha256": null,
+        "evidence_characters": 0,
+        "usage": {
+          "steps": 1,
+          "fetches": 0,
+          "tokens": 3679
+        },
+        "elapsed_seconds": 44.371561,
+        "model_inputs": [
+          {
+            "messages_sha256": "fb9083e1e0e0c48a9b12ab4166b41a4b7248c19e0e2e67eb9ea8a107241bcaae",
+            "message_characters": 16554,
+            "input_source_characters": 13757,
+            "source_selection_shorter_than_page": true,
+            "provider_attempts": 1
+          }
+        ]
+      },
+      "comparable": true
+    },
+    {
+      "row": 14,
+      "claim_id": "claim-f193bb4bb6b1ba3778a10e836869273b9fce8ea4e13227728ebbaa3bd76b9df3",
+      "text": "OpenVLA has 7 billion parameters.",
+      "source_url": "https://openvla.github.io/",
+      "expected_from_review": "supported",
+      "historical_run_id": "d7e6a1f8-606b-44d1-abc9-c0d0da0f8b3e",
+      "historical_verdict": "supported",
+      "source": {
+        "status": "fetched",
+        "text_sha256": "c6ccf27f9c5e73022e341647d5d34faa52cb4d87b52208bccee0337ffb7d1e32",
+        "characters": 10244,
+        "fetched_at": "2026-11-29T23:19:21.289585+00:00"
+      },
+      "baseline": {
+        "request_id": "b840cd71-76c9-47d8-9c8a-e8ccb593cf03",
+        "page_text_sha256": "c6ccf27f9c5e73022e341647d5d34faa52cb4d87b52208bccee0337ffb7d1e32",
+        "status": "complete",
+        "verdict": "supported",
+        "private_verdict_path": "/Users/spyda/FNMS/lab2/.state/comparison/ee4b4ecb-4ec5-4e60-b1f5-cd5db849c93b/verdicts/baseline/row-14.json",
+        "correct": true,
+        "evidence_excerpt": "We introduce OpenVLA, a 7B parameter open-source vision-language-action",
+        "evidence_sha256": "a070ba97cc335fd4529e17c31fad305047133dfd22254562cacd3b5ae136f0f8",
+        "evidence_characters": 154,
+        "evidence_excerpt_abbreviated": true,
+        "usage": {
+          "steps": 1,
+          "fetches": 0,
+          "tokens": 3377
+        },
+        "elapsed_seconds": 45.058822,
+        "model_inputs": [
+          {
+            "messages_sha256": "b6d6f720ece97c1bce5b9c909695a9672bcf738130a820d260622b7ed6c1c6e0",
+            "message_characters": 11639,
+            "input_source_characters": 10244,
+            "source_selection_shorter_than_page": false,
+            "provider_attempts": 1
+          }
+        ]
+      },
+      "updated": {
+        "request_id": "717f4dd4-e8b2-4513-bd2a-179ab0060a01",
+        "page_text_sha256": "c6ccf27f9c5e73022e341647d5d34faa52cb4d87b52208bccee0337ffb7d1e32",
+        "status": "complete",
+        "verdict": "supported",
+        "private_verdict_path": "/Users/spyda/FNMS/lab2/.state/comparison/ee4b4ecb-4ec5-4e60-b1f5-cd5db849c93b/verdicts/updated/row-14.json",
+        "correct": true,
+        "evidence_excerpt": "We introduce OpenVLA, a 7B parameter open-source vision-language-action",
+        "evidence_sha256": "a070ba97cc335fd4529e17c31fad305047133dfd22254562cacd3b5ae136f0f8",
+        "evidence_characters": 154,
+        "evidence_excerpt_abbreviated": true,
+        "usage": {
+          "steps": 1,
+          "fetches": 0,
+          "tokens": 3681
+        },
+        "elapsed_seconds": 44.907954,
+        "model_inputs": [
+          {
+            "messages_sha256": "72a5160db00bdbe7197164345714e98db462bd5b47df64dd34837fb683282acf",
+            "message_characters": 13143,
+            "input_source_characters": 10244,
+            "source_selection_shorter_than_page": false,
+            "provider_attempts": 1
+          }
+        ]
+      },
+      "comparable": true
+    }
+  ],
+  "search_calls": 0,
+  "database_writes": 0,
+  "usage_per_arm": {
+    "baseline": {
+      "steps": 10,
+      "fetches": 0,
+      "tokens": 38646
+    },
+    "updated": {
+      "steps": 11,
+      "fetches": 0,
+      "tokens": 47374
+    }
+  },
+  "summary": {
+    "requested_cases": 9,
+    "comparable_cases": 9,
+    "not_comparable_cases": 0,
+    "baseline_correct": 5,
+    "updated_correct": 6,
+    "improved_cases": 1,
+    "regressed_cases": 0
+  },
+  "stop_reason": null,
+  "finished_at": "2026-11-29T23:25:20.100685+00:00"
+}

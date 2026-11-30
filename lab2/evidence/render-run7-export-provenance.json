@@ -1,0 +1,20 @@
+{
+  "run_id": "d7e6a1f8-606b-44d1-abc9-c0d0da0f8b3e",
+  "request_id": "ea99a6bc-3d19-437a-9b61-a0596c447ef3",
+  "source": "User pasted the Render dashboard JSONL export into this conversation.",
+  "recorded_at": "2026-11-29T22:04:10.558860+00:00",
+  "raw_file": "render-run7-user-export.jsonl",
+  "line_count": 11,
+  "sha256": "78ea85a7667de19b80cf043d74d724d86deb630e30e88b657ce60daec6cfaeb3",
+  "first_event": "2026-11-29T20:53:10.715460+00:00",
+  "last_event": "2026-11-29T20:54:56.936296+00:00",
+  "coverage": "All reported model attempts and page requests, including redirects, and terminal /verify HTTP 200.",
+  "deduplication_note": "Run 7 was supplied twice; these identical events are imported once.",
+  "observed_usage": {
+    "steps": 4,
+    "fetches": 6,
+    "tokens": 14023
+  },
+  "matches_saved_report": true,
+  "report_sha256_unchanged": "bf572ed45b93676e20b499bfbd45f689c30520ed98f54fd83f3878bf2066f7cc"
+}

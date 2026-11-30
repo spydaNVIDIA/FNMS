@@ -1,0 +1,111 @@
+{
+  "run_id": "93c34902-b3ef-4fb4-964b-46db4075dbf5",
+  "topic": "Publicly released checkpoints for the Octo, pi-zero, and SmolVLA robotics foundation models",
+  "k": 3,
+  "status": "complete",
+  "message": "Research and verification results.",
+  "failed_workers": [],
+  "developments": [
+    {
+      "id": "octo-base-2024",
+      "title": "Octo Base Checkpoint",
+      "summary": "Octo-Base checkpoint has 93 million parameters and is publicly released on Hugging Face.",
+      "claims": [
+        {
+          "claim_id": "claim-9fde841879a486eb5c9a3613a3a7d6c13c22dd1910a9eb32e5b8c7ea840f2115",
+          "text": "Octo-Base checkpoint has 93 million parameters and is publicly released on Hugging Face.",
+          "source_url": "https://robotics.growbotics.ai/projects/foundation-models/octo",
+          "verdict": "supported",
+          "evidence": "Two pretrained checkpoints are available \u2014 Octo-Small (27M parameters) and Octo-Base (93M parameters) \u2014 both downloadable from Hugging Face."
+        }
+      ],
+      "rank": 1,
+      "stale": false,
+      "bucket": "new"
+    },
+    {
+      "id": "octo-small-2024",
+      "title": "Octo Small Checkpoint",
+      "summary": "Octo-Small checkpoint has 27 million parameters and is publicly released on Hugging Face.",
+      "claims": [
+        {
+          "claim_id": "claim-d8716d6dc1c5c90e5666706f791dd4eacf884544a91b2ab7e8a3764f76b0453c",
+          "text": "Octo-Small checkpoint has 27 million parameters and is publicly released on Hugging Face.",
+          "source_url": "https://robotics.growbotics.ai/projects/foundation-models/octo",
+          "verdict": "supported",
+          "evidence": "Two pretrained checkpoints are available \u2014 Octo-Small (27M parameters) and Octo-Base (93M parameters) \u2014 both downloadable from Hugging Face."
+        }
+      ],
+      "rank": 2,
+      "stale": false,
+      "bucket": "new"
+    },
+    {
+      "id": "pi0-base-2024",
+      "title": "Pi0 Base Checkpoint Release",
+      "summary": "The pi0_base checkpoint is publicly released on Hugging Face.",
+      "claims": [
+        {
+          "claim_id": "claim-67a2c626e3b089c29be1657cbb09c199a902e82cd22531a52b50468982fdd9b9",
+          "text": "The pi0_base checkpoint is publicly released on Hugging Face.",
+          "source_url": "https://huggingface.co/docs/lerobot/en/pi0",
+          "verdict": "unsupported",
+          "evidence": null
+        }
+      ],
+      "rank": 3,
+      "stale": false,
+      "bucket": "new"
+    }
+  ],
+  "dropped": [],
+  "ledger": {
+    "ead5ee73-355f-4277-8a8c-00fdc3b7d766": {
+      "worker": "researcher",
+      "allocated": {
+        "steps": 18,
+        "fetches": 16,
+        "tokens": 120000
+      },
+      "charged": {
+        "steps": 9,
+        "fetches": 2,
+        "tokens": 24290
+      },
+      "reported": {
+        "steps": 9,
+        "fetches": 2,
+        "tokens": 24290
+      }
+    },
+    "2aef562e-748f-430c-a083-179a3a1e58aa": {
+      "worker": "verifier",
+      "allocated": {
+        "steps": 7,
+        "fetches": 8,
+        "tokens": 60000
+      },
+      "charged": {
+        "steps": 3,
+        "fetches": 2,
+        "tokens": 5768
+      },
+      "reported": {
+        "steps": 3,
+        "fetches": 2,
+        "tokens": 5768
+      }
+    }
+  },
+  "total_budget": {
+    "max_steps": 25,
+    "max_fetches": 24,
+    "max_tokens": 180000
+  },
+  "charged_usage": {
+    "steps": 12,
+    "fetches": 4,
+    "tokens": 30058
+  },
+  "completed_at": "2026-11-29T21:20:38.631925+00:00"
+}

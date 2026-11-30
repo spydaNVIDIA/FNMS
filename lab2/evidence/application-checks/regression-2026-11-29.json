@@ -1,0 +1,22 @@
+{
+  "kind": "observed_offline_regression_result",
+  "date": "2026-11-29",
+  "working_directory": "/Users/spyda/FNMS/lab2",
+  "command": ".venv/bin/python -m pytest -q -p no:cacheprovider",
+  "passed": 225,
+  "failed": 0,
+  "warnings": 3,
+  "reported_duration_seconds": 3.72,
+  "provider_calls": 0,
+  "execution_condition": "Local socket permission enabled for the real TCP/deadline/restart regressions.",
+  "note": "Recorded from the completed command output. Controlled model/source fixtures are not live research artifacts.",
+  "latest_recheck": {
+    "recorded_at": "2026-11-29T21:09:25.868091+00:00",
+    "command": ".venv/bin/python -m pytest -q -p no:cacheprovider",
+    "passed": 225,
+    "warnings": 3,
+    "pytest_seconds": 3.72,
+    "lint": "passed",
+    "new_coverage": "Real Context HTTP 400 recovery, repeated terminal failure, conservative charging, and original step-budget enforcement. No live provider requests."
+  }
+}

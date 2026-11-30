@@ -1,0 +1,154 @@
+{
+  "review_date": "2026-11-29",
+  "reviewer": "Codex (AI-assisted independent source review)",
+  "student_hand_check_completed": false,
+  "run_id": "f31c23b4-dcf5-4a9a-9cfb-c51bd54bc5a8",
+  "input_status": "Final persisted partial report: researcher saved five IDs but hit its 18-step limit without accepted finish. Verification completed with two supported, two unsupported, and one unreachable.",
+  "method": "Compared genuine claim text and final verdicts with independently read cited sources. The same upstream README was read through GitHub; the TechTimes review uses an indexed article with matching ID/date/title but a slightly different slug. Exact access limits are recorded. No provider calls or historical report changes.",
+  "claims": [
+    {
+      "claim_id": "claim-0d84c1ecda22043b0f822e87d7ec871bc0998d171360d2c48ca309f8ac43c50d",
+      "claim_text": "OpenVLA has 7 billion parameters and its checkpoints are publicly released.",
+      "source_url": "https://physicalailab.io/en/robot-foundation-model-guide",
+      "source_access": "Opened the same cited article with a trailing slash.",
+      "reviewed_urls": [
+        "https://physicalailab.io/en/robot-foundation-model-guide/"
+      ],
+      "source_excerpt": "checkpoints and training code are public",
+      "observed_context": "The OpenVLA row gives 7B parameters; the OpenVLA example separately states public checkpoints.",
+      "source_support_assessment": "The cited secondary guide supports both components at conventional 7B precision.",
+      "qualification": "This bundles two independent properties. The public-checkpoint property overlaps the next finding rather than establishing a separate development. Current availability does not establish a new release date.",
+      "recorded_verifier_verdict": "unreachable",
+      "recorded_verifier_evidence": null,
+      "verdict_correct": null,
+      "student_verdict_correct": null,
+      "student_rationale": "",
+      "verdict_assessment": "Reachability is indeterminate from this independent read. The same article opened with a trailing slash, but that does not establish what the worker could fetch from the exact URL.",
+      "verdict_assessment_category": "reachability_indeterminate"
+    },
+    {
+      "claim_id": "claim-aa788d364747fa0c5f606d9b4a351b4d9f0fb6e163ac64f35c1bcf981da9aa66",
+      "claim_text": "The OpenVLA 7B model checkpoint is publicly released on HuggingFace.",
+      "source_url": "https://raw.githubusercontent.com/openvla/openvla/HEAD/README.md",
+      "source_access": "The raw HEAD URL was unavailable to the web tool; read the same upstream README through the GitHub connector at default main.",
+      "reviewed_urls": [
+        "https://github.com/openvla/openvla/blob/main/README.md"
+      ],
+      "source_blob_sha": "075feef94adfeb802d1d89856159a974bf5358f8",
+      "source_excerpt": "with checkpoints, configs, and model cards available",
+      "observed_context": "The Pretrained VLAs section links its Hugging Face page and lists openvla-7b; the Getting Started section loads that checkpoint from the same namespace.",
+      "source_support_assessment": "Direct upstream support for a public OpenVLA 7B checkpoint on Hugging Face.",
+      "qualification": "The mutable HEAD URL is not a historical version pin. Public availability does not mean unrestricted licensing. This finding substantially repeats the preceding finding's checkpoint component.",
+      "recorded_verifier_verdict": "unsupported",
+      "recorded_verifier_evidence": null,
+      "verdict_correct": null,
+      "student_verdict_correct": null,
+      "student_rationale": "",
+      "verdict_assessment": "Apparent false negative: the current upstream README supports the checkpoint claim. The historical fetched text and rejection reason are unavailable.",
+      "verdict_assessment_category": "apparent_false_negative"
+    },
+    {
+      "claim_id": "claim-08717fdfe100e6475ab94d3260fab83e4fcc269f076610bdcc3815f520fc887b",
+      "claim_text": "SmolVLA has 450,046,176 parameters.",
+      "source_url": "https://www.ay-robots.com/arena/smolvla",
+      "source_access": "Web tool could not open the page; a direct public HTTPS request succeeded with status 200. No API key was used.",
+      "reviewed_urls": [
+        "https://www.ay-robots.com/arena/smolvla"
+      ],
+      "observed_context": "The page reports the exact tensor count for lerobot/smolvla_base, with a BF16/F32 breakdown, and also discusses other paper variants.",
+      "source_support_assessment": "Explicit secondary support for this base checkpoint's total parameter count.",
+      "qualification": "The exact count applies to the identified base checkpoint, not necessarily every SmolVLA variant, and differs from trainable-parameter count. No independent recount or model execution was performed.",
+      "recorded_verifier_verdict": "supported",
+      "recorded_verifier_evidence": "The Hub safetensors index for lerobot/smolvla_base reports 450,046,176 parameters (446,772,624 in BF16 plus 3,273,552 in F32).",
+      "verdict_correct": true,
+      "student_verdict_correct": null,
+      "student_rationale": "",
+      "verdict_assessment": "Correct supported verdict for the identified base checkpoint total; preserve the checkpoint-specific qualification.",
+      "verdict_assessment_category": "correct_supported"
+    },
+    {
+      "claim_id": "claim-b4a33f77fd5272563b9716d87637287a9461f44dd6a8757f88efa584ae054b98",
+      "claim_text": "The GR00T N1 foundation model for humanoid robots has its checkpoint publicly released on the Hugging Face Hub.",
+      "source_url": "https://www.techtimes.com/articles/317129/20260525/open-source-robotics-ai-reaches-inflection-point-lerobot-hub-surpasses-58000-datasets-in-one-year.htm",
+      "source_access": "Exact cited URL returned 403 to a direct public HTTPS read and was unavailable to the web tool. Search returned article 317129 at the same date and title under the slug ending datasets-one-year.htm (without in). This is an article-ID match, not proof the exact path returned those bytes to the worker.",
+      "reviewed_urls": [
+        "https://www.techtimes.com/articles/317129/20260525/open-source-robotics-ai-reaches-inflection-point-lerobot-hub-surpasses-58000-datasets-one-year.htm"
+      ],
+      "source_excerpt": "on the Hugging Face Hub",
+      "observed_context": "The indexed article says NVIDIA released GR00T N1, a humanoid robot foundation model, on Hugging Face in March 2025.",
+      "source_support_assessment": "The matching indexed article supports public model availability; the precise cited-path response is not independently confirmed.",
+      "qualification": "Checkpoint availability is a reasonable interpretation of the model release, but the passage does not enumerate checkpoint files. Public availability does not settle code/weight license terms. Direct-access failure does not establish what the worker fetched.",
+      "recorded_verifier_verdict": "unsupported",
+      "recorded_verifier_evidence": null,
+      "verdict_correct": null,
+      "student_verdict_correct": null,
+      "student_rationale": "",
+      "verdict_assessment": "Apparent false negative under the ordinary meaning of a model release on Hugging Face. Exact-path access, worker text, and the interpretation of checkpoint remain limitations.",
+      "verdict_assessment_category": "apparent_false_negative_with_access_qualification"
+    },
+    {
+      "claim_id": "claim-361f195978063939fb8d7db1ccf59fafadbebbe656e83e8bd11f6662fbca4675",
+      "claim_text": "SmolVLA was pretrained on 10.6 million frames.",
+      "source_url": "https://voxel51.com/glossary/smolvla",
+      "source_access": "Opened the exact cited Voxel51 glossary URL.",
+      "reviewed_urls": [
+        "https://voxel51.com/glossary/smolvla"
+      ],
+      "observed_context": "The glossary attributes SmolVLA pretraining statistics to its paper and gives the stated frame total.",
+      "source_support_assessment": "Explicit support at rounded 10.6-million precision; secondary attribution to the paper.",
+      "qualification": "This is training-frame count, not dataset count, episode count, or raw-video duration. It is a second property of the same SmolVLA release already represented by the parameter-count finding, rather than a newly identified model development.",
+      "recorded_verifier_verdict": "supported",
+      "recorded_verifier_evidence": "it was pretrained on 481 community datasets from the Hugging Face Hub, about 22,900 episodes and 10.6 million frames",
+      "verdict_correct": true,
+      "student_verdict_correct": null,
+      "student_rationale": "",
+      "verdict_assessment": "Correct supported verdict at the cited rounded pretraining-frame precision.",
+      "verdict_assessment_category": "correct_supported"
+    }
+  ],
+  "counts": {
+    "reviewed_source_claims": 5,
+    "final_verifier_labels_compared": 5,
+    "semantic_verdicts_compared": 4,
+    "recorded_verdicts": {
+      "supported": 2,
+      "unsupported": 2,
+      "unreachable": 1,
+      "unverified": 0
+    },
+    "correct_supported": 2,
+    "apparent_false_negatives_with_context_or_access_limits": 2,
+    "reachability_indeterminate": 1,
+    "definite_wrong_verdicts": 0,
+    "student_hand_checked_claims": 0
+  },
+  "report_quality": {
+    "overlapping_findings": [
+      "openvla-2024",
+      "openvla-7b-checkpoint"
+    ],
+    "compound_claim_ids": [
+      "claim-0d84c1ecda22043b0f822e87d7ec871bc0998d171360d2c48ca309f8ac43c50d"
+    ],
+    "issue": "Two OpenVLA findings repeat checkpoint availability; two SmolVLA findings split parameter count and pretraining size from the same model. Five distinct IDs span three model families and do not demonstrate five distinct substantive developments.",
+    "implementation_boundary": "The prompt asks for one property per claim and prohibits splitting a model into minor features. Current saved output violates those stronger instructions. This is a demonstrated result-quality limitation, not evidence of a new HTTP-contract failure.",
+    "same_model_property_splitting": [
+      "smolvla-450m",
+      "smolvla-10-6m-frames"
+    ]
+  },
+  "pdf_requirement_interpretation": {
+    "page": 2,
+    "exact_requirement": "It takes a topic and K and returns ranked developments.",
+    "distinct_model_rule": "No explicit requirement for K distinct model families or a single property per claim appears in this PDF. Substantive separate releases of one model can be different developments.",
+    "grading_implication": "Repeated checkpoint facts weaken the real top-K report demonstration and may affect that credit. Do not certify substantive diversity merely from unique IDs. Preserve genuine verdict instances in a transparently declared evaluation cohort, noting overlap rather than silently excluding it."
+  },
+  "sampling_note": "All five genuine trial-8 claims were examined, not randomly sampled. Preserve all outcomes in the declared run population, disclosing overlap and separating unreachable from semantic errors. The student hand-check remains pending; all student fields stay blank.",
+  "input_artifacts": [
+    "researcher-run8-completed-replay.json",
+    "/Users/spyda/FNMS/lab2/.state/reports/f31c23b4-dcf5-4a9a-9cfb-c51bd54bc5a8.json"
+  ],
+  "final_report_sha256": "ac56bdb01ef1ecf57ff2fa532bd49a8f5a64e69e0d31605adba06ea6dec30b12",
+  "count_interpretation": "Two supported judgments are consistent with source text. Two unsupported judgments are apparent false negatives with unresolved worker-context/access/precision limits. The unreachable label is not disproved by a later independent fetch. Zero definite wrong verdicts established is not a zero-error accuracy claim.",
+  "review_limits": "Original reports do not retain exact fetched pages, full model contexts, or reasons for unsupported. This review cannot distinguish model semantics from rejected excerpts, page differences, truncation, or other mechanisms. Do not infer a cause from null evidence."
+}

@@ -1,0 +1,150 @@
+{
+  "run_id": "f31c23b4-dcf5-4a9a-9cfb-c51bd54bc5a8",
+  "topic": "Publicly released checkpoints and documented training datasets for open-source robotics foundation models",
+  "k": 5,
+  "status": "partial",
+  "message": "Research and verification results.",
+  "failed_workers": [
+    {
+      "worker": "researcher",
+      "reason": "step_budget_exhausted"
+    }
+  ],
+  "developments": [
+    {
+      "id": "openvla-2024",
+      "title": "OpenVLA",
+      "summary": "OpenVLA has 7\u202fbillion parameters and its checkpoints are publicly released.",
+      "claims": [
+        {
+          "claim_id": "claim-0d84c1ecda22043b0f822e87d7ec871bc0998d171360d2c48ca309f8ac43c50d",
+          "text": "OpenVLA has 7\u202fbillion parameters and its checkpoints are publicly released.",
+          "source_url": "https://physicalailab.io/en/robot-foundation-model-guide",
+          "verdict": "unreachable",
+          "evidence": null
+        }
+      ],
+      "rank": 1,
+      "stale": false,
+      "bucket": "new"
+    },
+    {
+      "id": "openvla-7b-checkpoint",
+      "title": "OpenVLA 7B checkpoint",
+      "summary": "The OpenVLA 7B model checkpoint is publicly released on HuggingFace.",
+      "claims": [
+        {
+          "claim_id": "claim-aa788d364747fa0c5f606d9b4a351b4d9f0fb6e163ac64f35c1bcf981da9aa66",
+          "text": "The OpenVLA 7B model checkpoint is publicly released on HuggingFace.",
+          "source_url": "https://raw.githubusercontent.com/openvla/openvla/HEAD/README.md",
+          "verdict": "unsupported",
+          "evidence": null
+        }
+      ],
+      "rank": 2,
+      "stale": false,
+      "bucket": "new"
+    },
+    {
+      "id": "smolvla-450m",
+      "title": "SmolVLA 450M parameters",
+      "summary": "SmolVLA has 450,046,176 parameters.",
+      "claims": [
+        {
+          "claim_id": "claim-08717fdfe100e6475ab94d3260fab83e4fcc269f076610bdcc3815f520fc887b",
+          "text": "SmolVLA has 450,046,176 parameters.",
+          "source_url": "https://www.ay-robots.com/arena/smolvla",
+          "verdict": "supported",
+          "evidence": "The Hub safetensors index for lerobot/smolvla_base reports 450,046,176 parameters (446,772,624 in BF16 plus 3,273,552 in F32)."
+        }
+      ],
+      "rank": 3,
+      "stale": false,
+      "bucket": "new"
+    },
+    {
+      "id": "gr00t-n1-checkpoint",
+      "title": "GR00T N1 checkpoint",
+      "summary": "The GR00T N1 foundation model for humanoid robots has its checkpoint publicly released on the Hugging Face Hub.",
+      "claims": [
+        {
+          "claim_id": "claim-b4a33f77fd5272563b9716d87637287a9461f44dd6a8757f88efa584ae054b98",
+          "text": "The GR00T N1 foundation model for humanoid robots has its checkpoint publicly released on the Hugging Face Hub.",
+          "source_url": "https://www.techtimes.com/articles/317129/20260525/open-source-robotics-ai-reaches-inflection-point-lerobot-hub-surpasses-58000-datasets-in-one-year.htm",
+          "verdict": "unsupported",
+          "evidence": null
+        }
+      ],
+      "rank": 4,
+      "stale": false,
+      "bucket": "new"
+    },
+    {
+      "id": "smolvla-10-6m-frames",
+      "title": "SmolVLA training frames",
+      "summary": "SmolVLA was pretrained on 10.6 million frames.",
+      "claims": [
+        {
+          "claim_id": "claim-361f195978063939fb8d7db1ccf59fafadbebbe656e83e8bd11f6662fbca4675",
+          "text": "SmolVLA was pretrained on 10.6 million frames.",
+          "source_url": "https://voxel51.com/glossary/smolvla",
+          "verdict": "supported",
+          "evidence": "it was pretrained on 481 community datasets from the Hugging Face Hub, about 22,900 episodes and 10.6 million frames"
+        }
+      ],
+      "rank": 5,
+      "stale": false,
+      "bucket": "new"
+    }
+  ],
+  "dropped": [],
+  "ledger": {
+    "ca42bacb-58aa-4567-b943-1bc4c2b73c62": {
+      "worker": "researcher",
+      "allocated": {
+        "steps": 18,
+        "fetches": 16,
+        "tokens": 120000
+      },
+      "charged": {
+        "steps": 18,
+        "fetches": 10,
+        "tokens": 63601
+      },
+      "reported": {
+        "steps": 18,
+        "fetches": 10,
+        "tokens": 63601
+      }
+    },
+    "91422f46-3d68-4a0b-bcb1-0658579a8cb8": {
+      "worker": "verifier",
+      "allocated": {
+        "steps": 7,
+        "fetches": 8,
+        "tokens": 60000
+      },
+      "charged": {
+        "steps": 4,
+        "fetches": 6,
+        "tokens": 14264
+      },
+      "reported": {
+        "steps": 4,
+        "fetches": 6,
+        "tokens": 14264
+      }
+    }
+  },
+  "total_budget": {
+    "max_steps": 25,
+    "max_fetches": 24,
+    "max_tokens": 180000
+  },
+  "charged_usage": {
+    "steps": 22,
+    "fetches": 16,
+    "tokens": 77865
+  },
+  "completed_at": "2026-11-29T21:12:17.702657+00:00"
+}

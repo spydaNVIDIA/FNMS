@@ -1,0 +1,51 @@
+{
+  "kind": "single_case_live_verifier_recheck",
+  "version": "V2.1",
+  "started_at": "2026-11-29T23:38:10.346711+00:00",
+  "model": "openai/gpt-oss-20b",
+  "run_id": "061f9d57-9bfb-444a-98b1-5cce881436f5",
+  "request_id": "92b94d0b-9554-4ad7-b19a-7ac67b7660fc",
+  "budget": {
+    "max_steps": 2,
+    "max_fetches": 0,
+    "max_tokens": 30000
+  },
+  "model_min_interval_seconds": 45.0,
+  "case": {
+    "claim_id": "claim-openvla-oft-2025-03-03",
+    "text": "On 2025-03-03 OpenVLA released the Optimized Fine-Tuning (OFT) recipe, achieving 25\u201350\u00d7 faster inference speed and higher task success rates compared to vanilla fine-tuning.",
+    "source_url": "https://github.com/openvla/openvla"
+  },
+  "source_sha256": "23c6e07081922dcaeafb213d7bcb1f9dfa4ddb4304a101b4fa11dc11996d3675",
+  "source_snapshot_from": "verifier-comparison-v2-2026-11-29-20b.json row 11",
+  "source_cache": "/Users/spyda/FNMS/lab2/.state/comparison/cddf6553-afed-4c4c-bb2f-6666a0074254/pages/84e16c57c820866a246f1b64f3c6d93c5db3b503f52edeb783663829261bfdd7.txt",
+  "previous_live_verdict": "supported",
+  "previous_quote_replayed_through_fixed_guard": "ambiguous_event_date",
+  "code_sha256": {
+    "verifier/__init__.py": "c7fa50eec642de8b6189b70741c87ddaa5518bd1b883cbc5d6dcc45f5962fe3b",
+    "verifier/agent.py": "2875e4596c5b55c205c3f81262ef0bb46a3cbf630cadaa7ea8ca62d54708d79e",
+    "verifier/app.py": "c651af3d160562d56b2c223ef1c42c421bfbc22cc5bc9f18a20a6cc7f8898137",
+    "verifier/context.py": "8adaf6384b2eb0735ee002b284d55c02fe94c2e7941304f1aeaec78ac3e2bd9c",
+    "verifier/evidence.py": "6ef60f892fb573f00a294f83c9e79f321a9b68fe9fc5d99e9863aa510db7ebe7",
+    "verifier/precision.py": "cc74311893b096d0e51d6c3325182144ce98dfda87eae30bec214ad405c58f36",
+    "verifier/quotes.py": "dd09d69cb4b5df057c43935983dcfc15481355d6a94b3c55e8d571acd4662179",
+    "common/runtime.py": "7b50bc2ff806c927cf33562a9134838d10ab0b3e76f98904ede01741f94307fe"
+  },
+  "script_sha256": "121e59a0634a0a69d985c68ffabc7f9c343d812da055c41b4f0f24fbf68dbf2b",
+  "status": "complete",
+  "limitations": "Previously reviewed regression case, frozen source, live 20B model. Not a new application report, independent accuracy estimate, new fetch, or Render deployment test.",
+  "search_calls": 0,
+  "database_writes": 0,
+  "verdict": "unsupported",
+  "evidence_sha256": null,
+  "evidence_characters": 0,
+  "expected_from_prior_review": "unsupported",
+  "correct": true,
+  "finished_at": "2026-11-29T23:38:56.411799+00:00",
+  "duration_seconds": 46.011511,
+  "usage": {
+    "steps": 2,
+    "fetches": 0,
+    "tokens": 10407
+  }
+}

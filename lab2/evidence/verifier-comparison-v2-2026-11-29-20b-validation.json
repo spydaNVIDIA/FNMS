@@ -1,0 +1,102 @@
+{
+  "comparison": "/Users/spyda/FNMS/lab2/evidence/verifier-comparison-v2-2026-11-29-20b.json",
+  "comparison_sha256": "a65b2f02721f709f9e417a82ab25a5ee1cccb2161fac5a0c9638357692d6d40e",
+  "status": "complete",
+  "model": "openai/gpt-oss-20b",
+  "checks": {
+    "three_requested_rows_evaluated": true,
+    "both_frozen_code_copies_match_hashes": true,
+    "review_expectations_match_audit": true,
+    "source_cache_matches_hashes": true,
+    "both_arms_match_cached_full_page_and_private_verdicts": true,
+    "all_evidence_passes_required_normalized_substring_rule": true,
+    "public_quotes_within_25_words_per_host": true,
+    "all_provider_events_belong_to_recorded_model_chunks": true,
+    "every_chunk_trace_usage_matches_recorded_usage": true,
+    "chunk_usage_within_original_limits": true,
+    "arm_usage_equals_chunks_and_within_global_caps": true,
+    "traced_spacing_consistent_with_45_seconds_at_0_1s_resolution": true,
+    "no_model_event_auth_quota_payment_failure": true,
+    "total_model_attempts_within_12": true,
+    "no_search_traces": true,
+    "fetch_usage_equals_trace_events": true,
+    "summary_recalculated_from_pairs": true
+  },
+  "all_checks_passed": true,
+  "summary": {
+    "requested_cases": 3,
+    "comparable_cases": 3,
+    "not_comparable_cases": 0,
+    "baseline_correct": 2,
+    "updated_correct": 2,
+    "improved_cases": 1,
+    "regressed_cases": 1
+  },
+  "model_attempts": 6,
+  "model_trace_statuses": {
+    "ok": 6
+  },
+  "min_inferred_provider_start_spacing_seconds": 45.000811,
+  "duration_seconds": 227.664894,
+  "usage_per_arm": {
+    "baseline": {
+      "steps": 3,
+      "fetches": 0,
+      "tokens": 11317
+    },
+    "updated": {
+      "steps": 3,
+      "fetches": 0,
+      "tokens": 13447
+    }
+  },
+  "runtime_changed_from_v1": true,
+  "pairs": [
+    {
+      "row": 11,
+      "expected": "unsupported",
+      "baseline": "unsupported",
+      "updated": "supported",
+      "baseline_correct": true,
+      "updated_correct": false,
+      "same_source_hash_as_v1": false,
+      "source_characters_v1": 32972,
+      "source_characters_v2": 37172,
+      "v1_baseline": "supported",
+      "v1_updated": "supported"
+    },
+    {
+      "row": 3,
+      "expected": "supported",
+      "baseline": "unsupported",
+      "updated": "supported",
+      "baseline_correct": false,
+      "updated_correct": true,
+      "same_source_hash_as_v1": false,
+      "source_characters_v1": 8702,
+      "source_characters_v2": 10170,
+      "v1_baseline": "unsupported",
+      "v1_updated": "unsupported"
+    },
+    {
+      "row": 5,
+      "expected": "supported",
+      "baseline": "supported",
+      "updated": "supported",
+      "baseline_correct": true,
+      "updated_correct": true,
+      "same_source_hash_as_v1": false,
+      "source_characters_v1": 6427,
+      "source_characters_v2": 5920,
+      "v1_baseline": "unsupported",
+      "v1_updated": "unsupported"
+    }
+  ],
+  "limitations": [
+    "Selected reviewed 20B cases, not held-out accuracy or evidence of 120B behavior.",
+    "All three page hashes and the shared runtime changed from V1; cross-trial changes cannot be attributed solely to verifier agent changes.",
+    "Within V2 each baseline/updated pair received the same full source text and runtime.",
+    "Row 11 is an observed regression; successful accounting checks do not certify semantic correctness.",
+    "Provider starts are inferred from wall-clock completion timestamps minus monotonic latency; pacing is checked to 0.1-second resolution."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "recorded_at": "2026-11-29T21:17:06.448818+00:00",
+  "trial": 9,
+  "run_id": "93c34902-b3ef-4fb4-964b-46db4075dbf5",
+  "worker_source_commit": "6faadc5",
+  "local_researcher_model": "openai/gpt-oss-120b",
+  "local_model_interval_seconds": 45,
+  "verifier_url": "https://fnms-lab2-verifier.onrender.com",
+  "k": 3,
+  "topic": "Publicly released checkpoints for the Octo, pi-zero, and SmolVLA robotics foundation models",
+  "selection_note": "A smaller topical trial within the same authorized robotics scope. No claims, source URLs, or desired verdicts were supplied. All generated verdicts remain in the audit population."
+}

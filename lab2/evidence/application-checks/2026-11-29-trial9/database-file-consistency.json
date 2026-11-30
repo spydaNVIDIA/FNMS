@@ -1,0 +1,77 @@
+{
+  "run_id": "93c34902-b3ef-4fb4-964b-46db4075dbf5",
+  "checked_at": "2026-11-29T21:23:18.113262+00:00",
+  "database_snapshot_matches_saved_json": true,
+  "database_markdown_matches_saved_file": true,
+  "database_status_matches_snapshot": true,
+  "database_duration_seconds": 433.351269,
+  "saved_report_sha256": "d73e38b0b38c2c2f890c70d9995bee4d00050b57ffc524e2ec9332dc5cc96e1f",
+  "historical_export_checks": [
+    {
+      "run_id": "72b388a4-8d9b-45a9-8e8b-ee2de80d42cb",
+      "export_exists": true,
+      "identical_to_export": true,
+      "database_snapshot_matches_saved_file": true,
+      "database_markdown_matches_saved_file": true,
+      "saved_report_sha256": "f5c4eb5b2346c69e3eab171f43ae3275376787d0c5ce14f0f76a19e00026b777"
+    },
+    {
+      "run_id": "6ff05126-d32d-4e07-8f3e-c084a4b0b47f",
+      "export_exists": true,
+      "identical_to_export": true,
+      "database_snapshot_matches_saved_file": true,
+      "database_markdown_matches_saved_file": true,
+      "saved_report_sha256": "aa99c56e1317e79640f5586d5ab36a1e5dc9b299f43344a237314db48280249c"
+    },
+    {
+      "run_id": "c91e5bbc-5372-48e6-9dc3-b40e56a27e81",
+      "export_exists": true,
+      "identical_to_export": true,
+      "database_snapshot_matches_saved_file": true,
+      "database_markdown_matches_saved_file": true,
+      "saved_report_sha256": "fa758e01e159d7b2b61adb599d8b3cc255cedebb3805b41431bbe24a9b204b65"
+    },
+    {
+      "run_id": "99850bfa-e440-4638-8168-6658f7901c51",
+      "export_exists": true,
+      "identical_to_export": true,
+      "database_snapshot_matches_saved_file": true,
+      "database_markdown_matches_saved_file": true,
+      "saved_report_sha256": "ff382ae631d0ec0465327856dc00568221b791ec0dc46fe484a89d49cedbae1c"
+    },
+    {
+      "run_id": "5ccbeeab-a708-4ab6-8977-489efaf4e368",
+      "export_exists": true,
+      "identical_to_export": true,
+      "database_snapshot_matches_saved_file": true,
+      "database_markdown_matches_saved_file": true,
+      "saved_report_sha256": "19d8b6f4957e621318b628d66ed512dfa0f6ceae8b1b60173daf83f421667e95"
+    },
+    {
+      "run_id": "39ca6bfb-7568-4a94-90a0-0a74c9c74b0e",
+      "export_exists": true,
+      "identical_to_export": true,
+      "database_snapshot_matches_saved_file": true,
+      "database_markdown_matches_saved_file": true,
+      "saved_report_sha256": "dcf6cd45fcf546bc7db494e68ddd23c454b040db0a1dcaa281de177a3127cdf7"
+    },
+    {
+      "run_id": "d7e6a1f8-606b-44d1-abc9-c0d0da0f8b3e",
+      "export_exists": true,
+      "identical_to_export": true,
+      "database_snapshot_matches_saved_file": true,
+      "database_markdown_matches_saved_file": true,
+      "saved_report_sha256": "bf572ed45b93676e20b499bfbd45f689c30520ed98f54fd83f3878bf2066f7cc"
+    },
+    {
+      "run_id": "f31c23b4-dcf5-4a9a-9cfb-c51bd54bc5a8",
+      "export_exists": true,
+      "identical_to_export": true,
+      "database_snapshot_matches_saved_file": true,
+      "database_markdown_matches_saved_file": true,
+      "saved_report_sha256": "ac56bdb01ef1ecf57ff2fa532bd49a8f5a64e69e0d31605adba06ea6dec30b12"
+    }
+  ],
+  "database_write_statements": 0,
+  "passed": true
+}

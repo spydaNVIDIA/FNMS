@@ -1,0 +1,82 @@
+{
+  "checked_at": "2026-11-30T00:27:54Z",
+  "kind": "read_only_deployment_source_provenance",
+  "repository": "spydaNVIDIA/FNMS",
+  "local_repository": "/Users/spyda/FNMS",
+  "local_branch": "pyda_wip2",
+  "local_head": "6faadc50da473df3e9098737f9b4c0c8737828cf",
+  "remote": {
+    "ref": "refs/heads/pyda_wip2",
+    "sha": "6faadc50da473df3e9098737f9b4c0c8737828cf",
+    "method": "Read-only git ls-remote --heads origin refs/heads/pyda_wip2; corroborating connected GitHub file reads at the ref and exact commit",
+    "independently_verified": true,
+    "matches_local_head": true
+  },
+  "render": {
+    "origin": "https://fnms-lab2-verifier.onrender.com",
+    "reported_status": "Live",
+    "reported_commit": "6faadc50da473df3e9098737f9b4c0c8737828cf",
+    "commit_provenance": "Explicit user report of the Render Live commit; Render deployment metadata was not independently queried",
+    "commit_independently_verified_on_render": false,
+    "matches_independently_verified_github_head": true,
+    "live_status_proves_v2_1_deployed": false
+  },
+  "missing_v2_1_files_on_remote": [
+    {
+      "path": "lab2/verifier/context.py",
+      "github_fetch_file_status": 404,
+      "checked_ref": "pyda_wip2",
+      "local_git_status": "untracked",
+      "local_sha256": "8adaf6384b2eb0735ee002b284d55c02fe94c2e7941304f1aeaec78ac3e2bd9c"
+    },
+    {
+      "path": "lab2/verifier/precision.py",
+      "github_fetch_file_status": 404,
+      "checked_ref": "pyda_wip2",
+      "local_git_status": "untracked",
+      "local_sha256": "cc74311893b096d0e51d6c3325182144ce98dfda87eae30bec214ad405c58f36"
+    },
+    {
+      "path": "lab2/verifier/quotes.py",
+      "github_fetch_file_status": 404,
+      "checked_ref": "pyda_wip2",
+      "local_git_status": "untracked",
+      "local_sha256": "dd09d69cb4b5df057c43935983dcfc15481355d6a94b3c55e8d571acd4662179"
+    }
+  ],
+  "tracked_source_comparison": [
+    {
+      "path": "lab2/verifier/agent.py",
+      "head_sha256": "31f61de8e3a1546043c8633e7b783892a659b8c741e69f1543a7b5236a16e424",
+      "working_tree_sha256": "2875e4596c5b55c205c3f81262ef0bb46a3cbf630cadaa7ea8ca62d54708d79e",
+      "matches": false
+    },
+    {
+      "path": "lab2/common/runtime.py",
+      "head_sha256": "f33b8c1d657eb9e79150e3486fb8bf444219edf6c53718d4980f347688f602e9",
+      "working_tree_sha256": "7b50bc2ff806c927cf33562a9134838d10ab0b3e76f98904ede01741f94307fe",
+      "matches": false
+    }
+  ],
+  "hash_method": "SHA-256 of actual working-tree file bytes and git show HEAD:path bytes; local HEAD equals independently verified remote commit",
+  "local_source_sync_artifact": "evidence/application-checks/verifier-v2-1-source-sync.json",
+  "local_source_sync_limitation": "Matching staging and actual working-tree source hashes does not establish that those bytes were committed, pushed, or deployed",
+  "render_smoke": {
+    "artifact": "evidence/application-checks/render-post-push-2026-11-29.json",
+    "started_at": "2026-11-30T00:26:30.957828+00:00",
+    "passed": true,
+    "checks_passed": 6,
+    "checks_total": 6,
+    "model_or_search_calls_requested": 0,
+    "limitation": "Checks availability, authentication, schema handling, blocked URLs, and replay behavior; does not exercise V2.1 model verification or identify deployed source hashes"
+  },
+  "updated_verifier_deployment_gate": "open",
+  "conclusion": "The reported Render Live commit is the independently verified GitHub head, but that commit lacks the V2.1 modules and has older verifier agent/runtime bytes. V2.1 deployment is not established; the available source evidence shows those changes remain local and uncommitted.",
+  "audit_mutations": {
+    "actual_repository_changed": false,
+    "git_refs_or_commits_changed": false,
+    "remote_state_changed": false,
+    "provider_requests_made": false,
+    "only_written_file": "staging evidence/application-checks/render-deployment-provenance-2026-11-29.json"
+  }
+}

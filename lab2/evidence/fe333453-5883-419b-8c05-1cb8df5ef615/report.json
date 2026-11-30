@@ -1,0 +1,119 @@
+{
+  "run_id": "fe333453-5883-419b-8c05-1cb8df5ef615",
+  "topic": "Publicly released checkpoints for the Octo, pi-zero, and SmolVLA robotics foundation models",
+  "k": 3,
+  "status": "partial",
+  "message": "Research and verification results.",
+  "failed_workers": [
+    {
+      "worker": "verifier",
+      "reason": "provider_daily_quota"
+    }
+  ],
+  "developments": [
+    {
+      "id": "octo-base-2024",
+      "title": "Octo Base Checkpoint",
+      "summary": "Octo-Base checkpoint with 93M parameters was released in 2024 and is publicly available on Hugging Face.",
+      "claims": [
+        {
+          "claim_id": "claim-9fde841879a486eb5c9a3613a3a7d6c13c22dd1910a9eb32e5b8c7ea840f2115",
+          "text": "Octo-Base checkpoint with 93M parameters was released in 2024 and is publicly available on Hugging Face.",
+          "source_url": "https://robotics.growbotics.ai/projects/foundation-models/octo",
+          "verdict": "unverified",
+          "evidence": null
+        }
+      ],
+      "rank": 1,
+      "stale": false,
+      "bucket": "still"
+    },
+    {
+      "id": "pi0-checkpoint-2026",
+      "title": "\u03c00 (openpi) Checkpoint Release",
+      "summary": "\u03c00 (openpi) checkpoint is publicly available on Hugging Face.",
+      "claims": [
+        {
+          "claim_id": "claim-0ebe87eb2ffc9223bc227c04742334e057fcbc29a5324e74115cb9925eb1d447",
+          "text": "\u03c00 (openpi) checkpoint is publicly available on Hugging Face.",
+          "source_url": "https://freeapihub.com/ai-models/pi-zero",
+          "verdict": "unverified",
+          "evidence": null
+        }
+      ],
+      "rank": 2,
+      "stale": false,
+      "bucket": "new"
+    },
+    {
+      "id": "octo-base-1-5-2024",
+      "title": "Octo-Base 1.5 Checkpoint",
+      "summary": "Octo-Base 1.5 checkpoint is publicly released.",
+      "claims": [
+        {
+          "claim_id": "claim-f1f6111eae09937351fffeff15a5e18edc80d899b4ddcfd02a279cd4f170409f",
+          "text": "Octo-Base 1.5 checkpoint is publicly released.",
+          "source_url": "https://www.roboatlas.ai/en-US/models/octo/octo-base-1-5",
+          "verdict": "unverified",
+          "evidence": null
+        }
+      ],
+      "rank": 3,
+      "stale": false,
+      "bucket": "new"
+    }
+  ],
+  "dropped": [
+    "Octo Small Checkpoint",
+    "Pi0 Base Checkpoint Release"
+  ],
+  "ledger": {
+    "fb47c124-3106-48c5-bdbf-fe407ef4d719": {
+      "worker": "researcher",
+      "allocated": {
+        "steps": 18,
+        "fetches": 16,
+        "tokens": 120000
+      },
+      "charged": {
+        "steps": 15,
+        "fetches": 7,
+        "tokens": 38792
+      },
+      "reported": {
+        "steps": 15,
+        "fetches": 7,
+        "tokens": 38792
+      }
+    },
+    "02c85251-e010-4af3-85bc-4e5dff911fb6": {
+      "worker": "verifier",
+      "allocated": {
+        "steps": 7,
+        "fetches": 8,
+        "tokens": 60000
+      },
+      "charged": {
+        "steps": 1,
+        "fetches": 1,
+        "tokens": 8410
+      },
+      "reported": {
+        "steps": 1,
+        "fetches": 1,
+        "tokens": 8410
+      }
+    }
+  },
+  "total_budget": {
+    "max_steps": 25,
+    "max_fetches": 24,
+    "max_tokens": 180000
+  },
+  "charged_usage": {
+    "steps": 16,
+    "fetches": 8,
+    "tokens": 47202
+  },
+  "completed_at": "2026-11-29T23:07:22.955190+00:00"
+}

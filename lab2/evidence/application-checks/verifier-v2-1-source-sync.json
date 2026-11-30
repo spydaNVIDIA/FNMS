@@ -1,0 +1,215 @@
+{
+  "checked_at": "2026-11-29T23:41:27.693984+00:00",
+  "files_checked": 52,
+  "all_match": true,
+  "files": {
+    "common/worker.py": {
+      "sha256": "05d6811b4854eab1e3780b5b371ba7980b4120fe4804bf6d43d02aff037abea9",
+      "actual_matches": true
+    },
+    "common/tracing.py": {
+      "sha256": "a8910b46741de817a0d2250daf7404b09effa7d52636f8c1736be41037895609",
+      "actual_matches": true
+    },
+    "common/__init__.py": {
+      "sha256": "a042b2b685d001c7fc9f2384ef54ed61768e9f563283a3a175e26ff8fbf28fe3",
+      "actual_matches": true
+    },
+    "common/runtime.py": {
+      "sha256": "7b50bc2ff806c927cf33562a9134838d10ab0b3e76f98904ede01741f94307fe",
+      "actual_matches": true
+    },
+    "common/schemas.py": {
+      "sha256": "820222c7742d5078ef69f25712a345a298ffa255012ba58f9ba7529480169ab1",
+      "actual_matches": true
+    },
+    "common/errors.py": {
+      "sha256": "b74691ca20ae29e0e7eaf50fc14b4b7ced9d3c78f7df0731b36820a6bddaf329",
+      "actual_matches": true
+    },
+    "orchestrator/db.py": {
+      "sha256": "7bff4d5dbeefd575015841bb63254214e1cba16a74471490129ea6a464caa6bb",
+      "actual_matches": true
+    },
+    "orchestrator/trace.py": {
+      "sha256": "652e2e26c7e4031c92ad92244efd71fe751070292e423e4f01f197837388ddfe",
+      "actual_matches": true
+    },
+    "orchestrator/config.py": {
+      "sha256": "598e4f255b22eca9528143b914f63a17e54248674b5dec72ecbbd9ce556755c9",
+      "actual_matches": true
+    },
+    "orchestrator/models.py": {
+      "sha256": "e699c7ce434a3f76b3b800caf125e60d8c66afcb0dc9f6db236b767205c502f7",
+      "actual_matches": true
+    },
+    "orchestrator/client.py": {
+      "sha256": "7fd05605520ab5acca8704903ac3b49663885d7cd9fc5de2506fd018fed51297",
+      "actual_matches": true
+    },
+    "orchestrator/security.py": {
+      "sha256": "502f8df394b9da3e9ff3f8f6e02583788131a6f20deb525a91ed7d18a871f366",
+      "actual_matches": true
+    },
+    "orchestrator/__init__.py": {
+      "sha256": "8b6bc8b2693a15f036cfa3801e387cf31dc2d951c860dd9f4f4c6de2008d2479",
+      "actual_matches": true
+    },
+    "orchestrator/seed.py": {
+      "sha256": "0bc39c46cdf20f818781d4a8ad22f9a250e0f0db0853faaa2b8c9f8f10e53daa",
+      "actual_matches": true
+    },
+    "orchestrator/engine.py": {
+      "sha256": "c5d0cbf39500a0969b72aecc441c8ad2b9d86d25b4650757160ffb89687530c4",
+      "actual_matches": true
+    },
+    "orchestrator/schemas.py": {
+      "sha256": "4218553c28d416a56a44e124cade6aa53167f7c7d87453d90f87d8f617cf38ec",
+      "actual_matches": true
+    },
+    "orchestrator/app.py": {
+      "sha256": "4d315ff2df7df96d954897004bd4b34cc2fdc68a5cf6eaca68e346bfc25e20fb",
+      "actual_matches": true
+    },
+    "orchestrator/routes.py": {
+      "sha256": "952e43179dc5168e2e9b9f322bd1452c3521ce0ffdb808d8a824fb00e03e0b1a",
+      "actual_matches": true
+    },
+    "researcher/__init__.py": {
+      "sha256": "a6ef0aa98e8fcc3690ec0199429b0629e192bcabd894b09be3637c919d5e99b5",
+      "actual_matches": true
+    },
+    "researcher/agent.py": {
+      "sha256": "69774b77f8ea4f74f61be6a16cace73e40867fb784af58f16f2d73c07537275f",
+      "actual_matches": true
+    },
+    "researcher/app.py": {
+      "sha256": "9085f6cafa0e1445b47b74de9f836dcad3d94290b86010c40ac65b3df4b458a4",
+      "actual_matches": true
+    },
+    "verifier/__init__.py": {
+      "sha256": "c7fa50eec642de8b6189b70741c87ddaa5518bd1b883cbc5d6dcc45f5962fe3b",
+      "actual_matches": true
+    },
+    "verifier/precision.py": {
+      "sha256": "cc74311893b096d0e51d6c3325182144ce98dfda87eae30bec214ad405c58f36",
+      "actual_matches": true
+    },
+    "verifier/context.py": {
+      "sha256": "8adaf6384b2eb0735ee002b284d55c02fe94c2e7941304f1aeaec78ac3e2bd9c",
+      "actual_matches": true
+    },
+    "verifier/agent.py": {
+      "sha256": "2875e4596c5b55c205c3f81262ef0bb46a3cbf630cadaa7ea8ca62d54708d79e",
+      "actual_matches": true
+    },
+    "verifier/app.py": {
+      "sha256": "c651af3d160562d56b2c223ef1c42c421bfbc22cc5bc9f18a20a6cc7f8898137",
+      "actual_matches": true
+    },
+    "verifier/quotes.py": {
+      "sha256": "dd09d69cb4b5df057c43935983dcfc15481355d6a94b3c55e8d571acd4662179",
+      "actual_matches": true
+    },
+    "verifier/evidence.py": {
+      "sha256": "6ef60f892fb573f00a294f83c9e79f321a9b68fe9fc5d99e9863aa510db7ebe7",
+      "actual_matches": true
+    },
+    "scripts/cli.py": {
+      "sha256": "ba44317c087aa57ee2af35051fa73269ccb6f1279b6b1bb4c64e04b6049dca36",
+      "actual_matches": true
+    },
+    "scripts/manage.py": {
+      "sha256": "747431c043b47d2d13505999b8359ef090a044f308039af8e4952083a59e70ff",
+      "actual_matches": true
+    },
+    "tests/test_researcher.py": {
+      "sha256": "99c24f08a1651b972ae1cf5d91b94d3a0b85968b4a4a12a4ec71d388aacfe8e6",
+      "actual_matches": true
+    },
+    "tests/test_verifier_live_comparison.py": {
+      "sha256": "b58a8451b5560390a1bfc057998fe7bcc380c04b7c355ef4e4c6b41b78c01fc0",
+      "actual_matches": true
+    },
+    "tests/test_verifier_quotes.py": {
+      "sha256": "f6f5c048a714fecdf128986bb27b2af35b2e62dea94b2542a5df25a2c1b527be",
+      "actual_matches": true
+    },
+    "tests/trials.py": {
+      "sha256": "3c659fc79f482f3611bb9bbf77da2f687f784918f11eb4463cef8bbbd054f5c4",
+      "actual_matches": true
+    },
+    "tests/test_common_socket.py": {
+      "sha256": "af37c503020b368aed05cd7f2995d59487de3de163aac7d4e64052b89697a3ef",
+      "actual_matches": true
+    },
+    "tests/test_postgresql_trial.py": {
+      "sha256": "d8329d63adcf0b01cedf64c8d0d22f845cc6bea56dec3b34ade69c41d8c197d4",
+      "actual_matches": true
+    },
+    "tests/__init__.py": {
+      "sha256": "92682b7fe3cb5c1a9c7a1a01c1e02e28c8601778162508b265fe99a92ad78927",
+      "actual_matches": true
+    },
+    "tests/test_verifier_context.py": {
+      "sha256": "9a8bbe32d86a825bbecbac37aa220283936643f84d92ac0fef64a453a2f067d1",
+      "actual_matches": true
+    },
+    "tests/test_render_cold_probe.py": {
+      "sha256": "a03488a6ee852055f2b0f537f9617a1896ab8cfc563b95465a8ff56d3decf6a7",
+      "actual_matches": true
+    },
+    "tests/test_orchestrator.py": {
+      "sha256": "52f6d3204ec3ef3be23632948e346dee69aabc83493aacc445aa6a77ed50724b",
+      "actual_matches": true
+    },
+    "tests/postgresql_trial.py": {
+      "sha256": "1c435a2e1fff488b7484d011a864c1686f92e3ea5c14d9c5b0b6ede77e3b55c9",
+      "actual_matches": true
+    },
+    "tests/network_failures_trial.py": {
+      "sha256": "1112730e52d01664b08e43b33a596f55ed972bacfee5c95c3de95f00a9dbbb6e",
+      "actual_matches": true
+    },
+    "tests/test_verifier.py": {
+      "sha256": "a05e299305fb9318ec3b8e072088cd909bd6806a7fd8300ae364512d03d6235c",
+      "actual_matches": true
+    },
+    "tests/live_replay.py": {
+      "sha256": "08d38a7f62180266767960e51232d246ecb439b074a6a4f980e78536858d1dcf",
+      "actual_matches": true
+    },
+    "tests/test_common_runtime.py": {
+      "sha256": "2bf77cdeda6193ddccc6f43d3ecfbdf60a53dfacd8705682f8205b974cfecc29",
+      "actual_matches": true
+    },
+    "tests/test_verifier_precision.py": {
+      "sha256": "49b52e82461eb1b3219c19bd9a345d5721098e23b6a06ebb38fd7f51e7aacc28",
+      "actual_matches": true
+    },
+    "tests/render_smoke.py": {
+      "sha256": "aa031d4dc59fc5c189feceb3e62b7109fd6c4835d16c38641a1e82a601e873ae",
+      "actual_matches": true
+    },
+    "tests/test_scripts.py": {
+      "sha256": "7c409d308f71e2d32d0d8e129789b9b8dc28de07048d556d5f107d0c7aceb38a",
+      "actual_matches": true
+    },
+    "tests/test_app.py": {
+      "sha256": "ef02f9eda598079b45fddb156854612e488f52efae5c5100b7901fad56ab90ae",
+      "actual_matches": true
+    },
+    "tests/verifier_live_comparison.py": {
+      "sha256": "31530d17cab1d1c7e73d052f61fc89b4e254d1716b602e80a3d8a807d931ce4e",
+      "actual_matches": true
+    },
+    "tests/test_common_worker.py": {
+      "sha256": "a2bc47ccc5ae1bf22f97dd0c7cb271899b9808115aaa6675b422727c2284d90d",
+      "actual_matches": true
+    },
+    "tests/render_cold_probe.py": {
+      "sha256": "9e11ffd5d581cb098dd76488c25a49232b5d074609f9ceb2d84fd8af5bf555aa",
+      "actual_matches": true
+    }
+  }
+}

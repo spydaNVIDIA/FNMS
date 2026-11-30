@@ -1,0 +1,18 @@
+{
+  "started_at_utc": "2026-11-29T23:40:07.090Z",
+  "run_id": "32f8129f-26dc-4e53-9e37-974862fdbba3",
+  "response_status": 202,
+  "status": "running",
+  "topic": "Publicly released checkpoints for the Octo, pi-zero, and SmolVLA robotics foundation models",
+  "k": 3,
+  "confirmations": 1,
+  "allowedRunPosts": 1,
+  "observedRunPosts": 1,
+  "javascriptErrors": [],
+  "blockedMutations": [],
+  "runButtonDisabled": true,
+  "selectedRun": "32f8129f-26dc-4e53-9e37-974862fdbba3",
+  "runMeta": "11/29/2026, 3:40:07 PM · running · in progress",
+  "exactlyOneRunPost": true,
+  "exactlyOneConfirmation": true
+}

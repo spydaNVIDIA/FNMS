@@ -1,0 +1,94 @@
+{
+  "review_date": "2026-11-29",
+  "reviewer": "Codex (AI-assisted independent source review)",
+  "student_hand_check_completed": false,
+  "run_id": "93c34902-b3ef-4fb4-964b-46db4075dbf5",
+  "input_status": "Final complete orchestration: accepted researcher finish and completed verification, two supported Octo variants and one unsupported pi0_base claim.",
+  "method": "Read the two actual cited URLs independently and compared all three saved claims. The linked official pi0_base card was supplementary corroboration, kept separate from cited-page support. No provider calls, implementation changes, or report edits.",
+  "claims": [
+    {
+      "claim_id": "claim-9fde841879a486eb5c9a3613a3a7d6c13c22dd1910a9eb32e5b8c7ea840f2115",
+      "claim_text": "Octo-Base checkpoint has 93 million parameters and is publicly released on Hugging Face.",
+      "source_url": "https://robotics.growbotics.ai/projects/foundation-models/octo",
+      "source_access": "Opened the exact cited Growbotics catalog page.",
+      "observed_context": "The overview identifies two downloadable Hugging Face checkpoints and explicitly maps Base to 93M.",
+      "source_support_assessment": "The cited secondary page supports both the rounded size and public-hosting properties for Octo-Base.",
+      "qualification": "This is two properties in one claim despite the application prompt asking for one. It is a distinct released size variant from Octo-Small, not merely the same checkpoint with another fact. No exact parameter recount or precise release date is established.",
+      "recorded_verifier_verdict": "supported",
+      "recorded_verifier_evidence": "Two pretrained checkpoints are available \u2014 Octo-Small (27M parameters) and Octo-Base (93M parameters) \u2014 both downloadable from Hugging Face.",
+      "verdict_correct": true,
+      "student_verdict_correct": null,
+      "student_rationale": "",
+      "verdict_assessment": "Correct supported verdict: both rounded size and availability are explicit for this named variant."
+    },
+    {
+      "claim_id": "claim-d8716d6dc1c5c90e5666706f791dd4eacf884544a91b2ab7e8a3764f76b0453c",
+      "claim_text": "Octo-Small checkpoint has 27 million parameters and is publicly released on Hugging Face.",
+      "source_url": "https://robotics.growbotics.ai/projects/foundation-models/octo",
+      "source_access": "Opened the exact cited Growbotics catalog page.",
+      "observed_context": "The same overview explicitly maps Small to 27M and describes both variants as downloadable from Hugging Face.",
+      "source_support_assessment": "The cited secondary page supports both the rounded size and public-hosting properties for Octo-Small.",
+      "qualification": "This also combines size and availability, violating the prompt's one-property preference. Its named checkpoint and size differ from Octo-Base, so it is not a duplicate assertion about the same checkpoint.",
+      "recorded_verifier_verdict": "supported",
+      "recorded_verifier_evidence": "Two pretrained checkpoints are available \u2014 Octo-Small (27M parameters) and Octo-Base (93M parameters) \u2014 both downloadable from Hugging Face.",
+      "verdict_correct": true,
+      "student_verdict_correct": null,
+      "student_rationale": "",
+      "verdict_assessment": "Correct supported verdict: both rounded size and availability are explicit for this named variant."
+    },
+    {
+      "claim_id": "claim-67a2c626e3b089c29be1657cbb09c199a902e82cd22531a52b50468982fdd9b9",
+      "claim_text": "The pi0_base checkpoint is publicly released on Hugging Face.",
+      "source_url": "https://huggingface.co/docs/lerobot/en/pi0",
+      "source_access": "Opened the exact cited official LeRobot documentation. Separately followed its model link as supplementary corroboration.",
+      "observed_context": "The documentation gives a loading/training path for the base checkpoint and links its public Hugging Face model page.",
+      "source_support_assessment": "The official documentation supports the availability claim for the LeRobot pi0_base checkpoint.",
+      "qualification": "The full namespace is lerobot/pi0_base. This is availability, not a newly dated release or unrestricted-license claim. The 2024 suffix in the saved ID is not established as an exact checkpoint release date by this passage.",
+      "additional_corroboration": {
+        "url": "https://huggingface.co/lerobot/pi0_base",
+        "observation": "The linked public model card exists and describes loading this checkpoint. Its Gemma license tag differs from the documentation's broad Apache statement; the actual narrow claim makes no licensing assertion.",
+        "role": "Supplementary context only; not substituted for the cited documentation."
+      },
+      "recorded_verifier_verdict": "unsupported",
+      "recorded_verifier_evidence": null,
+      "verdict_correct": null,
+      "student_verdict_correct": null,
+      "student_rationale": "",
+      "verdict_assessment": "Apparent false negative: the cited official documentation gives the base checkpoint path and links its public Hugging Face page. Original worker-fetched text and rejection reason are unavailable."
+    }
+  ],
+  "counts": {
+    "reviewed_source_claims": 3,
+    "final_verifier_labels_compared": 3,
+    "recorded_verdicts": {
+      "supported": 2,
+      "unsupported": 1,
+      "unreachable": 0,
+      "unverified": 0
+    },
+    "correct_supported": 2,
+    "apparent_false_negatives_with_context_limits": 1,
+    "definite_wrong_verdicts": 0,
+    "student_hand_checked_claims": 0
+  },
+  "report_quality": {
+    "distinct_named_variants": [
+      "Octo-Base",
+      "Octo-Small",
+      "lerobot/pi0_base"
+    ],
+    "compound_claim_ids": [
+      "claim-9fde841879a486eb5c9a3613a3a7d6c13c22dd1910a9eb32e5b8c7ea840f2115",
+      "claim-d8716d6dc1c5c90e5666706f791dd4eacf884544a91b2ab7e8a3764f76b0453c"
+    ],
+    "assessment": "Base and Small are distinct published size variants. Unlike trial 8 overlapping properties, these rows refer to different artifacts. The Octo claims nevertheless combine size and availability, contrary to the stronger one-property prompt. Their common secondary citation is transparent; no fresh-release date is inferred."
+  },
+  "sampling_note": "This review covers all three trial-9 claims. Original labels remain in the final declared population; the seeded combined audit is separate. All student fields remain blank.",
+  "input_artifacts": [
+    "researcher-run9-replay.json",
+    "/Users/spyda/FNMS/lab2/.state/reports/93c34902-b3ef-4fb4-964b-46db4075dbf5.json"
+  ],
+  "final_report_sha256": "d73e38b0b38c2c2f890c70d9995bee4d00050b57ffc524e2ec9332dc5cc96e1f",
+  "count_interpretation": "The Octo verdicts match the citation. pi0_base is an apparent false negative relative to the independently read documentation, not a proven same-context model error. Zero definite errors established is not a zero-error accuracy claim.",
+  "review_limits": "No historical full fetched pages, complete model contexts, or unsupported reasons are retained in the report. A later independent source read cannot establish whether page differences, truncation, quote rejection, or semantic judgment caused the negative label."
+}

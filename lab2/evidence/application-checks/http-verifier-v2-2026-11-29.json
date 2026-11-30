@@ -1,0 +1,149 @@
+{
+  "kind": "actual_http_non_spending_trials",
+  "created_at": "2026-11-29T23:33:36.610101+00:00",
+  "base_url": "http://127.0.0.1:8010",
+  "passed": 11,
+  "total": 11,
+  "trials": [
+    {
+      "test": "orchestrator health",
+      "passed": true,
+      "details": {
+        "http_status": 200
+      },
+      "elapsed_ms": 15.42
+    },
+    {
+      "test": "orchestrator user login and safe user response",
+      "passed": true,
+      "details": {
+        "authenticated": true,
+        "password_hash_exposed": false
+      },
+      "elapsed_ms": 66.13
+    },
+    {
+      "test": "researcher public health",
+      "passed": true,
+      "details": {
+        "http_status": 200
+      },
+      "elapsed_ms": 8.56
+    },
+    {
+      "test": "researcher authentication precedes JSON parsing",
+      "passed": true,
+      "details": {
+        "unauthenticated_malformed": 401,
+        "wrong_token": 401,
+        "authenticated_malformed": 400,
+        "invalid_schema": 400
+      },
+      "elapsed_ms": 23.08
+    },
+    {
+      "test": "researcher zero-spend replay and conflicting ID",
+      "passed": true,
+      "details": {
+        "request_id": "2a2bf4b7-a885-48be-b188-f6f2b850134d",
+        "run_id": "059b6916-019c-4a34-b568-fe41adb75b6d",
+        "status": "partial",
+        "identical_replay": true,
+        "changed_body_status": 409,
+        "usage": {
+          "steps": 0,
+          "fetches": 0,
+          "tokens": 0
+        }
+      },
+      "elapsed_ms": 31.69
+    },
+    {
+      "test": "researcher tiny request budget",
+      "passed": true,
+      "details": {
+        "request_id": "e87c07a2-6ec5-45fb-9359-00418b5e8738",
+        "status": "partial",
+        "error": {
+          "code": "time_budget_exhausted",
+          "message": "Worker elapsed-time budget exhausted",
+          "retryable": false
+        },
+        "note": "Forbidden-source verifier may finish before deadline."
+      },
+      "elapsed_ms": 8.63
+    },
+    {
+      "test": "verifier public health",
+      "passed": true,
+      "details": {
+        "http_status": 200
+      },
+      "elapsed_ms": 6.15
+    },
+    {
+      "test": "verifier authentication precedes JSON parsing",
+      "passed": true,
+      "details": {
+        "unauthenticated_malformed": 401,
+        "wrong_token": 401,
+        "authenticated_malformed": 400,
+        "invalid_schema": 400
+      },
+      "elapsed_ms": 20.91
+    },
+    {
+      "test": "verifier zero-spend replay and conflicting ID",
+      "passed": true,
+      "details": {
+        "request_id": "971c2753-d1bf-4b6b-8c71-1cd9873c2cab",
+        "run_id": "4b77ba7d-4a12-4b5e-9441-79d8423b2a36",
+        "status": "complete",
+        "identical_replay": true,
+        "changed_body_status": 409,
+        "usage": {
+          "steps": 0,
+          "fetches": 0,
+          "tokens": 0
+        }
+      },
+      "elapsed_ms": 37.85
+    },
+    {
+      "test": "verifier tiny request budget",
+      "passed": true,
+      "details": {
+        "request_id": "6b302966-5d55-4f2d-8799-a5e78e8b22c4",
+        "status": "partial",
+        "error": {
+          "code": "time_budget_exhausted",
+          "message": "Worker elapsed-time budget exhausted",
+          "retryable": false
+        },
+        "note": "Forbidden-source verifier may finish before deadline."
+      },
+      "elapsed_ms": 9.4
+    },
+    {
+      "test": "verifier metadata, localhost and IPv6 blocked before HTTP",
+      "passed": true,
+      "details": {
+        "request_id": "e1e725d1-bc01-443d-9505-d1f6fc975f37",
+        "blocked_urls": [
+          "http://169.254.169.254/",
+          "http://localhost/",
+          "http://[::1]/",
+          "http://[fc00::1]/",
+          "http://[fe80::1]/"
+        ],
+        "usage": {
+          "steps": 0,
+          "fetches": 0,
+          "tokens": 0
+        }
+      },
+      "elapsed_ms": 14.4
+    }
+  ],
+  "limitations": "No successful live research or Render cold-start claim is made by these trials."
+}

@@ -1,0 +1,10 @@
+{
+  "run_id": "39ca6bfb-7568-4a94-90a0-0a74c9c74b0e",
+  "source": "User pasted the Render dashboard Logs export into this conversation on 2026-11-29.",
+  "raw_file": "render-run6-user-export.jsonl",
+  "line_count": 5,
+  "first_event": "2026-11-29T20:25:10.611912+00:00",
+  "last_event": "2026-11-29T20:25:48.040574+00:00",
+  "coverage": "Two independent page fetches, two model attempts, and the terminal /verify HTTP 500. Original JSONL event values were retained.",
+  "interpretation": "The model trace status provider_bad_response identifies the provider HTTP-error classification path in this revision. Malformed successful-response JSON would have been traced as invalid_response. The exact provider HTTP status and body were not retained, so the trace does not establish a narrower cause."
+}

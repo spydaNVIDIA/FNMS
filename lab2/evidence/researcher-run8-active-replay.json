@@ -1,0 +1,60 @@
+{
+  "kind": "known_id_replay_diagnostic",
+  "http_status": 503,
+  "retry_after": "416",
+  "response": {
+    "request_id": "ca42bacb-58aa-4567-b943-1bc4c2b73c62",
+    "run_id": "f31c23b4-dcf5-4a9a-9cfb-c51bd54bc5a8",
+    "status": "failed",
+    "usage": {
+      "steps": 11,
+      "fetches": 5,
+      "tokens": 40108
+    },
+    "result": {
+      "developments": [
+        {
+          "id": "openvla-2024",
+          "title": "OpenVLA",
+          "summary": "OpenVLA has 7\u202fbillion parameters and its checkpoints are publicly released.",
+          "claims": [
+            {
+              "claim_id": "claim-0d84c1ecda22043b0f822e87d7ec871bc0998d171360d2c48ca309f8ac43c50d",
+              "text": "OpenVLA has 7\u202fbillion parameters and its checkpoints are publicly released.",
+              "source_url": "https://physicalailab.io/en/robot-foundation-model-guide"
+            }
+          ]
+        },
+        {
+          "id": "openvla-7b-checkpoint",
+          "title": "OpenVLA 7B checkpoint",
+          "summary": "The OpenVLA 7B model checkpoint is publicly released on HuggingFace.",
+          "claims": [
+            {
+              "claim_id": "claim-aa788d364747fa0c5f606d9b4a351b4d9f0fb6e163ac64f35c1bcf981da9aa66",
+              "text": "The OpenVLA 7B model checkpoint is publicly released on HuggingFace.",
+              "source_url": "https://raw.githubusercontent.com/openvla/openvla/HEAD/README.md"
+            }
+          ]
+        },
+        {
+          "id": "smolvla-450m",
+          "title": "SmolVLA 450M parameters",
+          "summary": "SmolVLA has 450,046,176 parameters.",
+          "claims": [
+            {
+              "claim_id": "claim-08717fdfe100e6475ab94d3260fab83e4fcc269f076610bdcc3815f520fc887b",
+              "text": "SmolVLA has 450,046,176 parameters.",
+              "source_url": "https://www.ay-robots.com/arena/smolvla"
+            }
+          ]
+        }
+      ]
+    },
+    "error": {
+      "code": "request_in_progress",
+      "message": "Request is still being processed",
+      "retryable": true
+    }
+  }
+}

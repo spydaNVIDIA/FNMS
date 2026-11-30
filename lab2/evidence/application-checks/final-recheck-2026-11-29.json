@@ -1,0 +1,70 @@
+{
+  "recorded_at": "2026-11-29T22:27:26.819082+00:00",
+  "kind": "final_requirement_recheck",
+  "repository": "/Users/spyda/FNMS/lab2",
+  "assignment": "/Users/spyda/Downloads/FNMS Fall 2026 Assignments 2.pdf",
+  "scope": "Fresh automated, actual HTTP, deployed Render, and read-only browser checks; nine earlier live research trials retained separately.",
+  "automated": {
+    "command": ".venv/bin/python -m pytest -q -p no:cacheprovider",
+    "passed": 225,
+    "failed": 0,
+    "warnings": 3,
+    "warnings_type": "dependency deprecations",
+    "elapsed_seconds": 5.14,
+    "provenance": "Observed command output during this recheck; controlled provider responses."
+  },
+  "lint": {
+    "command": ".venv/bin/python -m ruff check .",
+    "passed": true
+  },
+  "actual_http": {
+    "passed": 11,
+    "total": 11,
+    "artifact": "http-final-recheck-2026-11-29.json"
+  },
+  "render": {
+    "passed": 6,
+    "total": 6,
+    "artifact": "render-final-recheck-2026-11-29.json",
+    "cold_start_claim": false
+  },
+  "browser": {
+    "passed_comparisons": 40,
+    "total_comparisons": 40,
+    "saved_live_trials": [
+      5,
+      7,
+      8,
+      9
+    ],
+    "artifact": "browser-final-recheck-2026-11-29.json",
+    "screenshot": "browser-final-recheck-2026-11-29.png",
+    "javascript_errors": [],
+    "page_reloads": 0,
+    "polling_after_terminal_refresh": 0
+  },
+  "fresh_live_research_runs": 0,
+  "fresh_model_or_search_requests": 0,
+  "historical_live_research": {
+    "total": 9,
+    "complete": 2,
+    "partial": 7,
+    "final_worker_revision_trials": [
+      7,
+      8,
+      9
+    ],
+    "latest_complete_trial": 9,
+    "latest_complete_k": 3,
+    "artifact": "../live-trial-summary.json"
+  },
+  "implementation_unchanged_since_commit": "6faadc5 (common, orchestrator, researcher, verifier, frontend, config.yaml, scripts/manage.py)",
+  "lab1a_and_lab1b_working_tree_changes": false,
+  "remaining_submission_step": "Student must complete the 19 selected claim judgments and rationales in evidence/claim-audit.json and report the results in ORCHESTRATION.md.",
+  "limitations": [
+    "Nine historical live trials span implementation revisions; they are not nine successful final-version runs.",
+    "Passing software tests does not establish semantic claim accuracy or guarantee a grade; report-quality issues are documented in the source review guide.",
+    "The supplemental run-8 remote verifier log export is missing; required three-service bundles are available for other runs, including complete runs 5 and 9.",
+    "The earlier controlled idle-start evidence does not conclusively distinguish Render spin-down from another restart; this recheck is not a new controlled cold-start measurement."
+  ]
+}
